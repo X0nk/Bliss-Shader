@@ -345,7 +345,7 @@ vec3 specularReflections(
 	// ,in float cloudShadow
 	// #endif
 	
-	#if defined DEFERRED_SSR_QUALITY > 0
+	#if DEFERRED_SSR_QUALITY > 0
 	,in float fullResDepth
 	#endif
 
