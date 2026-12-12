@@ -406,8 +406,8 @@ vec4 VLTemporalFiltering(vec3 viewPos, in float referenceDepth, sampler2D depth,
   
   float tuner = 1.5;
 	vec4 standardDev = sqrt(max(moments2 - moments1*moments1,0.0));
-	vec4 colMax = moments1 - tuner*standardDev;
-	vec4 colMin = moments1 + tuner*standardDev;
+	vec4 colMin = moments1 - tuner*standardDev;
+	vec4 colMax = moments1 + tuner*standardDev;
 
   vec4 frameHistory = texture(colortex10, previousPosition.xy);
 	vec4 clampedFrameHistory = clamp(frameHistory, colMin, colMax);
