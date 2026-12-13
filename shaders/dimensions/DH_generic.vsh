@@ -34,8 +34,8 @@ void main() {
 
     vec4 vPos = gl_Vertex;
 
-    vec3 cameraOffset = fract(cameraPosition);
-    vPos.xyz = floor(vPos.xyz + cameraOffset + 0.5) - cameraOffset;
+    // vec3 cameraOffset = fract(cameraPosition);
+    // vPos.xyz = floor(vPos.xyz + cameraOffset + 0.5) - cameraOffset;
 
     vec4 viewPos = gl_ModelViewMatrix * vPos;
 	vec4 localPos = gbufferModelViewInverse * viewPos;
