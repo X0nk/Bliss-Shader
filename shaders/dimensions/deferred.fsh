@@ -280,6 +280,7 @@ if(windowResizeCheck || frameCounter < 2 || worldTimeChangeCheck){
 		if (gl_FragCoord.x > 15 && gl_FragCoord.x < 16 && gl_FragCoord.y > 2 && gl_FragCoord.y < 3){
 			
 			mixhistory = 0.05;
+			float radius = 0.01;
 
 			vec3 data = texelFetch(colortex1, ivec2(vec2(0.5,0.5)/texelSize), 0).rgb;
 			vec3 decodeAlbedo = vec3(decodeVec2(data.x).x,decodeVec2(data.y).x, decodeVec2(data.z).x);
