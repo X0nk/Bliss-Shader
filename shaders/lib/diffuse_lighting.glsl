@@ -238,7 +238,7 @@ void calculateFinishedPointLight(
                 vec3 lookHitPos = mat3(gbufferModelViewInverse)*prevPos + lookAtDist;
     
 		        vec3 bouncedIndirect = unchangedLightColor;
-                bouncedIndirect *= toLinear(texelFetch(colortex4,ivec2(15.5,2.5),0).rgb/150.0);
+                bouncedIndirect *= (texelFetch(colortex4,ivec2(15.5,2.5),0).rgb/150.0);
     
                 // bouncedIndirect *= pow(clamp(1.0-length(lookHitPos)/(0.8+length(nearestSurface)),0,1),2);
                 // bouncedIndirect *= pow(clamp(1.0-length(lookHitPos)/max(length(nearestSurface)+5.0,1e-6),0,1),1);
@@ -249,6 +249,8 @@ void calculateFinishedPointLight(
                 // bouncedIndirect *= 5.0*createHandheldPointLightFalloff(length(handPos), max(lightRange + 2,1e-6));
     
                 bouncedIndirect *= clamp(dot(-normal,normalize(lookHitPos)),0,1);
+
+                bouncedIndirect *= 0.5;
                 
                 lighting += bouncedIndirect;
             #endif
