@@ -9,6 +9,7 @@
 #define VOLUMETRIC_CLOUD_RELATED_SETTINGS
 #define VOLUMETRIC_FOG_RELATED_SETTINGS
 #define SCENE_CONTROLLER_RELATED_SETTINGS
+#define HANDHELD_LIGHTSOURCE_RELATED_SETTINGS
 #include "/lib/settings.glsl"
 #include "/lib/macro_lod_mod.glsl"
 
@@ -274,8 +275,8 @@ if(windowResizeCheck || frameCounter < 2 || worldTimeChangeCheck){
 		}
 	#endif
 
-	#if defined FLASHLIGHT && defined FLASHLIGHT_BOUNCED_INDIRECT
-		// sample center pixel of albedo color, and interpolate it overtime.
+	#if (HANDHELD_LIGHTSOURCE_MODE > 1 && defined FLASHLIGHT_BOUNCED_INDIRECT)
+		// sample albedo color at the center screen pixel(s), and interpolate it overtime.
 		if (gl_FragCoord.x > 15 && gl_FragCoord.x < 16 && gl_FragCoord.y > 2 && gl_FragCoord.y < 3){
 			
 			mixhistory = 0.05;
@@ -283,27 +284,22 @@ if(windowResizeCheck || frameCounter < 2 || worldTimeChangeCheck){
 			vec3 data = texelFetch(colortex1, ivec2(vec2(0.5,0.5)/texelSize), 0).rgb;
 			vec3 decodeAlbedo = vec3(decodeVec2(data.x).x,decodeVec2(data.y).x, decodeVec2(data.z).x);
 			
-			float radius = 0.01;
 			vec3 data1 = texelFetch(colortex1, ivec2(vec2(0.5,0.5+radius)/texelSize), 0).rgb;
-			decodeAlbedo += vec3(decodeVec2(data1.x).x,decodeVec2(data1.y).x, decodeVec2(data1.z).x);
+				decodeAlbedo += vec3(decodeVec2(data1.x).x,decodeVec2(data1.y).x, decodeVec2(data1.z).x);
 			
 			vec3 data2 = texelFetch(colortex1, ivec2(vec2(0.5,0.5-radius)/texelSize), 0).rgb;
-			decodeAlbedo += vec3(decodeVec2(data2.x).x,decodeVec2(data2.y).x, decodeVec2(data2.z).x);
+				decodeAlbedo += vec3(decodeVec2(data2.x).x,decodeVec2(data2.y).x, decodeVec2(data2.z).x);
 			
 			vec3 data3 = texelFetch(colortex1, ivec2(vec2(0.5+radius,0.5)/texelSize), 0).rgb;
-			decodeAlbedo += vec3(decodeVec2(data3.x).x,decodeVec2(data3.y).x, decodeVec2(data3.z).x);
+				decodeAlbedo += vec3(decodeVec2(data3.x).x,decodeVec2(data3.y).x, decodeVec2(data3.z).x);
 			
 			vec3 data4 = texelFetch(colortex1, ivec2(vec2(0.5-radius,0.5)/texelSize), 0).rgb;
-			decodeAlbedo += vec3(decodeVec2(data4.x).x,decodeVec2(data4.y).x, decodeVec2(data4.z).x);
+				decodeAlbedo += vec3(decodeVec2(data4.x).x,decodeVec2(data4.y).x, decodeVec2(data4.z).x);
 
-			decodeAlbedo /=5.0;
-
-			vec3 albedo = decodeAlbedo;
+			decodeAlbedo /= 5.0;
+			decodeAlbedo = toLinear(decodeAlbedo);
 			
-			// albedo = normalize(albedo + 1e-7) * (dot(albedo,vec3(0.21, 0.72, 0.07))*0.5+0.5);
-			// albedo = albedo / (0.5+dot(albedo,vec3(0.21, 0.72, 0.07)));
-			
-			gl_FragData[0] = vec4(albedo,1.0);
+			gl_FragData[0] = vec4(decodeAlbedo,1.0);
 		}
 	#endif
 ////////////////////////////////

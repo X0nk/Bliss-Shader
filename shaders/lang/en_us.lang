@@ -216,7 +216,7 @@ screen.Ambient_light = Ambient Light
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.1 = ON §bⓘ First & Third Person§r
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.2 = ON §bⓘ First Person only§r
 
-        option.FLASHLIGHT_BOUNCED_INDIRECT = (Flashlight) Bounced light §c⚠ CURRENTLY BROKEN§r
+        option.FLASHLIGHT_BOUNCED_INDIRECT = (Flashlight) Bounced light
         option.FLASHLIGHT_FOG_ILLUMINATION = (Flashlight) Fog illumination §c⚠ CURRENTLY BROKEN§r
         option.FLASHLIGHT_BRIGHTNESS_MULT = (Flashlight) Brightness Multiplier
         option.FLASHLIGHT_SIZE = (Flashlight) Flashlight Size
