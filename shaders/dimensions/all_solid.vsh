@@ -33,6 +33,9 @@ varying vec4 vtexcoordam; // .st for add, .pq for mul
 varying vec4 vtexcoord;
 varying vec4 tangent;
 varying vec3 FlatNormals;
+#if defined CHUNK_FADE_EFFECT
+	varying float chunkFade;
+#endif
 
 flat varying float SSSAMOUNT;
 flat varying float EMISSIVE;
@@ -128,7 +131,12 @@ Read the terms of modification and sharing before changing something below pleas
 */
 
 void main() {
-
+	
+	#if defined CHUNK_FADE_EFFECT
+		chunkFade = 0.0;
+		chunkFade = mc_chunkFade;
+	#endif
+	
 	gl_Position = ftransform();
 
 	#if defined ENTITIES && defined IS_IRIS

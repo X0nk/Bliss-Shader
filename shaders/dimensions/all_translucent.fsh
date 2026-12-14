@@ -86,6 +86,9 @@ varying vec3 flatnormal;
 #ifdef LARGE_WAVE_DISPLACEMENT
 varying vec3 largeWaveDisplacementNormal;
 #endif
+#if defined CHUNK_FADE_EFFECT
+	varying float chunkFade;
+#endif
 
 uniform vec3 sunVec;
 uniform float near;
@@ -499,6 +502,10 @@ vec3 projectanddivide(mat4 projectionMatrix, vec3 position){
 void main() {
 if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	{
 	
+	#if defined CHUNK_FADE_EFFECT
+		if(clamp(blueNoise(),0.0,1.0) > chunkFade + 1e-5 ) {discard; return;}
+	#endif
+
 	vec3 FragCoord = gl_FragCoord.xyz;
 	float mipmapBias = bias();
 

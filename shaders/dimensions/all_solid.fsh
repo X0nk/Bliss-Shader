@@ -22,6 +22,9 @@ varying vec4 normalMat;
 varying vec4 tangent;
 varying vec3 FlatNormals;
 varying float VanillaAO;
+#if defined CHUNK_FADE_EFFECT
+	varying float chunkFade;
+#endif
 
 flat varying int NameTags;
 flat varying float blockID;
@@ -271,6 +274,10 @@ void convertHandDepth(inout float depth) {
 void main() {
 		
 	vec3 FragCoord = gl_FragCoord.xyz;
+
+	#if defined CHUNK_FADE_EFFECT
+		if(clamp(blueNoise(),0.0,1.0) > chunkFade + 1e-5 ) {discard; return;}
+	#endif
 
 	#ifdef WORLD
 		vec2 PackLightmaps = vec2(lmtexcoord.z, lmtexcoord.w);
