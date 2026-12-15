@@ -275,8 +275,8 @@ void main() {
 		
 	vec3 FragCoord = gl_FragCoord.xyz;
 
-	#if defined CHUNK_FADE_EFFECT
-		if(clamp(blueNoise(),0.0,1.0) > chunkFade + 1e-5 ) {discard; return;}
+	#if defined CHUNK_FADE_EFFECT && defined WORLD && !defined ENTITIES && !defined HAND
+		if(clamp(blueNoise(),0.0,1.0) > chunkFade + 1e-5 && chunkFade > -1) {discard; return;}
 	#endif
 
 	#ifdef WORLD
