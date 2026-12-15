@@ -502,7 +502,7 @@ vec3 projectanddivide(mat4 projectionMatrix, vec3 position){
 void main() {
 if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	{
 	
-	#if defined CHUNK_FADE_EFFECT && defined WORLD && !defined ENTITIES && !defined HAND
+	#if defined CHUNK_FADE_EFFECT && defined WORLD && !defined ENTITIES && !defined HAND && !defined BLOCKENTITIES
 		if(clamp(blueNoise(),0.0,1.0) > chunkFade + 1e-5 && chunkFade > -1) {discard; return;}
 	#endif
 
