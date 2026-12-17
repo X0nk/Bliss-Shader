@@ -342,13 +342,40 @@ float swapperlinZ(float depth, float _near, float _far) {
 
 }
 
-vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, bool isSSS, bool hand, in float NdotL){
+vec3 toScreenSpace_LOD_TEST( in vec2 texcoord, in float depth, bool isLOD) {
+
+	vec4 viewPos = vec4(0.0);
+	vec3 feetPlayerPos = vec3(0.0);
+	vec4 iProjDiag = vec4(0.0);
+
+    if (isLOD) {
+		// depth = texelFetch(LOD_DEPTHTEX1, ivec2(texcoord/texelSize), 0).x;
+		iProjDiag = vec4(LOD_PROJECTION_INVERSE[0].x, LOD_PROJECTION_INVERSE[1].y, LOD_PROJECTION_INVERSE[2].zw);
+    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
+    	viewPos = iProjDiag * feetPlayerPos.xyzz + LOD_PROJECTION_INVERSE[3];
+		viewPos.xyz /= viewPos.w;
+	} else {
+		iProjDiag = vec4(gbufferProjectionInverse[0].x, gbufferProjectionInverse[1].y, gbufferProjectionInverse[2].zw);
+    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
+    	viewPos = iProjDiag * feetPlayerPos.xyzz + gbufferProjectionInverse[3];
+		viewPos.xyz /= viewPos.w;
+	}
+
+    return viewPos.xyz;
+}
+
+vec2 SSRT_Shadows(vec3 viewPos, vec3 lightDir, float noise, bool isSSS, bool hand, bool depthCheck){
 
 	// return 1.0;
 
 	float shadows = 1.0;
 	int samples = 16;
 	float SSS = 0.0;
+
+	float viewDist = length(viewPos);
+	float distanceScale2 = 1.0 + viewDist / 100.0;
+	float distanceScale3 = 1.0 + viewDist / 40.0;
+	float SSSdistanceScale = 1.0 / distanceScale2;
 
 	float _near = near; float _far = far*4.0;
 
@@ -357,7 +384,7 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
 		_far = LOD_FARPLANE;
 	}
     
-    vec3 position = toClipSpace3_DH(viewPos, depthCheck) ;
+    vec3 position = toClipSpace3_DH(viewPos, depthCheck);
 	
 	//prevents the ray from going behind the camera
 	float rayLength = ((viewPos.z + lightDir.z * _far * sqrt(3.)) > -_near) ? (-_near - viewPos.z) / lightDir.z : _far * sqrt(3.);
@@ -372,9 +399,6 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
 	vec3 newPos = position + direction*noise;
 	// literally shadow bias to fight shadow acne due to precision problems when comparing sampled depth and marched position
 	newPos += (direction * 0.3) / (RENDER_SCALE.x*RENDER_SCALE.x);
-
-	float distanceScale2 = 1.0 + length(viewPos) / 100.0;
-	float SSSdistanceScale = 1.0 / distanceScale2;
 
 	for (int i = 0; i < int(samples); i++) {
 
@@ -394,12 +418,15 @@ vec2 SSRT_Shadows(vec3 viewPos, bool depthCheck, vec3 lightDir, float noise, boo
 		float linearCurrentPos = swapperlinZ(newPos.z, _near, _far);
 		float linearSampledDepth = swapperlinZ(sampleDepth, _near, _far);
 		float dist = abs(linearSampledDepth - linearCurrentPos) / linearCurrentPos;
-		
-		if(sampleDepth < newPos.z){
+
+		if(sampleDepth < newPos.z) {
 			if (dist < 0.035/(1.0+linearCurrentPos)) shadows = 0.0;
-			if (dist < SSSdistanceScale) SSS += distanceScale2;
-		}else{
-			if (dist < SSSdistanceScale*0.05) SSS += distanceScale2 * NdotL;
+		}
+		
+		if (dist < SSSdistanceScale && isSSS){
+			vec3 newViewPos = toScreenSpace_LOD_TEST(newPos.xy, sampleDepth, depthCheck);
+			float thing = clamp((sampleDepth-newPos.z)*1000000000.0,0.0,1.0);
+			SSS += max(distanceScale3-distance(newViewPos,viewPos) * thing,0.0);
 		}
 		newPos += direction;
 	}
@@ -610,14 +637,15 @@ vec3 SubsurfaceScattering_sun(vec3 albedo, float Scattering, float Density, floa
 		vec3 scatter = scatterGradient*mix(absorbColor, vec3(1.0), scatterGradient);
 		scatter *= albedo;
 	#else
-		float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
-			// return vec3(scatterGradient);
-		vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
-			// return vec3(absorbColor);
+		// float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
+		
 		// SSS for screenspace shadows
 		#ifdef DISTANT_SSS
-			scatterGradient *= mix(exp(-6.0 * SS_shadows), 1.0, (1.0-SCREENSPACE_DIRECT_SSS_BLENDING) * distantSSS);
+			// scatterGradient *= exp(-3.0 * SS_shadows);
+			scatterGradient *= mix(exp(-3.0 * SS_shadows), 1.0, (1.0-SCREENSPACE_DIRECT_SSS_BLENDING) * distantSSS);
 		#endif
+
+		vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
 		// SSS for screenspace shadows on the hand
 		if(hand) scatterGradient = max(1.0 - Scattering*10.0, 0.0) * exp(-4.0 * SS_shadows);
 		vec3 scatter = scatterGradient*absorbColor;
@@ -1112,7 +1140,7 @@ void main() {
 			
 			#ifdef SCREENSPACE_CONTACT_SHADOWS
 				// vec2 SS_directLight = SSRT_Shadows(viewPosNoJitter + (mat3(gbufferModelView)*(FlatNormals - FlatNormals*min(WsunVec,0.5)*1.6))*0.01, isDHrange, normalize(WsunVec*mat3(gbufferModelViewInverse)), ig_noise, sunSSS_density > 0.0 && shadowMapFalloff2 < 1.0, hand, clamp(-dot(feetPlayerPos_normalized, WsunVec),0,1) * flatNormNdotL);
-				vec2 SS_directLight = SSRT_Shadows(viewPosNoJitter, isDHrange, normalize(WsunVec*mat3(gbufferModelViewInverse)), ig_noise, sunSSS_density > 0.0 && shadowMapFalloff2 < 1.0, hand, clamp(-dot(feetPlayerPos_normalized, WsunVec),0,1) * flatNormNdotL);
+				vec2 SS_directLight = SSRT_Shadows(viewPosNoJitter, normalize(WsunVec*mat3(gbufferModelViewInverse)), ig_noise, sunSSS_density > 0.0, hand, isDHrange);
 				// combine shadowmap with screenspace shadows.
 				// if(hideGUI == 0)
 				//  SS_directLight.x = filteredShadow.b;
