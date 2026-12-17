@@ -639,6 +639,7 @@ vec3 SubsurfaceScattering_sun(vec3 albedo, float Scattering, float Density, floa
 	#else
 		// float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
 		
+		float scatterGradient = max(1.0 - Scattering/density, 0.0);
 		// SSS for screenspace shadows
 		#ifdef DISTANT_SSS
 			// scatterGradient *= exp(-3.0 * SS_shadows);
