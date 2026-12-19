@@ -979,7 +979,7 @@ screen.ATMOSPHERICS = Ympäristö
     option.CloudLayer2_height.comment   = Säädä kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN SUURET PILVET§r
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.Climate = Vuodenajat
+screen.Seasons = Vuodenajat
     
     option.Seasons = Kausittaiset värit
     option.Season_Length = Vuodenajan pituus (Päivinä)
