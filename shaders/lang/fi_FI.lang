@@ -37,7 +37,7 @@ screen.Sun_and_Moon_Colors = Auringon/Kuun Värit
     option.sunPathRotation.comment = §bⓘ Mikä tämä on?§r Säädä auringon tai kuun kulmaa.
     option.sun_illuminance.comment = §bⓘ Mikä tämä on?§r Säädä auringon kirkkautta.
     option.moon_illuminance.comment = §bⓘ Mikä tämä on?§r Säädä kuun kirkkautta
-    option.MOONPHASE_BASED_MOONLIGHT.comment = §bⓘ Mikä tämä on?§r Kuun valaistus on erilainen joka yö. Tämä asetus säätää kuunvalon kirkkautta kuun hohteen perusteella. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r nearly nothing
+    option.MOONPHASE_BASED_MOONLIGHT.comment = §bⓘ Mikä tämä on?§r Kuun valaistus on erilainen joka yö. Tämä asetus säätää kuunvalon kirkkautta kuun hohteen perusteella. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.Direct_Light = Suora Valo
@@ -124,7 +124,7 @@ screen.Direct_Light = Suora Valo
 
     screen.Direct_Light.comment = Säädä aurinkoon ja varjoihin liittyviä asetuksia.
     option.SCREENSPACE_CONTACT_SHADOWS.comment = §bⓘ Mikä tämä on?§r Nämä ovat kaukaisten kappaleiden ja pienten läheisten yksityiskohtien varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen; it is more expensive at higher resolutions.
-    option.shadowMapResolution.comment = §bⓘ Mikä tämä on?§r Maailman kappaliden tuottamien auringonvalon varjojen laatu. Varjokartta on itsenäinen, pelaajan kamerasta erillinen kamera; sillä on oma "näytön resoluutionsa". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta hyvin korkeaan; Varjojen täytyy renderöidä kolmiulotteinen maailma toisen kerran auringon näkökulmasta, minkä takia se puolittaa suorituskyvyn.
+    option.shadowMapResolution.comment = §bⓘ Mikä tämä on?§r Maailman kappaleiden tuottamien auringonvalon varjojen laatu. Varjokartta on itsenäinen, pelaajan kamerasta erillinen kamera; sillä on oma "näytön resoluutionsa". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta hyvin korkeaan; Varjojen täytyy renderöidä kolmiulotteinen maailma toisen kerran auringon näkökulmasta, minkä takia se puolittaa suorituskyvyn.
     option.shadowDistance.comment = §bⓘ Mikä tämä on?§r Suurin etäisyys, jolta varjokartta renderöi geometriaa. §c⚠⚠⚠ TÄMÄ EI VOI OLLA SUUREMPI KUIN VANILLA-NÄKÖETÄISYYS - TÄMÄ ASETUKSEN ASETTAMINEN SITÄ SUUREMMAKSI PILAA VARJOJEN LAADUN TURHAAN§r. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta hyvin korkeaan; Jos lohkojen renderöintietäisyys on suuri, varjoista tulee kalliimpia.
     screen.Filtering.comment = Säädä varjoihin käytettäviä suodatusefektejä. 
     option.SHADOW_FILTER_SAMPLE_COUNT.comment = Yksinkertaisen varjosuodattimen laatu. Tämä suodatin pehmentää varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen; Tämän korottamisen pitäisi vähentää meteliä varjojen reunoilla.
@@ -133,9 +133,9 @@ screen.Direct_Light = Suora Valo
     option.VPS_Search_Samples.comment = The quality of the variable penumbra shadow filter. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan; Tämän korottamisen pitäisi vähentää hyvin pehmeiden varjojen ja pinnanalaisen sironnan meteliä
     option.Max_Shadow_Filter_Radius.comment = Suurinvarjon pehmeys, kun se on kaukana kappaleesta, joka heittää sen.
     option.Max_Filter_Depth.comment = Säädä auringon kokoa. Jos aurinko on suurempi, varjot pehmenevät kun ne lähestyvät niitä heittäviä kappaleita.
-    option.TRANSLUCENT_COLORED_SHADOWS.comment = §bⓘ Mikä tämä on?§r Tämä efekti antaa värjätyn lasin kaltaisten läpikuultavien asioiden värittää auringonvalon kun se kulkee niiden läpi. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+    option.TRANSLUCENT_COLORED_SHADOWS.comment = §bⓘ Mikä tämä on?§r Tämä efekti antaa värjätyn lasin kaltaisten läpikuultavien asioiden värjätä auringonvalon kun se kulkee niiden läpi. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
     option.RENDER_PLAYER_SHADOWS.comment = §bⓘ Mikä tämä on?§r Configure if the player contributes to the ShadowMap. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r mitätön
-    option.ENTITY_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjokartan kantaman murto-osa, jonka kantamalta kohteet voivat osallistua varjokarttaan. Tai poista varjokartta käytöstä kaikilta kohteilta parannettua suorituskykyä varten, kun kohteita on paljon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+    option.ENTITY_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjokartan kantaman murto-osa, jonka kantamalta kohteet voivat osallistua varjokarttaan. Tai poista varjokartta käytöstä kaikilta kohteilta, mikkä parantaa suorituskykyä kun kohteita on paljon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.Ambient_light = Ympäristön Valo
@@ -208,9 +208,9 @@ screen.Ambient_light = Ympäristön Valo
         option.HANDHELD_LIGHTSOURCE_BRIGHTNESS = Kannettavan Valon Kirkkaus
         option.HANDHELD_LIGHTSOURCE_RANGE = Kannettavan Valon Kantama
         option.HANDHELD_LIGHTSOURCE_SPECULAR = Heijastukset Kannettavasta Valosta
-        option.HANDHELD_LIGHTSOURCE_R = ↑ Light Color R
-        option.HANDHELD_LIGHTSOURCE_G = ↑ Light Color G
-        option.HANDHELD_LIGHTSOURCE_B = ↑ Light Color B
+        option.HANDHELD_LIGHTSOURCE_R = ↑ Punaisen Valon Määrä
+        option.HANDHELD_LIGHTSOURCE_G = ↑ Vihreän Valon Määrä
+        option.HANDHELD_LIGHTSOURCE_B = ↑ Sinisen Valon Määrä
         option.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS = Varjot Kannettavasta Valosta
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.0 = §cPOIS
             value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.1 = ON §bⓘ Ensimmäinen Ja Kolmas Persoona§r
@@ -231,14 +231,14 @@ screen.Ambient_light = Ympäristön Valo
     
     screen.Ambient_light.comment = Säädä varjoisien paikkojen valaistukseen liittyviä asetuksia
     option.AO_Strength.comment = Säädä SSAO:n, GTAO:n ja SSRT:n luoman ympäristön okkluusion vahvuutta. §bⓘ Mikä tämä on?§r Ympäristön okkluusio tarkoittaa pieniä pehmeitä varjoja nurkissa ja ahtaissa raoissa.
-    option.GI_Strength.comment = Säädä SSRT:n luoman globaalin valaistuksen vahvuutta. §bⓘ Mikä tämä on?§r Globaali valaistus tarkoittaa tässä tapauksessa valon kimpomista pinnalta toiseen paikkaan.
+    option.GI_Strength.comment = Säädä SSRT:n luoman globaalin valaistuksen vahvuutta. §bⓘ Mikä tämä on?§r Globaali valaistus tarkoittaa tässä tapauksessa valon kimpoamista pinnalta toiseen paikkaan.
     option.LONG_RANGE_SSRT.comment = Kytke päälle pitkän kantaman näyttötilan säteenseuranta. Tämä sallii SSRT-valaistuksen kulkea PALJON pitemmälle sieltä missä se kimpoaa tai heitää varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin suuri
     option.SKY_CONTRIBUTION_IN_SSRT.comment = Anna SSRT:n ottaa huomioon koko taivas ja sumu ja luoda korkealaatuista valaistusta varjoisiin paikkoihin. Tämä voi aiheuttaa lisää meteliä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
 
     option.ambientOcclusionLevel.comment = Säädä vanilla-Minecraftin ympäristön okkluusion vahvuutta. §bⓘ Mikä tämä on?§r Tämä ympäristön ookkluusio on Minecraftissa myös ilman shadereita.
     option.ambient_brightness.comment = Säädä varjoisien paikkojen valaistuksen kirkkautta
     option.MIN_LIGHT_AMOUNT.comment = Säädä valon minimäärää varjoisissa paikoissa
-    option.indirect_effect.comment = Kytke päälle erilaisia efektejä jotka parantavat valaistuksen llaauta varjoissa paikoissa. §aVAIKUTUS SUORITUSKYKYYNS:§r. Vanilla-AO: hyvin matala. SSAO: vaihtelee pienestä kohtalaiseen. HQ SSAO: kohtalainen. GTAO: vaihtelee kohtalaisesta korkeaan. SSRT: vaihtelee korkeasta hyvin korkeaan - GI on hitaampi
+    option.indirect_effect.comment = Kytke päälle erilaisia efektejä jotka parantavat valaistuksen laatua varjoissa paikoissa. §aVAIKUTUS SUORITUSKYKYYN:§r. Vanilla-AO: hyvin matala. SSAO: vaihtelee pienestä kohtalaiseen. HQ SSAO: kohtalainen. GTAO: vaihtelee kohtalaisesta korkeaan. SSRT: vaihtelee korkeasta hyvin korkeaan - GI on hitaampi
 
     screen.Ambient_Colors.comment = Säädä varjoisien paikkojen valon väriä.
     screen.Torch_Colors.comment = Säädä soihtujen ja muiden valonlähteiden väriä.
@@ -320,12 +320,12 @@ screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
     screen.POM = Parallaksiokkluusiokartoitus / POM
         option.POM = Parallaksiokkluusiokartoitus / POM
         option.MAX_ITERATIONS = Laatu
-            suffix.MAX_ITERATIONS = §r Askeleet
+            suffix.MAX_ITERATIONS = §r Askelta
         option.POM_DEPTH = Depth
             suffix.POM_DEPTH = §r Senttimetriä
             value.POM_DEPTH.1 = 1 Senttimetri
             value.POM_DEPTH.100 = 1 Metri
-        option.MAX_DIST = Maksimietäisyys
+        option.MAX_DIST = Maksimikantama
             suffix.MAX_DIST = §r Metriä
         option.Adaptive_Step_length = Dynaaminen Laatu
         option.Horrible_slope_normals = Kamalat Rinnenormaalit
@@ -340,7 +340,7 @@ screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
             value.PUDDLE_MODE.1 = Lätäköt ja Täysi Märkyys
             value.PUDDLE_MODE.2 = Vain Lätäköt
             value.PUDDLE_MODE.3 = Vain Täysi Märkyys
-        option.Puddle_Size = Lätäkköjen Kokokerroin
+        option.Puddle_Size = Lätäköiden Kokokerroin
 
     option.MATERIAL_AO = Materiaalien Ympäristön Okkluusio
     option.NORMAL_MAP_MULT = Normaalikartan kerroin
@@ -389,7 +389,7 @@ screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
     option.Emissive_Curve.comment = Tämä määrittää kuinka nopeasti emissiivinen tekstuuri saavuttaa maksimikirkkautensa. 1.0 on lineaarinen.
 
     screen.POM.comment = Säädä resurssipaketin informaatiota käyttäviä parallaksiokkluusiokartoitukseen liittyviä asetuksia.
-    option.POM.comment = §bⓘ Mikä tämä on?§r Tämä efekti luo kolmiulotteista geometriaa käyttämällä erityistä kuvaa resurssipaketista. Tämä efekti työntyy vain sisäänpäin, joten artefakteja voi esiintyä kun tekstuuria katsotaan jurkistä kulmista. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta suureen
+    option.POM.comment = §bⓘ Mikä tämä on?§r Tämä efekti luo kolmiulotteista geometriaa käyttämällä erityistä kuvaa resurssipaketista. Tämä efekti työntyy vain sisäänpäin, joten artefakteja voi esiintyä kun tekstuuria katsotaan jyrkistä kulmista. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta suureen
     option.MAX_ITERATIONS.comment = Säädä parallaksiokkluusiokartoitusefektin laatua. Jos näet läheltä katsottuna erillisä kerroksia, tämän korottamien lisää kerrosten määrää tehden niistä vaikemapia nähdä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r suuri
     option.POM_DEPTH.comment = Kuinka syvälle pintaan parallaksiokkluusiokartoitusefekti voi työntyä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
     option.MAX_DIST.comment = Maksimietäisyys, jolta parallaksiokkluusiokartoitusefekti renderöidään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
@@ -397,7 +397,7 @@ screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
     option.Horrible_slope_normals.comment = Tämä on huono totetutus jonka on määrä luoda parallaksiokkluusiokartoituksen kylkiin pinnat. en suosittele tätä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
     
     option.DEPTH_WRITE_POM.comment = §bⓘ Mikä tämä on?§r Kirjoittmalla POM:n tulokset syvyyspuskuriin, kaikki syvyyspuskuria käyttävä valaistus toimii oikein POM:n kanssa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
-    option.POM_OFFSET_SHADOW_BIAS.comment = §bⓘ Mikä tämä on?§r Kun "POM:n syvyyskirjoitus" on päällä, varjokartta ei tiedä POM:n muuttavan pinnan syvyyttä, mikä aiheuttaa ruman näkymättömien osien heittämän varjon POM:n sisäosissa.. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.POM_OFFSET_SHADOW_BIAS.comment = §bⓘ Mikä tämä on?§r Kun "Syvyyskirjoitus-POM" on päällä, varjokartta ei tiedä POM:n muuttavan pinnan syvyyttä, mikä aiheuttaa ruman näkymättömien osien heittämän varjon POM:n sisäosissa.. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
 
     screen.Porosity.comment = Säädä märkyyteen ja lätäköihin liittyviä asetuksia
     option.Porosity.comment = §bⓘ Mikä tämä on?§r Huokoisuus on se, miten huokoinen jokin materiaali on, eli kuinka paljon vettä se voi sisältää. Esimerkiksi pesusienet ovat hyvin huokoisia; ne imevät vettä ja tummenevat tuloksena. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
@@ -405,9 +405,9 @@ screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
     option.Puddle_Size.comment = Configure the size of the puddles.
 
     option.FAKE_REFRACTION_AMOUNT.comment = Säädä kuinka paljon vääristystä valon taittuminen aiheuttaa. §bⓘ Mikä tämä on?§r Taittuminen on kuin valon kaartumista lasin tai veden läpi, mikä saa niiden läpi katseltujen kappaleidä näyttämään venytetyiltä, litistetyiltä tai vääristyneiltä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
-    option.FAKE_DISPERSION_AMOUNT.comment = Configure the amount of dispersion within the refraction. §bⓘ Mikä tämä on?§r kun valo taittuu, todella vääristyneet osat saavat "kromaattisen poikkeman", mikä esittää prisman tai sateenkaaren ulkonäköä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
-    option.REFRACTION_SMUDGE_AMOUNT.comment = Configure the amount of smudge within the refraction. §bⓘ Mikä tämä on?§r kun valo taittuu, todella vääristyneet osat tuhriintuvat. §cAiheuttaa visuaalista meteliä valon taitoksessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
-    option.RESOURCEPACK_SKY.comment =§bⓘ Mikä tämä on?§r Kytke päälle resurripaktein tai modin taivaan tuki. Säädä asetuksia käyttääksesi koko taivasta tai käytääksesi shaderin aurinkoa ja kuuta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.FAKE_DISPERSION_AMOUNT.comment = Säädä hajonnan määrä taiton sisällä. §bⓘ Mikä tämä on?§r Kun valo taittuu, todella vääristyneet osat saavat "kromaattisen poikkeman", mikä esittää prisman tai sateenkaaren ulkonäköä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.REFRACTION_SMUDGE_AMOUNT.comment = Säädä tuhrun määrä taiton sisällä. §bⓘ Mikä tämä on?§r Kun valo taittuu, todella vääristyneet osat tuhriintuvat. §cAiheuttaa visuaalista meteliä valon taitoksessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.RESOURCEPACK_SKY.comment =§bⓘ Mikä tämä on?§r Kytke päälle resurssipaketin tai modin taivaan tuki. Säädä asetuksia käyttämään koko taivasta tai shaderin aurinkoa ja kuuta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
     option.MATERIAL_AO.comment = Kytke päälle resurssipakettiin perustuva ympäristön okkluusio. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
     option.SNELLS_WINDOW.comment = §bⓘ Mikä tämä on?§r Tämä on tumma heijastava ympyrä jonka näet veden alla. Tämä on todellissen efektin, "kokonaisheijastuman", approximaatio. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin hyvin matala.
     
@@ -460,14 +460,14 @@ screen.Post_Processing = Jälkikäsittely
     option.CHROMATIC_ABERRATION_AMOUNT = Kromaattisen poikkeaman määrä
         suffix.CHROMATIC_ABERRATION_AMOUNT =%
         value.CHROMATIC_ABERRATION_AMOUNT.0 = §cPOIS
-    option.VIGNETTE_AMOUNT = Vignette Amount
+    option.VIGNETTE_AMOUNT = Vinjetin Määrä
         suffix.VIGNETTE_AMOUNT =%
         value.VIGNETTE_AMOUNT.0 = §cPOIS
-    option.FILM_GRAIN_AMOUNT =  Film Grain Amount
+    option.FILM_GRAIN_AMOUNT =  Filmirakeiden Määrä
         suffix.FILM_GRAIN_AMOUNT =%
         value.FILM_GRAIN_AMOUNT.0 = §cPOIS
 
-    screen.FLASHLIGHT_SETTING = Flashlight Settings
+    screen.FLASHLIGHT_SETTING = Taskulampun Asetukset
     screen.GAMEPLAY_EFFECTS = Pelin Näyttöefektit
     option.MOTION_AMOUNT = Näyttöefektien Liike
     option.WATER_ON_CAMERA_EFFECT_AMOUNT = Veteen menon ja poistumisen efektin määrä
@@ -498,21 +498,21 @@ screen.Post_Processing = Jälkikäsittely
 
     screen.Post_Processing.comment = Säädä kaiken jälkikäsittelyn asetuksia antialiasoinnista sävysovitukseen
     screen.Tonemapping.comment = Säädä väriin ja sävysovitukseen liittyviä asetuksia.
-    screen.Exposure.comment = Säädä valotukseenn liittyviä asetuksia.
+    screen.Exposure.comment = Säädä valotukseen liittyviä asetuksia.
     screen.DepthOfField.comment = Säädä syväterävyyteen liittyviä asetuksia.
     screen.Purkinje_effect.comment = Säädä Purkinjen ilmiöön liittyviä asetuksia.
     option.SHARPENING_AMOUNT.comment = Säädä kuvaan käytettävä kontrastiherkän terävöityksen määrää. Tämä voi palauttaa antialiasoinnissa tai skaalauksessa menetettyjä yksityiskohtia.
     option.BLOOM_STRENGTH.comment = Säädä kuvaan käytettävän bloomin määrää. §bⓘ Mikä tämä on?§r Bloom on pehmeä hehku joka korostaa valon kirkkautta.
-    screen.TAA_OPTIONS.comment = Säädä antialiasointtiin liittyviä asetuksia.
+    screen.TAA_OPTIONS.comment = Säädä antialiasointiin liittyviä asetuksia.
     option.SCREENSHOT_MODE.comment = §aTÄMÄ EI VAIKUTA LAATUUN MILLÄÄN TAVALLA§r. Kytke päälle kuvein kerrytys pienimetelistä kuvaa varten. §bⓘ Mikä tämä on?§r Kasaa kuvia päällekkäin seuraavaan kuvaan, kuin pitkävalotuksinen valokuva.
     option.TAA.comment = Kytke päälle temporaalinen antialiasointi. Tämä poistaa sahalaitaiset reunat, pehmentää kuvaa ja auttaa vähentämään meteliä. Aiheuttaa haamukuvia tai vanoja sillä se käyttää edellisiä kuvia saadakseen lisätietoa maailmasta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    option.BLEND_FACTOR.comment = Säädä kuinka paljon kuvahistoriaa käytetään. Korkeilla arvoilla se riippuu vähemmän kuvahistoriasta, joten kuva voi välkkyä ja olla meluisa. matalat arvot riippuvat enemmän kuvahistoriasta, joten kuva voi olla vähemmän meluisa, mutta sisältää enemmän vanoja ja tuhrua.
+    option.BLEND_FACTOR.comment = Säädä kuinka paljon kuvahistoriaa käytetään. Korkeat arvot riippuvat vähemmän kuvahistoriasta, joten kuva voi välkkyä ja olla meluisa. Matalat arvot riippuvat enemmän kuvahistoriasta, joten kuva voi olla vähemmän meluisa, mutta sisältää enemmän vanoja ja tuhrua.
     option.TAA_UPSCALING.comment = Kytke päälle temporaalinen skaalaus. Tämä säilyttää hyvin laatua pienempiresoluutioisesta kuvasta skaalatessa. jolloin saat tyypilliseen skaalaukseen verrattuna korkealta näyttävän resoluution ja säilyttää hyvän suorituskyvyn.
-    option.SCALE_FACTOR.comment = Säädä mistä resoluution murot-osasta skaalata - §aalle 0.50x ei ole suositeltu, se sallitaan vain huvin vuoksi!§r
+    option.SCALE_FACTOR.comment = Säädä mistä resoluution murto-osasta skaalata - §aalle 0.50x ei ole suositeltu, se sallitaan vain huvin vuoksi!§r
 
     screen.COLOR_GRADING.comment = Edistyneet värimäärittelyn asetukset
-    option.LUMINANCE_CURVE.comment = Kytke päälle sävykäyrä. Tämä on erillään verimäärittelystä ja tapahtuu ensin.
-    option.COLOR_GRADING_ENABLED.comment = Kytke päälle värimäärittely. RGB-liukurit eivät vaikuta kirkkauteen. Tämä tapahtuu sävykäyrän jälkeen
+    option.LUMINANCE_CURVE.comment = Kytke päälle sävykäyrä. Tämä on erillään värimäärittelystä ja tapahtuu ensin.
+    option.COLOR_GRADING_ENABLED.comment = Kytke päälle värimäärittely. RGB-liukusäätimet eivät vaikuta kirkkauteen. Tämä tapahtuu sävykäyrän jälkeen
 
     option.TAA_MODE.comment = §bTavallinen:§r paras antialiasointikyky - käyttää enemmän värinäsiirtoja, mutta tarvitsee enemmän kuvahistoriaa (aseta sekoitustekijä pienemmäksi), välkkyy enemmän ja saa aikaan enemmän liikeartefakteja. §bHerkkä:§r huonoin antialiasointikyky - käyttää vähemmän värinäsiirtoja, mutta tarvitsee vähemmän kuvahistoriaa (aseta sekoitustekijä suuremmaksi), joten se tuottaa vähemmän liikeartefakteja. §bTemporaalinen Skaalaus:§r Renderöi shaderi matalammalla resoluutiolla, ja skaalaa se näyttöön sopivaan kokoon - tuottaa PALJON artefakteja.
     option.MOTION_BLUR_AMOUNT.comment = §bⓘ Mikä tämä on?§r Saa näytön sumenemaan suuntaa, johon käännät kameraa, tai mihin suuntaan liikut maailmassa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
@@ -521,7 +521,7 @@ screen.Post_Processing = Jälkikäsittely
     option.FILM_GRAIN_AMOUNT.comment = §bⓘ Mikä tämä on?§r Tekee kuvasta "rakeisen". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
     
     option.WATER_ON_CAMERA_EFFECT_AMOUNT.comment = §bⓘ Mikä tämä on?§r Näyttää vesipisaroilta tai roiskeelta näytöllä kun poistut vedestä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
-    option.ON_FIRE_DISTORT_EFFECT_AMOUNT.comment = §bⓘ Mikä tämä on?§r Näyttää kuuman ilman aiheuttmalta vääristymältä, kun palat tai uit laavassa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.ON_FIRE_DISTORT_EFFECT_AMOUNT.comment = §bⓘ Mikä tämä on?§r Näyttää kuuman ilman aiheuttamalta vääristymältä, kun palat tai uit laavassa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
 
     option.LOW_HEALTH_EFFECT_START.comment = §bⓘ Mikä tämä on?§r Sykkivä punainen väri, kun elämäpisteitä on vähän jäljellä. Säädä kuinka vähän elämäpisteitä tulee olla jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
     option.CRITICALLY_LOW_HEALTH_EFFECT_START.comment =§bⓘ Mikä tämä on?§r Mustavalkoinen väritys kun elämäpisteitä on TODELLA vähän. Säädä kuinka vähän elämäpisteitä tulee olla, jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala.
@@ -564,7 +564,7 @@ screen.Color_Processing = Värien prosessointi
     option.TONEMAP.comment = §bⓘ Mikä tämä on?§r Sovittaa sisäisen värialueen SDR-näyttöäsi varten, jotta se näyttää hyvältä. Ohjaa yleistä värien käsittelyä - kontrastia, värikylläisyyttä, valkopistettä, mustapistettä, sävyä, yms - jokainen näyttää erilaiselta .
     option.SATURATION.comment = §bⓘ Mikä tämä on?§r Hallitsee kuvan värikkyyttä. negatiivinen arvo vie värin pois - positiivinen arvo tekee väreistä kirkkaammat.
     option.CROSSTALK.comment = §bⓘ Mikä tämä on?§r Värikylläisyyden muuttuja - vaikuttaa kuvan KIRKKAIDEN osien värikylläisyyteen.
-    option.WHITE_BALANCE.comment = §bⓘ Mikä tämä on?§r Säätää, kuinka lämmin tai viileä kuva on - tasapainottaa sinisiä ja punaisia sävyjä.
+    option.WHITE_BALANCE.comment = §bⓘ Mikä tämä on?§r Säätää kuinka lämmin tai viileä kuva on - tasapainottaa sinisiä ja punaisia sävyjä.
     
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.Camera_Settings = Kameran Asetukset
@@ -616,7 +616,7 @@ screen.Camera_Settings = Kameran Asetukset
     option.COLOR_KEY_B = Sinisen määrä
     option.COLOR_KEY_INVERT = Käännä Väritetty Alue
     option.COLOR_KEY_RANGE = Etäisyys Kamerasta
-        value.COLOR_KEY_RANGE.-1 = §bⓘ oputon Etäisyys
+        value.COLOR_KEY_RANGE.-1 = §bⓘ Loputon Etäisyys
         suffix.COLOR_KEY_RANGE=m
     option.COLOR_KEY_WIDTH = Väritetyn Alueen Leveys
         value.COLOR_KEY_WIDTH.0 = §bⓘ Ala tietyn etäisyyden päässä
@@ -625,9 +625,9 @@ screen.Camera_Settings = Kameran Asetukset
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
     option.DOF_QUALITY.comment= §bⓘ Mikä tämä on?§r Tämä on "Epätarkka sumeus etu- ja taka-alalla kun kamera kohdistaa linssinsä johonkin, eli "boke". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
-    option.MANUAL_FOCUS.comment= §bⓘ Mikä tämä on?§r Säädä, miten kameran linssi fokusoituu. "Automaattinen Fokus" fokusoi katseen kohteeseen. "Kirkkausliukusäädin" mahdollistaa fokuksen säätämisen käyttämällä videoasetusten kirkkauden liukusäädintä. "Manuaalinen Fokus" Fokusoi tiettyyn pisteeseen jonkin etäisyyden päähän kamerasta metreinä.
+    option.MANUAL_FOCUS.comment= §bⓘ Mikä tämä on?§r Säädä miten kameran linssi fokusoituu. "Automaattinen Fokus" fokusoi katseen kohteeseen. "Kirkkausliukusäädin" mahdollistaa fokuksen säätämisen käyttämällä videoasetusten kirkkauden liukusäädintä. "Manuaalinen Fokus" Fokusoi tiettyyn pisteeseen jonkin etäisyyden päähän kamerasta metreinä.
     option.DOF_ANAMORPHIC_RATIO.comment= §bⓘ Mikä tämä on?§r Anamorfisen linssivääristymän jäljitelmä, joka saa fokuksen tai "boken" venymään. 
-    option.DoF_Adaptation_Speed.comment = §bⓘ Mikä tämä on?§r Säätää, kuinka nopeasti automaattinen fokus siirtyy katseen kohteeseen.
+    option.DoF_Adaptation_Speed.comment = §bⓘ Mikä tämä on?§r Säätää kuinka nopeasti automaattinen fokus siirtyy katseen kohteeseen.
     option.FAR_BLUR_ONLY.comment = §bⓘ Mikä tämä on?§r Rajoittaa fokuksen sumeuden vain kaukaisiin kohteisiin.
     option.REMOVE_HAND_BLUR.comment = §bⓘ Mikä tämä on?§r Poistaa kaiken sumeuden kädestäsi.
     option.DOF_DISPERSION_MULT.comment = §bⓘ Mikä tämä on?§r Lisää sinisen ja punaisen värisiirtymän hienoa efektiä varten.
@@ -960,26 +960,26 @@ screen.ATMOSPHERICS = Ympäristö
     ption.CLOUD_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjoja, joita pilvet heittävät niiden alla olevaan maastoon ja sumuun. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen
     ption.DAILY_WEATHER_PROFILE.comment = Kyke päälle päivittäin muuttuva sää. §bⓘ Mikä tämä on?§r Shaderi vaihtelee kymmenen eri sääproprofiilin välillä. Kun tämä on päällä, et voi säätää pilvipeitteen asetuksia. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
     ption.CHOOSE_RANDOM_WEATHER_PROFILE.comment = §bⓘ Mikä tämä on?§r Anna shaderin valita satunnainen päivä alla olevista. Kun tämä on pois päältä, Shaderi valitsee päivän järjestyksessä.
-    ption.Cloud_Speed.comment = §bⓘ Mikä tämä on?§r Säätää, kuinka nopeasti pilvet liikkuvat päivän kulkiessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    ption.Rain_coverage.comment = Säädä, kuinka paljon taivaasta pilvet peittävät sateella.
+    ption.Cloud_Speed.comment = §bⓘ Mikä tämä on?§r Säätää kuinka nopeasti pilvet liikkuvat päivän kulkiessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    ption.Rain_coverage.comment = Säädä kuinka paljon taivaasta pilvet peittävät sateella.
 
     option.CloudLayer0.comment          = Kytke päälle pienten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
-    option.CloudLayer0_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
-    option.CloudLayer0_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
-    option.CloudLayer0_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat.
+    option.CloudLayer0_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer0_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer0_height.comment   = Säädä kuinka korkealla nämä pilvet ovat.
 
     option.CloudLayer1.comment          = Kytke päälle suurten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
-    option.CloudLayer1_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
-    option.CloudLayer1_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
-    option.CloudLayer1_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN PIENET PILVET§r
+    option.CloudLayer1_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer1_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer1_height.comment   = Säädä kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN PIENET PILVET§r
 
     option.CloudLayer2.comment          = Kytke päälle hyvin korkeiden ja ohuiden pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    option.CloudLayer2_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
-    option.CloudLayer2_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
-    option.CloudLayer2_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN SUURET PILVET§r
+    option.CloudLayer2_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer2_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer2_height.comment   = Säädä kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN SUURET PILVET§r
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.Climate = Ilmaston Asetukset
+screen.Climate = Vuodenajat
     
     option.Seasons = Kausittaiset värit
     option.Season_Length = Vuodenajan pituus (Päivinä)
@@ -1103,7 +1103,7 @@ screen.Water = Veden Asetukset
         option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT = Imeytymisnopeus §bⓘ Suora Valo
         option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT = Imeytymisnopeus §bⓘ Ympäristön Valo
         option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS = Vedenalainen Sumun Minimikirkkaus
-        option.Water_Absorb_R = unainen Imeytyminen
+        option.Water_Absorb_R = Punainen Imeytyminen
         option.Water_Absorb_G = Vihreä Imeytyminen
         option.Water_Absorb_B = Sininen Imeytyminen
 
@@ -1119,15 +1119,15 @@ screen.Water = Veden Asetukset
     option.Water_Absorb_R.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
     option.Water_Absorb_G.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
     option.Water_Absorb_B.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
-    option.WATER_DEPTH_FREQUENCY_ALL_LIGHT.comment = §bⓘ Mikä tämä on?§r Kuinka nopeasti vesi imee valoa matkalla. Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.WATER_DEPTH_FREQUENCY_ALL_LIGHT.comment = §bⓘ Mikä tämä on?§r Kuinka nopeasti vesi imee valoa matkalla. Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näkee huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
     option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
     option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
     option.USE_WATER_BLOCK_TEXTURE.comment = §bⓘ Mikä tämä on?§r Kytke päälle Vanilla-veden tekstuuri vedessä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.PATCHY_WAVE_BLEND.comment =  §bⓘ Mikä tämä on?§r Säädä, kuinka sisemmät ja ulommat laikut sekoittuvat keskenään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.WAVES_A_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka "ruuhkainen" aallokko on sisemmissä laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
-    option.WAVES_B_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka "ruuhkainen" aallokko on ulommissa laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
-    option.WATER_WAVE_SPEED.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka nopeasti aallot liikkuvat. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.WATER_WAVE_STRENGTH.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka vahvoja alloista tulee. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.PATCHY_WAVE_BLEND.comment =  §bⓘ Mikä tämä on?§r Säädä kuinka sisemmät ja ulommat laikut sekoittuvat keskenään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WAVES_A_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä kuinka "ruuhkainen" aallokko on sisemmissä laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WAVES_B_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä kuinka "ruuhkainen" aallokko on ulommissa laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WATER_WAVE_SPEED.comment = §bⓘ Mikä tämä on?§r Säädä kuinka nopeasti aallot liikkuvat. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WATER_WAVE_STRENGTH.comment = §bⓘ Mikä tämä on?§r Säädä kuinka vahvoja aalloista tulee. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
     option.MINIMUM_WATER_ABSORBANCE.comment = §bⓘ Mikä tämä on?§r Hallitsee veden kirkkautta matalikoissa. AUTOMAATTINEN tekee vedestä kirkasta ulkona, mutta rajoittaa arvoa sisätiloissa jotta vesi näkyy selkeämmin. §dTHIS SETTING DOES NOT IMPACT UNDER-WATER VISUALS. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
     option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS.comment = §bⓘ Mikä tämä on?§r Sääddä taustalla viipyvän veenalaisen sumun kirkkautta. Näkyvissä enimmäkseen silloin, kun vedenalainen sumu on erittäin tummaa.
 
@@ -1168,7 +1168,7 @@ screen.MOD_SETTINGS = Tuetut Modit
     screen.VOXY_SETTINGS = Voxy §cⓘ IRIS VAADITAAN§r
     screen.DISTANT_HORIZONS_SETTINGS = Distant Horizons §cⓘ IRIS VAADITAAN§r
     option.DH_OVERDRAW_PREVENTION = Ylipiirron Esto
-    option.OVERDRAW_MAX_DISTANCE = Ylipiirron Eston Maksimietäisyys
+    option.OVERDRAW_MAX_DISTANCE = Ylipiirron Eston Maksimikantama
         value.OVERDRAW_MAX_DISTANCE.0 = Rajaton
         value.OVERDRAW_MAX_DISTANCE.32 = 2 Lohkoa
         value.OVERDRAW_MAX_DISTANCE.48 = 3 Lohkoa
