@@ -432,7 +432,7 @@ screen.Post_Processing = Jälkikäsittely
         suffix.SHARPENING_AMOUNT =%
 		    option.BLOOM_STRENGTH = Bloomin Kerroin
     screen.TAA_OPTIONS = Antialiasoinnin Asetukset
-        option.SCREENSHOT_MODE = Näyttökaappaustila §bⓘ piilota HUD/GUI käyttääksesi§r
+        option.SCREENSHOT_MODE = Ruutukaappaustila §bⓘ piilota HUD/GUI käyttääksesi§r
         option.TAA_MODE = TAA:n Tila
         value.TAA_MODE.0 = §cPOIS
         value.TAA_MODE.1 = Tavallinen
@@ -577,9 +577,9 @@ screen.Camera_Settings = Kameran Asetukset
         value.DOF_QUALITY.1=Matala
         value.DOF_QUALITY.2=Kohtalainen
         value.DOF_QUALITY.3=Korkea
-        value.DOF_QUALITY.4=Ultra
-        value.DOF_QUALITY.5=Värinä §aDISABLE AUTOFOCUS & ENABLE SCREENSHOT MODE
-    	option.MANUAL_FOCUS=Fokusointi
+        value.DOF_QUALITY.4=Hyvin Korkea
+        value.DOF_QUALITY.5=Värinä §aPOISTA KÄYTÖSTÄ AUTOMAATTINEN FOKUS JA KYTKE PÄÄLLE RUUTUKAAPPAUSTILA
+    	option.MANUAL_FOCUS=Polttoväli
     	suffix.MANUAL_FOCUS=m
         option.DOF_ANAMORPHIC_RATIO=Anamorfinen suhde
         value.MANUAL_FOCUS.-2=Automaattinen fokus
@@ -665,17 +665,17 @@ screen.VOLUMETRICS = Volymetriikka
     screen.Cave_Fog = Luolasumu
         option.Cave_Fog = Luolasumu
         option.CaveFogFallOff = Sumun Lasku
-        option.CaveFogColor_R = Sumun Punainen
-        option.CaveFogColor_G = Sumun Vihreä
-        option.CaveFogColor_B = Sumun Sininen
+        option.CaveFogColor_R = Sumun Punainen Väri
+        option.CaveFogColor_G = Sumun Vihreä Väri
+        option.CaveFogColor_B = Sumun Sininen Väri
 
     screen.END_AND_NETHER_FOG = Äären ja Hornan Sumu
-        option.END_STORM_DENSTIY = Ääärimyrskyn Tiheys
+        option.END_STORM_DENSTIY = Äärimyrskyn Tiheys
         option.NETHER_PLUME_DENSITY = Hornasavun Tiheys
 
     option.SMALL_CUMULUS_LABEL = Pieni Kumuluskerros
     option.LARGE_CUMULUS_LABEL = Suuri Kumuluskerros
-    option.ALTOSTRATUS_LABEL = Altostratuskerros
+    option.ALTOSTRATUS_LABEL = Verhopilvikerros
     value.SMALL_CUMULUS_LABEL.0 = §f↓
     value.LARGE_CUMULUS_LABEL.0 = §f↓
     value.ALTOSTRATUS_LABEL.0 = §f↓
@@ -693,10 +693,10 @@ screen.VOLUMETRICS = Volymetriikka
 
     option.CloudLayer0 = Pienet Kumuluspilvet
     option.CloudLayer1 = Suuret Kumuluspilvet
-    option.CloudLayer2 = Altostratuspilvet
-    screen.CloudLayer0_config = Pienten Kumuluspilvien Säätö §cTEMPORARY SUBMENU§r 
-    screen.CloudLayer1_config = Suurten Kumuluspilvien Säätö §cTEMPORARY SUBMENU§r 
-    screen.CloudLayer2_config = Altostratuspilvien Säätö §cTEMPORARY SUBMENU§r 
+    option.CloudLayer2 = Verhopilvet
+    screen.CloudLayer0_config = Pienten Kumuluspilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
+    screen.CloudLayer1_config = Suurten Kumuluspilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
+    screen.CloudLayer2_config = Verhopilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
 
     option.CloudLayer0_height   = Korkeus
     option.CloudLayer0_scale    = Skaala
@@ -711,18 +711,18 @@ screen.VOLUMETRICS = Volymetriikka
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
     screen.Fog.comment = Säädä sädemarssintaan pohjautuvaan volymetriseen tai etäisyyteen perustuvan sumun asetuksia.
-    option.VL_RENDERING_RESOLUTION_SCALE.comment = §bⓘ Mikä tämä on?§r Säädä, millä resoluutiion murto-osalla volymetriset efektit, kuten sumu ja pilvet renderöidään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
+    option.VL_RENDERING_RESOLUTION_SCALE.comment = §bⓘ Mikä tämä on?§r Säädä, millä resoluution murto-osalla volymetriset efektit, kuten sumu ja pilvet renderöidään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
     option.VL_SAMPLES.comment = Säädä volymetrisen sumun laatua. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
     option.BLOOMY_FOG.comment = Säädä sumuun käytettävän bloomin vahvuutta. §bⓘ Mikä tämä on?§r Saa sumun näyttämään pehmeältä ja auttaa piilottamaan meteliä. Voi aiheuttaa välkyntää yksityiskohtaisissa reunoissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
     option.Haze_amount.comment = Säädä kuinka tiheä ilmakehä on ympärilläsi. §bⓘ Mikä tämä on?§r Kaukainen sininen utu.
     option.RainFog_amount.comment = Säädä sumun tiheyttä sateella.
     option.BorderFog.comment = §bⓘ Mikä tämä on?§r Kytke päälle sumu, joka pyrkii piilottamaan lautautuvat lohkot. Koska taivas on kaikkialla, tämä on vaikea tehdä hyvin. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
 
-    screen.TOD_fog.comment = Säädä tiettyyn kellonaikaan ilmestyvän sumun tiheyttä.
+    screen.TOD_fog.comment = Säädä tiettyyn kellonaikaan esiintyvän sumun tiheyttä.
     option.TOD_FOG_AMOUNT.comment = Säädä kokonaista sumun määrää tiettyinä kellonaikoina. Ei vaikuta ilmakehän utuun. 
 
-    screen.Cave_Fog.comment = Säädä pimeihin paikkoin, kuten luoliin ilmestyvän sumun asetuksia.
-    option.Cave_Fog.comment = Kytke päälle pimeisiin paikkoihin ilmestyvä sumu. Shaderi ei kykene erottamaan milloin pelaaja on luolassa, joten tämä sumu voi ilmestyä muualle kuin luoliin. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    screen.Cave_Fog.comment = Säädä pimeissä paikoissa, kuten luolissa esiintyvän sumun asetuksia.
+    option.Cave_Fog.comment = Kytke päälle pimeissä paikoissa esiintyvä sumu. Shaderi ei kykene erottamaan milloin pelaaja on luolassa, joten tämä sumu voi esiintyä muualla kuin luolissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
     option.CaveFogFallOff.comment = Säädä kuinka nopeasti sumun liukuväri saavuttaa kirkkaiman pisteensä.
 
     option.END_STORM_DENSTIY.comment =  §bⓘ Mikä tämä on?§r Tumma pilvimäinen sumu ääressä. Säädä äärimyrskyn tiheyttä.
@@ -732,7 +732,7 @@ screen.VOLUMETRICS = Volymetriikka
 screen.ATMOSPHERICS = Ympäristö
     option.WIND_SYSTEM_MODE = Tuulijärjestelmä
         value.WIND_SYSTEM_MODE.-1 = §cPOIS§r
-        value.WIND_SYSTEM_MODE.0 = §bⓘ PÄÄLLÄ + Poista kasvillisuus
+        value.WIND_SYSTEM_MODE.0 = §bⓘ PÄÄLLÄ + Jätä Kasvillisuus Pois
         value.WIND_SYSTEM_MODE.1 = §bⓘ PÄÄLLÄ
 
     screen.DAILY_WEATHER = Päivittäiset Sään Esiasetukset
@@ -754,7 +754,7 @@ screen.ATMOSPHERICS = Ympäristö
 
     screen.RAINY_WEATHER = Sateisen Sään Esiasetukset
     option.USE_CUSTOM_DAILY_RAIN_PROFILE = Sateisen Sään Tila
-        value.USE_CUSTOM_DAILY_RAIN_PROFILE.0 = BSisäänrakennettu
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.0 = Sisäänrakennettu
         value.USE_CUSTOM_DAILY_RAIN_PROFILE.1 =§f↓§r Käytä vain esiasetusta 1 §f↓§r
         value.USE_CUSTOM_DAILY_RAIN_PROFILE.2 =§f↓§r Käytä Esiasetuksia 1-2 §f↓§r
         value.USE_CUSTOM_DAILY_RAIN_PROFILE.3 =§f↓§r Käytä Esiasetuksia 1-3 §f↓§r
@@ -1109,7 +1109,7 @@ screen.Water = Veden Asetukset
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    option.Dirt_Amount.comment = §bⓘ Mikä tämä on?§r Säädä kuinka paljon likaa veessä on. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.Dirt_Amount.comment = §bⓘ Mikä tämä on?§r Säädä kuinka paljon likaa vedessä on. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
     option.Dirt_Scatter_R.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
     option.Dirt_Scatter_G.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
     option.Dirt_Scatter_B.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
@@ -1198,8 +1198,8 @@ screen.MOD_SETTINGS = Tuetut Modit
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
     option.TOGGLE_VL_FOG.comment = Yksi suuri painike joka kytkee kaiken sumun pois päältä.
-    option.DISTANT_HORIZONS_SHADOWMAP.comment =  §cTÄMÄ ASETUS TUHOAA SUORITYSKYVYN, JA SAA VARJOT NÄYTTÄMÄÄN HUONOLTA§r. Aseta varjokantamaksi 32 lohkoa tai enemmän. Aseta varjojen resoluutioki 4096 tai enemmän
-    screen.PHYSICS_MOD_OCEAN.comment = Physics Modin meri tuetaan. Modilla on omat asetukset sijainnissa §bpelin asetukset -> physics settings -> ocean§r
+    option.DISTANT_HORIZONS_SHADOWMAP.comment =  §cTÄMÄ ASETUS TUHOAA SUORITYSKYVYN, JA SAA VARJOT NÄYTTÄMÄÄN HUONOLTA§r. Aseta varjokantamaksi 32 lohkoa tai enemmän. Aseta varjojen resoluutioksi 4096 tai enemmän
+    screen.PHYSICS_MOD_OCEAN.comment = Physics Modin meri tuetaan. Modilla on omat asetuksensa sijainnissa §bpelin asetukset -> physics settings -> ocean§r
     
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 option.USE_CUSTOM_DIFFUSE_LIGHTING_COLORS = Mukautetut hajonnan värit
