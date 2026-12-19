@@ -135,7 +135,7 @@ screen.Direct_Light = Suora Valo
     option.Max_Filter_Depth.comment = Säädä auringon kokoa. Jos aurinko on suurempi, varjot pehmenevät kun ne lähestyvät niitä heittäviä kappaleita.
     option.TRANSLUCENT_COLORED_SHADOWS.comment = §bⓘ Mikä tämä on?§r Tämä efekti antaa värjätyn lasin kaltaisten läpikuultavien asioiden värittää auringonvalon kun se kulkee niiden läpi. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
     option.RENDER_PLAYER_SHADOWS.comment = §bⓘ Mikä tämä on?§r Configure if the player contributes to the ShadowMap. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r mitätön
-    option.ENTITY_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjokartan etäisyyden murto-osa, jonka kantamalta kohteet voivat osallistua varjokarttaan. Tai poista varjokartta käytöstä kaikilta kohteilta parannettua suorituskykyä varten, kun kohteita on paljon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+    option.ENTITY_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjokartan kantaman murto-osa, jonka kantamalta kohteet voivat osallistua varjokarttaan. Tai poista varjokartta käytöstä kaikilta kohteilta parannettua suorituskykyä varten, kun kohteita on paljon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
 screen.Ambient_light = Ympäristön Valo
@@ -729,14 +729,14 @@ screen.VOLUMETRICS = Volymetriikka
     option.NETHER_PLUME_DENSITY.comment =  §bⓘ Mikä tämä on?§r Paksu, hehkuva tornimainen savu hornassa. Säädä hornasavun tiheyttä.
    
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.ATMOSPHERICS = Atmosferiikka
+screen.ATMOSPHERICS = Ympäristö
     option.WIND_SYSTEM_MODE = Tuulijärjestelmä
         value.WIND_SYSTEM_MODE.-1 = §cPOIS§r
         value.WIND_SYSTEM_MODE.0 = §bⓘ PÄÄLLÄ + Poista kasvillisuus
         value.WIND_SYSTEM_MODE.1 = §bⓘ PÄÄLLÄ
 
     screen.DAILY_WEATHER = Päivittäiset Sään Esiasetukset
-    option.USE_CUSTOM_DAILY_WEATHER_PROFILE = Päivittäisen Sään TIla
+    option.USE_CUSTOM_DAILY_WEATHER_PROFILE = Päivittäisen Sään Tila
         value.USE_CUSTOM_DAILY_WEATHER_PROFILE.0 = Sisäänrakennettu
         value.USE_CUSTOM_DAILY_WEATHER_PROFILE.1 =§f↓§r Käytä vain esiasetusta 1 §f↓§r
         value.USE_CUSTOM_DAILY_WEATHER_PROFILE.2 =§f↓§r Käytä Esiasetuksia 1-2 §f↓§r
@@ -956,280 +956,280 @@ screen.ATMOSPHERICS = Atmosferiikka
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    screen.Clouds.comment = Configure settings related to the raymarched volumetric clouds.
-    ption.CLOUD_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Configure the shadows that are casted from the clouds onto the ground and fog below them. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen
-    ption.DAILY_WEATHER_PROFILE.comment = Toggle the weather that changes every day. §bⓘ Mikä tämä on?§r There are 10 weather profiles that the shader cycles through every day. You cannot change any cloud coverage settings when this is enabled. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    ption.CHOOSE_RANDOM_WEATHER_PROFILE.comment = §bⓘ Mikä tämä on?§r Configure the shader to randomly choose the weather from one of the days below. When this is turned off, the shader will choose the day in order.
-    ption.Cloud_Speed.comment = §bⓘ Mikä tämä on?§r Configure how fast the clouds move as the day goes by. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    ption.Rain_coverage.comment = Configure how much of the sky the clouds cover during rain.
+    screen.Clouds.comment = Säädä sädemarssintaan perustuvien volymetristen pilvien asetuksia.
+    ption.CLOUD_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjoja, joita pilvet heittävät niiden alla olevaan maastoon ja sumuun. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen
+    ption.DAILY_WEATHER_PROFILE.comment = Kyke päälle päivittäin muuttuva sää. §bⓘ Mikä tämä on?§r Shaderi vaihtelee kymmenen eri sääproprofiilin välillä. Kun tämä on päällä, et voi säätää pilvipeitteen asetuksia. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    ption.CHOOSE_RANDOM_WEATHER_PROFILE.comment = §bⓘ Mikä tämä on?§r Anna shaderin valita satunnainen päivä alla olevista. Kun tämä on pois päältä, Shaderi valitsee päivän järjestyksessä.
+    ption.Cloud_Speed.comment = §bⓘ Mikä tämä on?§r Säätää, kuinka nopeasti pilvet liikkuvat päivän kulkiessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    ption.Rain_coverage.comment = Säädä, kuinka paljon taivaasta pilvet peittävät sateella.
 
-    option.CloudLayer0.comment          = Toggle the layer of clouds that are small. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
-    option.CloudLayer0_coverage.comment = Configure how much of the sky these clouds cover.
-    option.CloudLayer0_density.comment  = Configure how dense, or thick these clouds are.
-    option.CloudLayer0_height.comment   = Configure the height at which these clouds fly at.
+    option.CloudLayer0.comment          = Kytke päälle pienten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
+    option.CloudLayer0_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer0_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer0_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat.
 
-    option.CloudLayer1.comment          = Toggle the layer of clouds that are large. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
-    option.CloudLayer1_coverage.comment = Configure how much of the sky these clouds cover.
-    option.CloudLayer1_density.comment  = Configure how dense, or thick these clouds are.
-    option.CloudLayer1_height.comment   = Configure the height at which these clouds fly at. §cTHESE CANNOT BE LOWER THAN THE SMALL CLOUDS§r
+    option.CloudLayer1.comment          = Kytke päälle suurten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
+    option.CloudLayer1_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer1_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer1_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN PIENET PILVET§r
 
-    option.CloudLayer2.comment          = Toggle the layer of clouds that are very high and thin. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    option.CloudLayer2_coverage.comment = Configure how much of the sky these clouds cover.
-    option.CloudLayer2_density.comment  = Configure how dense, or thick these clouds are.
-    option.CloudLayer2_height.comment   = Configure the height at which these clouds fly at. §cTHESE CANNOT BE LOWER THAN THE LARGE CLOUDS§r
+    option.CloudLayer2.comment          = Kytke päälle hyvin korkeiden ja ohuiden pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.CloudLayer2_coverage.comment = Säädä, kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer2_density.comment  = Säädä, kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer2_height.comment   = Säädä, kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN SUURET PILVET§r
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.Climate = Climate Settings
+screen.Climate = Ilmaston Asetukset
     
-    option.Seasons = Seasonal Colors
-    option.Season_Length = Season Length (In Days)
-	option.Start_Season = Starting Season
-		value.Start_Season.0 = Summer (Default)
-		value.Start_Season.1 = Fall
-		value.Start_Season.2 = Winter
-		value.Start_Season.3 = Spring
-    option.Snowy_Winter = Snow During Winter
-    screen.Summer_colors = Summer Colors
-        option.Summer_R = Red Amount
-        option.Summer_G = Green Amount
-        option.Summer_B = Blue Amount
-        option.Summer_Leaf_R = Red Amount (for leaves)
-        option.Summer_Leaf_G = Green Amount (for leaves)
-        option.Summer_Leaf_B = Blue Amount (for leaves)
+    option.Seasons = Kausittaiset värit
+    option.Season_Length = Vuodenajan pituus (Päivinä)
+	option.Start_Season = Aloitusvuodenaika
+		value.Start_Season.0 = Kesä (OLetus)
+		value.Start_Season.1 = Syksy
+		value.Start_Season.2 = Talvi
+		value.Start_Season.3 = Kevät
+    option.Snowy_Winter = Lumi Talvella
+    screen.Summer_colors = Kesän Värit
+        option.Summer_R = Punaisen Määrä
+        option.Summer_G = Vihreän Määrä
+        option.Summer_B = Sinisen Määrä
+        option.Summer_Leaf_R = Lehtien Punaisen Määrä
+        option.Summer_Leaf_G = Lehtien Vihreän Määrä
+        option.Summer_Leaf_B = Lehtien Sinisen Määrä
 
-    screen.Fall_colors = Fall Colors
-        option.Fall_R = Red Amount
-        option.Fall_G = Green Amount
-        option.Fall_B = Blue Amount
-        option.Fall_Leaf_R = Red Amount (for leaves)
-        option.Fall_Leaf_G = Green Amount (for leaves)
-        option.Fall_Leaf_B = Blue Amount (for leaves)
+    screen.Fall_colors = Syksyn Värit
+        option.Fall_R = Punaisen Määrä
+        option.Fall_G = Vihreän Määrä
+        option.Fall_B = Sinisen Määrä
+        option.Fall_Leaf_R = Lehtien Punaisen Määrä
+        option.Fall_Leaf_G = Lehtien Vihreän Määrä
+        option.Fall_Leaf_B = Lehtien Sinisen Määrä
 
     screen.Winter_colors = Winter Colors
-        option.Winter_R = Red Amount
-        option.Winter_G = Green Amount
-        option.Winter_B = Blue Amount
-        option.Winter_Leaf_R = Red Amount (for leaves)
-        option.Winter_Leaf_G = Green Amount (for leaves)
-        option.Winter_Leaf_B = Blue Amount (for leaves)
+        option.Winter_R = Punaisen Määrä
+        option.Winter_G = Vihreän Määrä
+        option.Winter_B = Sinisen Määrä
+        option.Winter_Leaf_R = Lehtien Punaisen Määrä
+        option.Winter_Leaf_G = Lehtien Vihreän Määrä
+        option.Winter_Leaf_B = Lehtien Sinisen Määrä
 
     screen.Spring_colors = Spring Colors
-        option.Spring_R = Red Amount
-        option.Spring_G = Green Amount
-        option.Spring_B = Blue Amount
-        option.Spring_Leaf_R = Red Amount (for leaves)
-        option.Spring_Leaf_G = Green Amount (for leaves)
-        option.Spring_Leaf_B = Blue Amount (for leaves)
+        option.Spring_R = Punaisen Määrä
+        option.Spring_G = Vihreän Määrä
+        option.Spring_B = Sinisen Määrä
+        option.Spring_Leaf_R = Lehtien Punaisen Määrä
+        option.Spring_Leaf_G = Lehtien Vihreän Määrä
+        option.Spring_Leaf_B = Lehtien Sinisen Määrä
         
-    screen.SWAMP = Swamp
+    screen.SWAMP = Suo
         option.SWAMP_ENV = Swamp Environment
         option.SWAMP_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
         option.SWAMP_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
-        option.SWAMP_R = Red Amount
-        option.SWAMP_G = Green Amount
-        option.SWAMP_B = Blue Amount
+        option.SWAMP_R = Punaisen Määrä
+        option.SWAMP_G = Vihreän Määrä
+        option.SWAMP_B = Sinisen Määrä
 
-    screen.JUNGLE = Jungle
-        option.JUNGLE_ENV = Jungle Environment
+    screen.JUNGLE = Viidakko
+        option.JUNGLE_ENV = Viidakon Ympäristö
         option.JUNGLE_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
         option.JUNGLE_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
-        option.JUNGLE_R = Red Amount
-        option.JUNGLE_G = Green Amount
-        option.JUNGLE_B = Blue Amount
+        option.JUNGLE_R = Punaisen Määrä
+        option.JUNGLE_G = Vihreän Määrä
+        option.JUNGLE_B = Sinisen Määrä
 
-    screen.DARKFOREST = Dark Forest
-        option.DARKFOREST_ENV = Dark Forest Environment
+    screen.DARKFOREST = Tumma Metsä
+        option.DARKFOREST_ENV = Tumman Metsän Ympäristö
         option.DARKFOREST_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
         option.DARKFOREST_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
-        option.DARKFOREST_R = Red Amount
-        option.DARKFOREST_G = Green Amount
-        option.DARKFOREST_B = Blue Amount
+        option.DARKFOREST_R = Punaisen Määrä
+        option.DARKFOREST_G = Vihreän Määrä
+        option.DARKFOREST_B = Sinisen Määrä
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    screen.Climate.comment = Configure settings related to the climate, like seasonal colors, daily weather, and biome specific fog.
-    screen.Seasons.comment = Seasonal colors that cycle through, summer, fall, winter, and spring.
-    option.Seasons.comment = Seasonal colors that cycle through, summer, fall, winter, and spring. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    option.Season_Length.comment = Control how long a single season lasts, in minecraft days.
-    option.Snowy_Winter.comment = Toggle snow during winter. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    screen.Summer_colors.comment = Configure the colors of vegetation during summer.
-    screen.Fall_colors.comment = Configure the colors of vegetation during fall.
-    screen.Winter_colors.comment = Configure the colors of vegetation during winter.
-    screen.Spring_colors.comment = Configure the colors of vegetation during spring.
-    option.PER_BIOME_ENVIRONMENT.comment = Toggle all special environments that only appear in some biomes. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
-    screen.SWAMP.comment = Configure the environment in this biome type.
-    option.SWAMP_ENV.comment = Toggle the environment only for this biome type. The other biome environments remain active even if this one is disabled.
-    screen.JUNGLE.comment = Configure the environment in this biome type.
-    option.JUNGLE_ENV.comment = Toggle the environment only for this biome type. The other biome environments remain active even if this one is disabled.
-    screen.DARKFOREST.comment = Configure the environment in this biome type.
-    option.DARKFOREST_ENV.comment = Toggle the environment only for this biome type. The other biome environments remain active even if this one is disabled.
+    screen.Climate.comment = Säädä ilmastoon liittyivä asetuksia, kuten kausittaisia värejä, päivittäistä säätä tai biomikohtaista sumua.
+    screen.Seasons.comment = Kausittaiset värit jotka vaihtelevat kesän, syksyn, talven ja kevään mukaan.
+    option.Seasons.comment = Kausittaiset värit jotka vaihtelevat kesän, syksyn, talven ja kevään mukaan. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.Season_Length.comment = Säädä kuinka pitkä yksi vuodenaika on, Minecraftin päivinä.
+    option.Snowy_Winter.comment = Kytke päälle lumi talvella. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    screen.Summer_colors.comment = Säädä kasvillisuuden värejä kesällä.
+    screen.Fall_colors.comment = Säädä kasvillisuuden värejä syksyllä.
+    screen.Winter_colors.comment = Säädä kasvillisuuden värejä talvella.
+    screen.Spring_colors.comment = Säädä kasvillisuuden värejä keväällä.
+    option.PER_BIOME_ENVIRONMENT.comment = Kytke päälle erityisympäristöt jotka esiintyvät vain tietyissä biomeissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    screen.SWAMP.comment = Säädä tämän biomityypin ympäristöä.
+    option.SWAMP_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
+    screen.JUNGLE.comment = Säädä tämän biomityypin ympäristöä.
+    option.JUNGLE_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
+    screen.DARKFOREST.comment = Säädä tämän biomityypin ympäristöä.
+    option.DARKFOREST_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
     
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.Water = Water Settings
+screen.Water = Veden Asetukset
 
-    option.WATER_WAVE_STRENGTH = Total Wave Strength
-    option.WATER_WAVE_SPEED = Wave Animation Speed
-    option.WAVES_A_RADIUS = Wave Frequency §bⓘ Inner Patches
-    option.WAVES_B_RADIUS = Wave Frequency §bⓘ Outer Patches
-    option.PATCHY_WAVE_BLEND = Inner/Outer Patches Blending
-    option.SNELLS_WINDOW = Snell's Window
-    option.USE_WATER_BLOCK_TEXTURE = Water Block Texture
-    option.MINIMUM_WATER_ABSORBANCE = Minimum Water Absorbance
-        value.MINIMUM_WATER_ABSORBANCE.-1 = AUTO
+    option.WATER_WAVE_STRENGTH = Kokonainen Aaltojen Vahvuus
+    option.WATER_WAVE_SPEED = Aaltojen Animaation Nopeus
+    option.WAVES_A_RADIUS = Aaltojen Taajuus §bⓘ Sisemmät Laikut
+    option.WAVES_B_RADIUS = Aaltojen Taajuus §bⓘ Ulommat Laikut
+    option.PATCHY_WAVE_BLEND = Sisempien ja Ulompien Laikkujen Sekoitus
+    option.SNELLS_WINDOW = Snellin Ikkuna
+    option.USE_WATER_BLOCK_TEXTURE = Vesikuution Tekstuuri
+    option.MINIMUM_WATER_ABSORBANCE = Veden Minimiabsorboivuus
+        value.MINIMUM_WATER_ABSORBANCE.-1 = AUTOMAATTINEN
 
-    option.FAKE_REFRACTION_AMOUNT = Refraction Amount
+    option.FAKE_REFRACTION_AMOUNT = Taiton Määrä
     value.FAKE_REFRACTION_AMOUNT.0 = §cPOIS
     suffix.FAKE_REFRACTION_AMOUNT =%
 
-    option.FAKE_DISPERSION_AMOUNT = Rainbow Dispersion Amount
+    option.FAKE_DISPERSION_AMOUNT = Sateenkaarihajonnan määrä
     value.FAKE_DISPERSION_AMOUNT.0 = §cPOIS
     suffix.FAKE_DISPERSION_AMOUNT =%
 
-    option.REFRACTION_SMUDGE_AMOUNT = Smudge Amount
+    option.REFRACTION_SMUDGE_AMOUNT = Tuhrun määrä
     value.REFRACTION_SMUDGE_AMOUNT.0 = §cPOIS
     suffix.REFRACTION_SMUDGE_AMOUNT =%
 
-    screen.WATER_DIRT_SETTINGS = Water Dirt Levels
-        option.Dirt_Amount = Dirt Levels
-        option.Dirt_Scatter_R = Scatter Red
-        option.Dirt_Scatter_G = Scatter Green
-        option.Dirt_Scatter_B = Scatter Blue
-        option.Dirt_Absorb_R = Absorb Red
-        option.Dirt_Absorb_G = Absorb Green
-        option.Dirt_Absorb_B = Absorb Blue
+    screen.WATER_DIRT_SETTINGS = Veden Likatasot
+        option.Dirt_Amount = Likatasot
+        option.Dirt_Scatter_R = Punainen Hajonta
+        option.Dirt_Scatter_G = Vihreä Hajonta
+        option.Dirt_Scatter_B = Sininen Hajonta
+        option.Dirt_Absorb_R = Punainen Imeytyminen
+        option.Dirt_Absorb_G = Vihreä Imeytyminen
+        option.Dirt_Absorb_B = Sininen Imeytyminen
     
-    screen.WATER_ABSORPTION_SETTINGS = Water Light Absorption
-        option.WATER_DEPTH_FREQUENCY_ALL_LIGHT = Absorption Rate §bⓘ All Light
-        option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT = Absorption Rate §bⓘ Direct Light
-        option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT = Absorption Rate §bⓘ Ambient Light
-        option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS = Minimum Underwater Fog Brightness
-        option.Water_Absorb_R = Absorb Red
-        option.Water_Absorb_G = Absorb Green
-        option.Water_Absorb_B = Absorb Blue
+    screen.WATER_ABSORPTION_SETTINGS = Veden Valon Absorbanssi
+        option.WATER_DEPTH_FREQUENCY_ALL_LIGHT = Imeytymisnopeus §bⓘ Kaikki Valo
+        option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT = Imeytymisnopeus §bⓘ Suora Valo
+        option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT = Imeytymisnopeus §bⓘ Ympäristön Valo
+        option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS = Vedenalainen Sumun Minimikirkkaus
+        option.Water_Absorb_R = unainen Imeytyminen
+        option.Water_Absorb_G = Vihreä Imeytyminen
+        option.Water_Absorb_B = Sininen Imeytyminen
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    option.Dirt_Amount.comment = §bⓘ Mikä tämä on?§r Control how much dirt is mixed inside the water. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.Dirt_Scatter_R.comment = §bⓘ Mikä tämä on?§r Think of this as how much color is "added" by the dirt.
-    option.Dirt_Scatter_G.comment = §bⓘ Mikä tämä on?§r Think of this as how much color is "added" by the dirt.
-    option.Dirt_Scatter_B.comment = §bⓘ Mikä tämä on?§r Think of this as how much color is "added" by the dirt.
-    option.Dirt_Absorb_R.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the dirt.
-    option.Dirt_Absorb_G.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the dirt.
-    option.Dirt_Absorb_B.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the dirt.
-    option.Water_Absorb_R.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the water.
-    option.Water_Absorb_G.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the water.
-    option.Water_Absorb_B.comment = §bⓘ Mikä tämä on?§r Think of this as how much light is "sucked up" by the water.
-    option.WATER_DEPTH_FREQUENCY_ALL_LIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Light gets sucked away quickly, creating darker water with worse visibility. Low values = Light gets sucked away less, creating higher visibility as light can travel over distance freely.
-    option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Light gets sucked away quickly, creating darker water with worse visibility. Low values = Light gets sucked away less, creating higher visibility as light can travel over distance freely.
-    option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Light gets sucked away quickly, creating darker water with worse visibility. Low values = Light gets sucked away less, creating higher visibility as light can travel over distance freely.
-    option.USE_WATER_BLOCK_TEXTURE.comment = §bⓘ Mikä tämä on?§r Enable the Vanilla water block texture within the water. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.PATCHY_WAVE_BLEND.comment =  §bⓘ Mikä tämä on?§r Adjust how the inner and outer patches blend and transition into the other. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.WAVES_A_RADIUS.comment = §bⓘ Mikä tämä on?§r Configure how "busy" the waves are in the inner wave patches. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
-    option.WAVES_B_RADIUS.comment = §bⓘ Mikä tämä on?§r Configure how "busy" the waves are in the outer wave patches. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
-    option.WATER_WAVE_SPEED.comment = §bⓘ Mikä tämä on?§r Configure how quickly the waves move. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.WATER_WAVE_STRENGTH.comment = §bⓘ Mikä tämä on?§r configure how strong the waves appear overall. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.MINIMUM_WATER_ABSORBANCE.comment = §bⓘ Mikä tämä on?§r This controls how "clear" the water is in shallow areas. AUTO allows water to be clear outdoors, but adjusts to be at a minimum value of 7 when indoors, to make it clearly visible. §dTHIS SETTING DOES NOT IMPACT UNDER-WATER VISUALS. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
-    option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS.comment = §bⓘ Mikä tämä on?§r configure the brightness of the under water fog that lingers in the background. mostly visible when the underwater fog is super dark.
+    option.Dirt_Amount.comment = §bⓘ Mikä tämä on?§r Säädä kuinka paljon likaa veessä on. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.Dirt_Scatter_R.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Scatter_G.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Scatter_B.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Absorb_R.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä.
+    option.Dirt_Absorb_G.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä.
+    option.Dirt_Absorb_B.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä
+    option.Water_Absorb_R.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.Water_Absorb_G.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.Water_Absorb_B.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.WATER_DEPTH_FREQUENCY_ALL_LIGHT.comment = §bⓘ Mikä tämä on?§r Kuinka nopeasti vesi imee valoa matkalla. Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.USE_WATER_BLOCK_TEXTURE.comment = §bⓘ Mikä tämä on?§r Kytke päälle Vanilla-veden tekstuuri vedessä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.PATCHY_WAVE_BLEND.comment =  §bⓘ Mikä tämä on?§r Säädä, kuinka sisemmät ja ulommat laikut sekoittuvat keskenään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WAVES_A_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka "ruuhkainen" aallokko on sisemmissä laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WAVES_B_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka "ruuhkainen" aallokko on ulommissa laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WATER_WAVE_SPEED.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka nopeasti aallot liikkuvat. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WATER_WAVE_STRENGTH.comment = §bⓘ Mikä tämä on?§r Säädä, kuinka vahvoja alloista tulee. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.MINIMUM_WATER_ABSORBANCE.comment = §bⓘ Mikä tämä on?§r Hallitsee veden kirkkautta matalikoissa. AUTOMAATTINEN tekee vedestä kirkasta ulkona, mutta rajoittaa arvoa sisätiloissa jotta vesi näkyy selkeämmin. §dTHIS SETTING DOES NOT IMPACT UNDER-WATER VISUALS. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS.comment = §bⓘ Mikä tämä on?§r Sääddä taustalla viipyvän veenalaisen sumun kirkkautta. Näkyvissä enimmäkseen silloin, kun vedenalainen sumu on erittäin tummaa.
 
 ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.World = World
+screen.World = Maailma
 
-    option.WAVY_SPEED = Waving Foliage Speed
-    option.FOLIAGE_ANIMATION_AMOUNT = Waving Foliage Amount
+    option.WAVY_SPEED = Huojuvan Kasvillisuuden Nopeus
+    option.FOLIAGE_ANIMATION_AMOUNT = Huojuvan Kasvillisuuden Määrä
         value.FOLIAGE_ANIMATION_AMOUNT.0 = §cPOIS
         suffix.FOLIAGE_ANIMATION_AMOUNT = %
 
-    option.CURVATURE_AMOUNT = Planet Curvature Amount §bⓘ Voxy Not Supported§r
+    option.CURVATURE_AMOUNT = Planeetan Kaarevuuden Määrä §bⓘ Ei tue Voxyä§r
         value.CURVATURE_AMOUNT.0 = §cPOIS
         suffix.CURVATURE_AMOUNT = %
 
-    option.SKY_GROUND = Atmosphere ground
+    option.SKY_GROUND = Ilmakehän maanpinta
     
-    option.AEROCHROME_MODE=Aerochrome Mode
-    option.AEROCHROME_PINKNESS=Aerochrome Red:Pink Ratio
-    option.AEROCHROME_WOOL_ENABLED=Aerochrome Wool
-    option.AEROCHROME_MODE.comment = Infrared Film. Google "Aerochrome" to get an idea of what it does.
-    option.AEROCHROME_PINKNESS.comment = Higher = Pink. Lower = Red
-    option.AEROCHROME_WOOL_ENABLED.comment = Technically wool things should be affected but it ruins a lot of builds.   nable to be more technically correct.
+    option.AEROCHROME_MODE=Aerokromitila
+    option.AEROCHROME_PINKNESS=Aerokromin puna-pinkkisuhde
+    option.AEROCHROME_WOOL_ENABLED=Aerokromivilla
+    option.AEROCHROME_MODE.comment = Ifrapunafilmi Googlaa "Aerochrome" jos haluat tietää mitä tämä tekee.
+    option.AEROCHROME_PINKNESS.comment = Korkeampi = Pinkki. Matalampi = Punainen
+    option.AEROCHROME_WOOL_ENABLED.comment = Teknisesti ottaen tämän tulisi vaikuttaa villaan, mutta se pilaa suuren osan rakennelmista. Kytke päälle jos haluat olla teknisesti korrektimpi.
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    screen.World.comment = Configure settings for various things that happen in the world, from waving plants to water related settings.
-    screen.Water.comment = Configure settings related to the water.
-    screen.Waving_Stuff.comment = Configure settings related to waving things.
-    option.WAVY_PLANTS.comment = Toggle waving plants. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
-    option.WAVY_STRENGTH.comment = Configure the amount the plants wave.
-    option.WAVY_SPEED.comment = Configure the speed the plants wave.
-    option.SKY_GROUND.comment = §bⓘ Mikä tämä on?§r This is the dark bottom half of the sky that WOULD be the ground, if minecraft had infinite render distance. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala. §cdisabling this is very slightly slower than having it on due to extra math.§r
+    screen.World.comment = Säädä erilaisten maailmassa tapahtuvien asioiden asetuksia, aina huojuvasta kasvillisuudesta veteen liittyviin asetuksiin asti.
+    screen.Water.comment = Säädä veteen liittyviä asetuksia.
+    screen.Waving_Stuff.comment = Säädä huojuviin asioihin liittyviäasetuksia.
+    option.WAVY_PLANTS.comment = Kytke päälle huojuvat kasvit. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.WAVY_STRENGTH.comment = Säädä kuinka paljon kasvit huojuvat.
+    option.WAVY_SPEED.comment = Säädä kuinka nopeasti kasvit huojuvat.
+    option.SKY_GROUND.comment = §bⓘ Mikä tämä on?§r Taivaan tummempi alapuolisko joka olisi maa, jos Minecraftissa olisi ääretön näköetäisyys. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala. §cpois päältä kytkeminen on hieman hitaampi ylimääräisen matikan takia.§r
     
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.MOD_SETTINGS = Supported Mods
+screen.MOD_SETTINGS = Tuetut Modit
 
     screen.VOXY_SETTINGS = Voxy §cⓘ IRIS VAADITAAN§r
     screen.DISTANT_HORIZONS_SETTINGS = Distant Horizons §cⓘ IRIS VAADITAAN§r
-    option.DH_OVERDRAW_PREVENTION = Overdraw prevention
-    option.OVERDRAW_MAX_DISTANCE = Max distance for overdraw prevention 
-        value.OVERDRAW_MAX_DISTANCE.0 = Unlimited
-        value.OVERDRAW_MAX_DISTANCE.32 = 2 Chunks
-        value.OVERDRAW_MAX_DISTANCE.48 = 3 Chunks
-        value.OVERDRAW_MAX_DISTANCE.64 = 4 Chunks
-        value.OVERDRAW_MAX_DISTANCE.80 = 5 Chunks
-        value.OVERDRAW_MAX_DISTANCE.96 = 6 Chunks
-        value.OVERDRAW_MAX_DISTANCE.112 = 7 Chunks
-        value.OVERDRAW_MAX_DISTANCE.128 = 8 Chunks
-        value.OVERDRAW_MAX_DISTANCE.144 = 9 Chunks
-        value.OVERDRAW_MAX_DISTANCE.160 = 10 Chunks
-        value.OVERDRAW_MAX_DISTANCE.176 = 11 Chunks
-        value.OVERDRAW_MAX_DISTANCE.192 = 12 Chunks
-        value.OVERDRAW_MAX_DISTANCE.208 = 13 Chunks
-        value.OVERDRAW_MAX_DISTANCE.224 = 14 Chunks
-        value.OVERDRAW_MAX_DISTANCE.240 = 15 Chunks
-        value.OVERDRAW_MAX_DISTANCE.256 = 16 Chunks
-    option.DH_AMBIENT_OCCLUSION = ambient occlusion on LOD chunks
-    option.DH_SUBSURFACE_SCATTERING = sub-surface scattering on LOD chunks
-    option.DH_SCREENSPACE_REFLECTIONS = screen-space reflections on LOD chunks
-    option.DISTANT_HORIZONS_SHADOWMAP = §c(DO NOT USE IF YOU DO NOT KNOW WHAT THIS IS)§r DH shadowmap support
-    option.TOGGLE_VL_FOG = Toggle Volumetric Fog
+    option.DH_OVERDRAW_PREVENTION = Ylipiirron Esto
+    option.OVERDRAW_MAX_DISTANCE = Ylipiirron Eston Maksimietäisyys
+        value.OVERDRAW_MAX_DISTANCE.0 = Rajaton
+        value.OVERDRAW_MAX_DISTANCE.32 = 2 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.48 = 3 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.64 = 4 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.80 = 5 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.96 = 6 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.112 = 7 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.128 = 8 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.144 = 9 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.160 = 10 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.176 = 11 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.192 = 12 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.208 = 13 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.224 = 14 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.240 = 15 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.256 = 16 Lohkoa
+    option.DH_AMBIENT_OCCLUSION = Ympäristön okkluusio LOD-lohkoissa
+    option.DH_SUBSURFACE_SCATTERING = Pinnanalainen sironta LOD-lohkoissa
+    option.DH_SCREENSPACE_REFLECTIONS = Näytötilan heijastukset LOD-lohkoissa
+    option.DISTANT_HORIZONS_SHADOWMAP = §c(ÄLÄ KÄYTÄ JOS ET TIEDÄ MIKÄ TÄMÄ ON)§r DH:n varjokartan tuki
+    option.TOGGLE_VL_FOG = Kytke päälle volymetrinen sumu
 
     screen.PHYSICS_MOD_OCEAN = Physics Mod §c⚠ LUE KUVAUS§r
 
-    screen.COLORWHEEL_SETTINGS = Colorwheel Settings §cⓘ IRIS VAADITAAN§r
+    screen.COLORWHEEL_SETTINGS = Colorwheel-Asetukset §cⓘ IRIS VAADITAAN§r
 
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
-    option.TOGGLE_VL_FOG.comment = one big button to just turn all the fog off.
-    option.DISTANT_HORIZONS_SHADOWMAP.comment =  §cTHIS SETTING WILL DESTROY PERFORMANCE THIS WILL MAKE SHADOWS LOOK BLOCKY, FLICKERY, AND LOW DETAIL§r. set shadow distance to 32 chunks (or more). set shadow resolution to 4096 (or more)
-    screen.PHYSICS_MOD_OCEAN.comment = The ocean of physics mod is supported. The mod has its own settings for it located in §bgame options -> physics settings -> ocean§r
+    option.TOGGLE_VL_FOG.comment = Yksi suuri painike joka kytkee kaiken sumun pois päältä.
+    option.DISTANT_HORIZONS_SHADOWMAP.comment =  §cTÄMÄ ASETUS TUHOAA SUORITYSKYVYN, JA SAA VARJOT NÄYTTÄMÄÄN HUONOLTA§r. Aseta varjokantamaksi 32 lohkoa tai enemmän. Aseta varjojen resoluutioki 4096 tai enemmän
+    screen.PHYSICS_MOD_OCEAN.comment = Physics Modin meri tuetaan. Modilla on omat asetukset sijainnissa §bpelin asetukset -> physics settings -> ocean§r
     
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-option.USE_CUSTOM_DIFFUSE_LIGHTING_COLORS = Custom Diffuse Colors
+option.USE_CUSTOM_DIFFUSE_LIGHTING_COLORS = Mukautetut hajonnan värit
 
-    option.DIRECTLIGHT_DIFFUSE_R = Sun R
-    option.DIRECTLIGHT_DIFFUSE_G = Sun G
-    option.DIRECTLIGHT_DIFFUSE_B = Sun B
-    option.INDIRECTLIGHT_DIFFUSE_R = Ambient R
-    option.INDIRECTLIGHT_DIFFUSE_G = Ambient G
-    option.INDIRECTLIGHT_DIFFUSE_B = Ambient B
-    option.USE_CUSTOM_CLOUD_LIGHTING_COLORS = Custom Cloud Colors
-    option.DIRECTLIGHT_CLOUDS_R = Sun R
-    option.DIRECTLIGHT_CLOUDS_G = Sun G
-    option.DIRECTLIGHT_CLOUDS_B = Sun B
-    option.INDIRECTLIGHT_CLOUDS_R = Ambient R
-    option.INDIRECTLIGHT_CLOUDS_G = Ambient G
-    option.INDIRECTLIGHT_CLOUDS_B = Ambient B
+    option.DIRECTLIGHT_DIFFUSE_R = Auringon Punainen
+    option.DIRECTLIGHT_DIFFUSE_G = Auringon Vihreä
+    option.DIRECTLIGHT_DIFFUSE_B = Auringon Sininen
+    option.INDIRECTLIGHT_DIFFUSE_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_DIFFUSE_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_DIFFUSE_B = Ympäristön Sininen
+    option.USE_CUSTOM_CLOUD_LIGHTING_COLORS = Mukautetut Pilvien Värit
+    option.DIRECTLIGHT_CLOUDS_R = Auringon Punainen
+    option.DIRECTLIGHT_CLOUDS_G = Auringon Vihreä
+    option.DIRECTLIGHT_CLOUDS_B = Auringon Sininen
+    option.INDIRECTLIGHT_CLOUDS_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_CLOUDS_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_CLOUDS_B = Ympäristön Sininen
     option.USE_CUSTOM_FOG_LIGHTING_COLORS = Custom Fog Colors
-    option.DIRECTLIGHT_FOG_R = Sun R
-    option.DIRECTLIGHT_FOG_G = Sun G
-    option.DIRECTLIGHT_FOG_B = Sun B
-    option.INDIRECTLIGHT_FOG_R = Ambient R
-    option.INDIRECTLIGHT_FOG_G = Ambient G
-    option.INDIRECTLIGHT_FOG_B = Ambient B
-    option.USE_CUSTOM_SKY_GROUND_LIGHTING_COLORS = Custom Sky Ground Color
-    option.SKY_GROUND_R = Ground R
-    option.SKY_GROUND_G = Ground G
-    option.SKY_GROUND_B = Ground B
+    option.DIRECTLIGHT_FOG_R = Auringon Punainen
+    option.DIRECTLIGHT_FOG_G = Auringon Vihreä
+    option.DIRECTLIGHT_FOG_B = Auringon Sininen
+    option.INDIRECTLIGHT_FOG_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_FOG_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_FOG_B = Ympäristön Sininen
+    option.USE_CUSTOM_SKY_GROUND_LIGHTING_COLORS = Taivaan Maanpinnan Mukautettu Väri
+    option.SKY_GROUND_R = Maanpinnan Punainen
+    option.SKY_GROUND_G = Maanpinnan Vihreä
+    option.SKY_GROUND_B = Maanpinnan Sininen
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
 
  ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
-screen.DEBUG_SETTINGS = §cDebugging§r/Experimental Settings
+screen.DEBUG_SETTINGS = §cVirheenkorjaus§r/Kokeelliset Asetukset
  ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
