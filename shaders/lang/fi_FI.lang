@@ -1,0 +1,1235 @@
+§c⚠ LUE KUVAUS§r
+§c⚠ PALJON NÄKYVÄÄ METELIÄ§r
+§a⚠ VAIKUTUS SUORITUSKYKYYN:§r
+§cⓘ IRIS VAADITAAN§r
+§bⓘ Mikä tämä on?§r
+§c⚠⚠⚠§r
+§cPOIS§r
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Sun_and_Moon_Colors = Auringon/Kuun Värit
+
+    option.sun_illuminance = Auringon Kirkkaus
+    option.moon_illuminance = Kuun Kirkkaus
+    option.MOONPHASE_BASED_MOONLIGHT = Kuun vaiheeseen perustuvat kirkkaustasot
+
+    option.colortype = coloring mode
+        value.colortype.1 = RGB color §b↑↑↑
+            option.sunColorR = Auringon Väri: Punainen
+            option.sunColorG = Auringon Väri: Vihreä
+            option.sunColorB = Auringon Väri: Sininen
+            option.moonColorR = Kuun Väri: Punainen
+            option.moonColorG = Kuun Väri: Vihreä
+            option.moonColorB = Kuun Väri: Sininen
+
+        value.colortype.2 = Lämpötila kelvininä §b↓↓↓
+            option.Sun_temp = Auringon värilämpö
+            suffix.Sun_temp = K
+            option.Moon_temp = Kuun Värilämpö
+            suffix.Moon_temp = K
+   
+    option.sunPathRotation = Auringon Kulma
+    suffix.sunPathRotation = °
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Sun_and_Moon_Colors.comment = §bⓘ Mikä tämä on?§r Säädä auringon tai kuun väriä.
+    option.sunPathRotation.comment = §bⓘ Mikä tämä on?§r Säädä auringon tai kuun kulmaa.
+    option.sun_illuminance.comment = §bⓘ Mikä tämä on?§r Säädä auringon kirkkautta.
+    option.moon_illuminance.comment = §bⓘ Mikä tämä on?§r Säädä kuun kirkkautta
+    option.MOONPHASE_BASED_MOONLIGHT.comment = §bⓘ Mikä tämä on?§r Kuun valaistus on erilainen joka yö. Tämä asetus säätää kuunvalon kirkkautta kuun hohteen perusteella. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Direct_Light = Suora Valo
+
+    screen.Shadows = Shadows
+        option.TRANSLUCENT_COLORED_SHADOWS = Läpikuultavat Värilliset Varjot
+        option.SCREENSPACE_CONTACT_SHADOWS = Näytötilan Varjot
+        value.ENTITY_SHADOW_AMOUNT.false = §cPOIS
+        option.RENDER_PLAYER_SHADOWS = Pelaajan Varjokartta.
+        option.shadowMapResolution = Varjokartan Resoluutio
+        value.shadowMapResolution.512 = 512 Pikseliä
+        value.shadowMapResolution.768 = 768 Pikseliä
+        value.shadowMapResolution.1024 = 1024 Pikseliä
+        value.shadowMapResolution.1536 = 1536 Pikseliä
+        value.shadowMapResolution.2048 = 2048 Pikseliä
+        value.shadowMapResolution.3172 = 3172 Pikseliä §c⚠⚠⚠§r
+        value.shadowMapResolution.4096 = 4096 Pikseliä §c⚠⚠⚠§r
+        value.shadowMapResolution.8192 = 8192 Pikseliä §c⚠⚠⚠§r
+
+    option.shadowDistance = Varjokartan kantama
+        value.shadowDistance.32.0 = 2 Lohkoa
+        value.shadowDistance.48.0 = 3 Lohkoa
+        value.shadowDistance.64.0 = 4 Lohkoa
+        value.shadowDistance.80.0 = 5 Lohkoa
+        value.shadowDistance.96.0 = 6 Lohkoa
+        value.shadowDistance.112.0 = 7 Lohkoa
+        value.shadowDistance.128.0 = 8 Lohkoa
+        value.shadowDistance.144.0 = 9 Lohkoa
+        value.shadowDistance.160.0 = 10 Lohkoa
+        value.shadowDistance.176.0 = 11 Lohkoa
+        value.shadowDistance.192.0 = 12 Lohkoa
+        value.shadowDistance.208.0 = 13 Lohkoa
+        value.shadowDistance.224.0 = 14 Lohkoa
+        value.shadowDistance.240.0 = 15 Lohkoa
+        value.shadowDistance.256.0 = 16 Lohkoa
+        value.shadowDistance.272.0 = 17 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.288.0 = 18 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.304.0 = 19 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.320.0 = 20 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.336.0 = 21 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.352.0 = 22 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.368.0 = 23 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.384.0 = 24 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.512.0 = 32 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.768.0 = 48 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.1024.0 = 64 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.1536.0 = 96 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.2048.0 = 128 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.4096.0 = 256 Lohkoa §c⚠⚠⚠§r
+        value.shadowDistance.8192.0 = 512 Lohkoa §c⚠⚠⚠§r
+
+    option.ENTITY_SHADOW_AMOUNT = Kohteiden Varjokartan kantama
+        value.ENTITY_SHADOW_AMOUNT.0 = §cPOIS§r §bⓘ sisältää kaikki kohteet§r
+        value.ENTITY_SHADOW_AMOUNT.1 = 1% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.2 = 2% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.3 = 3% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.4 = 4% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.5 = 5% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.6 = 10% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.7 = 20% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.8 = 30% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.9 = 40% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.10 = 50% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.11 = 60% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.12 = 70% of Varjokartan kantama §bⓘ vain olennoiller
+        value.ENTITY_SHADOW_AMOUNT.13 = 80% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.14 = 90% of Varjokartan kantama §bⓘ vain olennoille§r
+        value.ENTITY_SHADOW_AMOUNT.15 = 100% of Varjokartan kantama §bⓘ vain olennoille§r
+
+    screen.Filtering = Varjokartan Suodatuksen Asetukset
+        option.SHADOW_FILTER_SAMPLE_COUNT = Yksinkertaisen Varjokartan Näytteet
+        option.Min_Shadow_Filter_Radius = Varjojen Suodatuksen Minimikantama
+        option.Variable_Penumbra_Shadows = Muuttuva Puolivarjo
+        option.VPS_Search_Samples = VPS-Suodattimen Näytteet
+        option.Max_Shadow_Filter_Radius = Varjojen Suodatuksen Maksimikantama
+        option.Max_Filter_Depth = Auringon kokotekijä
+
+    option.LIGHTLEAKFIX_MODE = "valovuodon korjauksen" tila
+        value.LIGHTLEAKFIX_MODE.0 = §cPOIS§r §bⓘ auringonvalo vuotaa seinien läpi§r
+        value.LIGHTLEAKFIX_MODE.1 = raon täyttö/zoomaus. §bⓘ tekee varjoista kulmikkaita§r
+        value.LIGHTLEAKFIX_MODE.2 = käytä taivaan valotasoa. §bⓘ ei auringonvaloa pienillä valotasoilla§r
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Direct_Light.comment = Säädä aurinkoon ja varjoihin liittyviä asetuksia.
+    option.SCREENSPACE_CONTACT_SHADOWS.comment = §bⓘ Mikä tämä on?§r Nämä ovat kaukaisten kappaleiden ja pienten läheisten yksityiskohtien varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen; it is more expensive at higher resolutions.
+    option.shadowMapResolution.comment = §bⓘ Mikä tämä on?§r Maailman kappaleiden tuottamien auringonvalon varjojen laatu. Varjokartta on itsenäinen, pelaajan kamerasta erillinen kamera; sillä on oma "näytön resoluutionsa". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta hyvin korkeaan; Varjojen täytyy renderöidä kolmiulotteinen maailma toisen kerran auringon näkökulmasta, minkä takia se puolittaa suorituskyvyn.
+    option.shadowDistance.comment = §bⓘ Mikä tämä on?§r Suurin etäisyys, jolta varjokartta renderöi geometriaa. §c⚠⚠⚠ TÄMÄ EI VOI OLLA SUUREMPI KUIN VANILLA-NÄKÖETÄISYYS - TÄMÄ ASETUKSEN ASETTAMINEN SITÄ SUUREMMAKSI PILAA VARJOJEN LAADUN TURHAAN§r. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta hyvin korkeaan; Jos lohkojen renderöintietäisyys on suuri, varjoista tulee kalliimpia.
+    screen.Filtering.comment = Säädä varjoihin käytettäviä suodatusefektejä. 
+    option.SHADOW_FILTER_SAMPLE_COUNT.comment = Yksinkertaisen varjosuodattimen laatu. Tämä suodatin pehmentää varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen; Tämän korottamisen pitäisi vähentää meteliä varjojen reunoilla.
+    option.Min_Shadow_Filter_Radius.comment = Yksinkertaisen varjosuodattimen maksimipehmeys.
+    option.Variable_Penumbra_Shadows.comment = Tämä efekti pehmentää varjoja enemmän ja enemmän, mitä kauempana varjon heittänyt kappale on. Tätä efektiä käytettään korkeampilaatuisten varjojen ja pinnalaisen sironnan luomiseen. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan;
+    option.VPS_Search_Samples.comment = The quality of the variable penumbra shadow filter. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan; Tämän korottamisen pitäisi vähentää hyvin pehmeiden varjojen ja pinnanalaisen sironnan meteliä
+    option.Max_Shadow_Filter_Radius.comment = Suurinvarjon pehmeys, kun se on kaukana kappaleesta, joka heittää sen.
+    option.Max_Filter_Depth.comment = Säädä auringon kokoa. Jos aurinko on suurempi, varjot pehmenevät kun ne lähestyvät niitä heittäviä kappaleita.
+    option.TRANSLUCENT_COLORED_SHADOWS.comment = §bⓘ Mikä tämä on?§r Tämä efekti antaa värjätyn lasin kaltaisten läpikuultavien asioiden värjätä auringonvalon kun se kulkee niiden läpi. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+    option.RENDER_PLAYER_SHADOWS.comment = §bⓘ Mikä tämä on?§r Configure if the player contributes to the ShadowMap. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r mitätön
+    option.ENTITY_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjokartan kantaman murto-osa, jonka kantamalta kohteet voivat osallistua varjokarttaan. Tai poista varjokartta käytöstä kaikilta kohteilta, mikkä parantaa suorituskykyä kun kohteita on paljon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Ambient_light = Ympäristön Valo
+
+    screen.LPV = FloodFill-Värivalaistus §cⓘ IRIS VAADITAAN§r
+        option.LPV_ENABLED = FloodFill-Värivalaistus
+        option.LPV_SIZE = Värivalaistuksen kantama
+            value.LPV_SIZE.6 = 4 lohkoa
+            value.LPV_SIZE.7 = 8 lohkoa
+            value.LPV_SIZE.8 = 16 lohkoa
+        option.LPV_SATURATION = Valon Värikylläisyys
+            suffix.LPV_SATURATION=%
+        option.LPV_TINT_SATURATION = Lasin Värjäyksen Värikylläisyys
+            suffix.LPV_TINT_SATURATION=%
+        option.LPV_NORMAL_STRENGTH = Normaalien Vahvuus
+            suffix.LPV_NORMAL_STRENGTH = %
+            value.LPV_NORMAL_STRENGTH.0 = §cPOIS
+        option.LPV_ENTITY_LIGHTS = Kohteiden Valot
+        option.LPV_REDSTONE_LIGHTS = Punakiven Valot
+        option.LPV_COLORED_CANDLES = Värilliset Kynttilät
+        option.LPV_NOSHADOW_HACK = Iris <= 1.7.0-korjaus
+        option.LPV_VL_FOG_ILLUMINATION = Sumun Värivalaistus
+        option.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS = Sumun Värivalaistuksen Kirkkaus
+            suffix.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS=%
+        option.VANILLA_LIGHTMAP_MASK = Soihdun Valokartan Vanilla-Maski
+        option.LPV_FRUSTUM_OFFSET = Siirto
+            suffix.LPV_FRUSTUM_OFFSET=%
+
+    option.AO_in_sunlight = Käytä AO:ta Auringonvaloon
+    option.AO_Strength = AO:n Kerroin
+    option.GI_Strength = GI:n Kerroin
+    option.LONG_RANGE_SSRT = Pitkän Kantaman Säteenseuranta (SSRT)
+    option.UseQuarterResDepth = ota näytteitä neljäsosaresoluutiosyvyydestä (SSRT)
+    option.SKY_CONTRIBUTION_IN_SSRT = Korkealaatuinen Ympäristön Valaistus (SSRT)
+    option.ambientOcclusionLevel = Vanilla-AO:n määrä
+    option.MINIMUM_OUTDOOR_LIGHT = Valon Minimikirkkaus §bⓘ Ulkotiloissa§
+    option.MINIMUM_INDOOR_LIGHT = Minimum Light Brightness  §bⓘ Sisätiloissa§
+    option.indirect_effect = Epäsuoran Valaistuksen Tila
+        value.indirect_effect.VANILLA_AO = Vanilla-AO
+            value.indirect_effect.SSAO_FILTERED = SSAO
+            value.indirect_effect.SSAO_HQ = Korkealaatuinen SSAO
+            value.indirect_effect.GTAO = GTAO
+            value.indirect_effect.SSRT_AO = SSRT (vain AO) §c⚠ PALJON NÄKYVÄÄ METELIÄ§r
+            value.indirect_effect.SSRT_AO_GI = SSRT (AO + GI) §c⚠ PALJON NÄKYVÄÄ METELIÄ§r
+
+    screen.INDIRECT_LIGHT_COLORS = Valaistuksen Värit
+        option.ambient_brightness = Ympäristön Valon Kirkkaus
+        option.AmbientLight_R = ↑ Punaisen Valon Määrä
+        option.AmbientLight_G = ↑ Vihreän Valon Määrä
+        option.AmbientLight_B = ↑ Sinisen Valon Määrä
+    
+        option.TORCH_AMOUNT = Kuution Valon Kirkkaus
+        option.TORCH_R = ↑ Punaisen Valon Määrä
+        option.TORCH_G = ↑ Vihreän Valon Määrä
+        option.TORCH_B = ↑ Sinisen Valon Määrä
+
+    option.HANDHELD_LIGHTSOURCE_MODE = Kannettavan Valon Tila
+        value.HANDHELD_LIGHTSOURCE_MODE.0 = §cPOIS
+        value.HANDHELD_LIGHTSOURCE_MODE.1 = Pistevalo §bⓘ Valoa tuottavista tavaroista§
+        value.HANDHELD_LIGHTSOURCE_MODE.2 = Taskulappu §bⓘ Valoa tuottavista tavaroista§
+        value.HANDHELD_LIGHTSOURCE_MODE.3 = Taskulappu §bⓘ Aina päällä§r
+
+    screen.HANDHELD_LIGHTSOURCE_SETTINGS = Kannettavan Valon Asetukset
+
+        option.HANDHELD_LIGHTSOURCE_RANGE = Handheld Light Range
+            value.HANDHELD_LIGHTSOURCE_RANGE.0 = Käytä Pidellyn Esineen Valotasoa
+            value.HANDHELD_LIGHTSOURCE_RANGE.1 = 1 kuutio
+            suffix.HANDHELD_LIGHTSOURCE_RANGE = §c§r kuutiota
+
+        option.HANDHELD_LIGHTSOURCE_BRIGHTNESS = Kannettavan Valon Kirkkaus
+        option.HANDHELD_LIGHTSOURCE_RANGE = Kannettavan Valon Kantama
+        option.HANDHELD_LIGHTSOURCE_SPECULAR = Heijastukset Kannettavasta Valosta
+        option.HANDHELD_LIGHTSOURCE_R = ↑ Punaisen Valon Määrä
+        option.HANDHELD_LIGHTSOURCE_G = ↑ Vihreän Valon Määrä
+        option.HANDHELD_LIGHTSOURCE_B = ↑ Sinisen Valon Määrä
+        option.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS = Varjot Kannettavasta Valosta
+            value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.0 = §cPOIS
+            value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.1 = ON §bⓘ Ensimmäinen Ja Kolmas Persoona§r
+            value.HANDHELD_LIGHTSOURCE_SSRT_SHADOWS.2 = ON §bⓘ Vain Ensimmäinen Persoona§r
+
+        option.FLASHLIGHT_BOUNCED_INDIRECT = (Taskulamppu) Kimmonnut valo §c⚠ TÄLLÄ HETKELLÄ RIKKI§r
+        option.FLASHLIGHT_FOG_ILLUMINATION = (Taskulamppu) Sumun valaistus §c⚠ TÄLLÄ HETKELLÄ RIKKI§r
+        option.FLASHLIGHT_BRIGHTNESS_MULT = (Taskulamppu) Kirkkauskerroin
+        option.FLASHLIGHT_SIZE = (Taskulamppu) Taskulampun koko
+        option.FLASHLIGHT_BRIGHTNESS_FALLOFF_MULT = (Taskulamppu) Kantaman Hiipumiskerroin
+
+        option.HANDHELD_LIGHTSOURCE_FLICKER_MODE = Valon Välkkymisen Tila
+            value.HANDHELD_LIGHTSOURCE_FLICKER_MODE.0 = §cPOIS
+            value.HANDHELD_LIGHTSOURCE_FLICKER_MODE.1 = Kynttilän Liekki
+            value.HANDHELD_LIGHTSOURCE_FLICKER_MODE.2 = Hajoava Taskulamppu
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+    
+    screen.Ambient_light.comment = Säädä varjoisien paikkojen valaistukseen liittyviä asetuksia
+    option.AO_Strength.comment = Säädä SSAO:n, GTAO:n ja SSRT:n luoman ympäristön okkluusion vahvuutta. §bⓘ Mikä tämä on?§r Ympäristön okkluusio tarkoittaa pieniä pehmeitä varjoja nurkissa ja ahtaissa raoissa.
+    option.GI_Strength.comment = Säädä SSRT:n luoman globaalin valaistuksen vahvuutta. §bⓘ Mikä tämä on?§r Globaali valaistus tarkoittaa tässä tapauksessa valon kimpoamista pinnalta toiseen paikkaan.
+    option.LONG_RANGE_SSRT.comment = Kytke päälle pitkän kantaman näyttötilan säteenseuranta. Tämä sallii SSRT-valaistuksen kulkea PALJON pitemmälle sieltä missä se kimpoaa tai heitää varjoja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin suuri
+    option.SKY_CONTRIBUTION_IN_SSRT.comment = Anna SSRT:n ottaa huomioon koko taivas ja sumu ja luoda korkealaatuista valaistusta varjoisiin paikkoihin. Tämä voi aiheuttaa lisää meteliä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+
+    option.ambientOcclusionLevel.comment = Säädä vanilla-Minecraftin ympäristön okkluusion vahvuutta. §bⓘ Mikä tämä on?§r Tämä ympäristön ookkluusio on Minecraftissa myös ilman shadereita.
+    option.ambient_brightness.comment = Säädä varjoisien paikkojen valaistuksen kirkkautta
+    option.MIN_LIGHT_AMOUNT.comment = Säädä valon minimäärää varjoisissa paikoissa
+    option.indirect_effect.comment = Kytke päälle erilaisia efektejä jotka parantavat valaistuksen laatua varjoissa paikoissa. §aVAIKUTUS SUORITUSKYKYYN:§r. Vanilla-AO: hyvin matala. SSAO: vaihtelee pienestä kohtalaiseen. HQ SSAO: kohtalainen. GTAO: vaihtelee kohtalaisesta korkeaan. SSRT: vaihtelee korkeasta hyvin korkeaan - GI on hitaampi
+
+    screen.Ambient_Colors.comment = Säädä varjoisien paikkojen valon väriä.
+    screen.Torch_Colors.comment = Säädä soihtujen ja muiden valonlähteiden väriä.
+
+    option.LPV_SIZE.comment = Säätää värivalaistuksen alueen kokoa.
+    option.LPV_SATURATION.comment = Säätää värivalaistuksen värin vahvuutta.
+    option.LPV_TINT_SATURATION.comment = Säätää värivalaistuksen värin vahvuutta, kun se kulkee värjätyn lasin kaltaisten läpikuultavien kappaleiden läpi.
+    option.LPV_NORMAL_STRENGTH.comment = Säädä kuinka paljon pintanormaalit vaikuttavat valon suuntaan.
+    option.LPV_ENTITY_LIGHTS.comment = Salli kohteiden tuottaa värivaloa.
+    option.LPV_REDSTONE_LIGHTS.comment = Salli punakivikuutioiden tuottaa värivaloa.
+    option.LPV_COLORED_CANDLES.comment = Salli värillisten kynttilöiden tuottaa väriä vastaavaa värivaloa.
+    option.LPV_NOSHADOW_HACK.comment = Korjaus Iriksen versiota 1.7.0 varten! Sallii floodfill-värivalaistuksen toimia hornassa ja ääressä, mutta poistaa käytöstä kohteien ja pudotettujen tavaroiden valot.
+    option.LPV_VL_FOG_ILLUMINATION.comment = Salli värivalon valaista ympäröivää sumua.
+    option.LPV_VL_FOG_ILLUMINATION_BRIGHTNESS.comment = Säädä valaistun sumun kirkkautta.
+    option.LPV_FRUSTUM_OFFSET.comment = Korottaa näkyvän valaiistuksen kantamaa siirtämällä valaistuksen aluetta kameran osoittamaan suuntaan.
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Resource_Pack_Support = Materiaalien ja resurssipakettien Tuki
+    profile.labPBR = §aKäytä LabPBR-materiaaleja: ✔
+    profile.built_in = §aKäytä sisäänrakennettuja materiaaleja: ✔
+
+    screen.SPECULAR = Peilimäiset heijastukset
+        option.DEFERRED_SPECULAR = Maaston heijastukset
+        option.DEFERRED_SSR_QUALITY =^ Ympäristön heijastukset
+            value.DEFERRED_SSR_QUALITY.0 =§cPOIS
+            value.DEFERRED_SSR_QUALITY.1 = peilinäkymätila
+            suffix.DEFERRED_SSR_QUALITY = §§ näytteet
+        option.DEFERRED_BACKGROUND_REFLECTION =^ Taustaheijastukset
+        option.DEFERRED_ROUGH_REFLECTION =^ Karkeat heijastukset §c⚠ VOI AIHEUTTAA VISUAALISTA METELIÄ§r
+        option.FORWARD_SPECULAR = Heijastukset vedesä ja lasissa
+        option.FORWARD_SSR_QUALITY =^ Ympäristön heijastukset
+            value.FORWARD_SSR_QUALITY.0 =§cPOIS
+            value.FORWARD_SSR_QUALITY.1 = peilinäkymätila
+            suffix.FORWARD_SSR_QUALITY = §§ näytteet
+        option.FORWARD_BACKGROUND_REFLECTION =^ Taustaheijastukset
+        option.FORWARD_ROUGH_REFLECTION =^ Karkeat heijastukset §c⚠ VOI AIHEUTTAA VISUAALISTA METELIÄ§r
+        option.SUN_SPECULAR_MULT = Auringon ja kuun heijastus
+            value.SUN_SPECULAR_MULT.0 =§cPOIS
+            value.SUN_SPECULAR_MULT.1 = PÄÄLLÄ
+            suffix.SUN_SPECULAR_MULT =x kirkkaampi
+        option.ROUGHNESS_TRESHOLD = Heijastuksen näkyvyyden raja-arvo
+            value.ROUGHNESS_TRESHOLD.0.0 = ei raja-arvoa
+
+    screen.Emissives = Emissives / Hotavat Tekstuurit
+        option.Emissive_Brightness = Emissiokerroin
+        option.Emissive_Curve = Emissiokäyrä
+        option.EMISSIVE_TYPE = Tila
+            value.EMISSIVE_TYPE.0 = §cPOIS§r
+            value.EMISSIVE_TYPE.1 = Vain sisäänrakennettu
+            value.EMISSIVE_TYPE.2 = Sisäänrakennettu + LabPBR-Emissio
+            value.EMISSIVE_TYPE.3 = Vain LabPBR-Emissio
+
+    screen.Subsurface_Scattering = Pinnanalainen Sironta (SSS)
+        option.SSS_TYPE = Pinnanalaisen Sironnan Tila
+            value.SSS_TYPE.0 = §cPOIS§r
+            value.SSS_TYPE.1 = Vain sisäänrakennettu
+            value.SSS_TYPE.2 = Sisäänrakennettu + LabPBR-SSS
+            value.SSS_TYPE.3 = Vain LabPBR-SSS
+        option.LabSSS_Curve = LabPBR-SSS-Käyrä
+        option.MISC_BLOCK_SSS = SSS satunnaisille kuutioille
+        option.MOB_SSS = SSS olennoille
+        option.DIRECT_SSS_DENSITY_MULT = SSS:n Tiheyskerroin
+            suffix.DIRECT_SSS_DENSITY_MULT =x
+        option.Ambient_SSS = Epäsuoran Valon SSS
+        option.ambientsss_brightness = Epäsuoran Valon SSS:n Kirkkaus
+            suffix.ambientsss_brightness =x
+        option.INDIRECT_SSS_ABSORBANCE_AMOUNT  = Epäsuoran Valon SSS:n Värikylläisyyden Tehostus
+            suffix.INDIRECT_SSS_ABSORBANCE_AMOUNT =%
+            value.INDIRECT_SSS_ABSORBANCE_AMOUNT.0 = §cPOIS
+        option.DIRECT_SSS_BRIGHTNESS = Suoran Valon SSS:n Kirkkaus
+            suffix.DIRECT_SSS_BRIGHTNESS =x
+        option.DIRECT_SSS_ABSORBANCE_AMOUNT = Suoran Valon SSS:n Värikylläisyyden Tehostus
+            suffix.DIRECT_SSS_ABSORBANCE_AMOUNT =%
+            value.DIRECT_SSS_ABSORBANCE_AMOUNT.0 = §cPOIS
+        option.DISTANT_SSS = Näyttötilan Varjojen SSS
+        option.SCREENSPACE_DIRECT_SSS_BLENDING = Näyttötilan Varjojen SSS:n sekoitus §bⓘ Vain varjokartan sisällä
+
+
+    screen.POM = Parallaksiokkluusiokartoitus / POM
+        option.POM = Parallaksiokkluusiokartoitus / POM
+        option.MAX_ITERATIONS = Laatu
+            suffix.MAX_ITERATIONS = §r Askelta
+        option.POM_DEPTH = Depth
+            suffix.POM_DEPTH = §r Senttimetriä
+            value.POM_DEPTH.1 = 1 Senttimetri
+            value.POM_DEPTH.100 = 1 Metri
+        option.MAX_DIST = Maksimikantama
+            suffix.MAX_DIST = §r Metriä
+        option.Adaptive_Step_length = Dynaaminen Laatu
+        option.Horrible_slope_normals = Kamalat Rinnenormaalit
+        option.POM_OFFSET_SHADOW_BIAS = Itsevarjostuksen Korjaus §bⓘ syvvyskirjoitus-POM vaaditaan§r §c⚠ voi aiheuttaa valon vuotoa§r
+        option.DEPTH_WRITE_POM = Syvvyskirjoitus-POM
+
+    option.LABEL_0 = §bⓘ "Maaston Heijastukset" tulee olla päällä märkyyden toimimiseksi
+    value.LABEL_0.0 = §bⓘ§r
+    screen.WETNESS = Märkyys / Lätäköt / Huokoisuus
+        option.PUDDLE_MODE = Märkyys Sateen Aikana
+            value.PUDDLE_MODE.0 = Ei Märkyyttä
+            value.PUDDLE_MODE.1 = Lätäköt ja Täysi Märkyys
+            value.PUDDLE_MODE.2 = Vain Lätäköt
+            value.PUDDLE_MODE.3 = Vain Täysi Märkyys
+        option.Puddle_Size = Lätäköiden Kokokerroin
+
+    option.MATERIAL_AO = Materiaalien Ympäristön Okkluusio
+    option.NORMAL_MAP_MULT = Normaalikartan kerroin
+    value.NORMAL_MAP_MULT.1.0 = Oletus 1.0 §aresurssipaketit odottavat tätä arvoa
+    suffix.NORMAL_MAP_MULT = §c ⚠ resurssipaketit EIVÄT odota tätä arvoa
+    option.RESOURCEPACK_SKY = Resurssipaketin Taivas
+        value.RESOURCEPACK_SKY.0 = Älä käytä
+        value.RESOURCEPACK_SKY.1 = Taivas ja Shaderin Aurinko ja Kuu
+        value.RESOURCEPACK_SKY.2 = Täysi Taivas
+        value.RESOURCEPACK_SKY.3 = Shaderin Taivas ja Resurssipaketin Aurinko ja Kuu
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Resource_Pack_Support.comment = Kourallinen efektejä jotka käyttävät resurrsipaketin tarjoamaa informaatiota.
+    screen.SPECULAR.comment = Säädä heijastuksia. Ne voivat hyödyntää LabPBR-resurssipaketin tarjoamaa informaatiota.
+    option.DEFERRED_SPECULAR.comment = Kytke päälle kaikkien kiinteiden kappaleiden yksityiskohtaiset heijastukset. §bⓘ Mikä tämä on?§r "kiinteä" tarkoittaa kaikkea minkä läpi ei näe, kuten kiveä ruohoa tai lehtiä.
+    option.FORWARD_SPECULAR.comment = Kytke päälle kaikkien läpikuultavien kappaleiden yksityiskohtaiset heijastukset. §bⓘ Mikä tämä on?§r "läpikuultava" tarkoittaa kappaleita joiden läpi voi nähdä, kuten vettä, jäätä tai limaa.
+
+    option.DEFERRED_SSR_QUALITY.comment = Säädä maastossa näkyvien maailman heijastusten laatua. §bⓘ Mikä tämä on?§r Säädä kuinka monta näytettä SSR/näyttötilan heijastukset ottaa luodakseen heijastuksen maailmasta. §b"peilinäkymätila"§r on kirjaimellisesti kuva jonka näet, mutta peilattuna heijastalle pinnalle. - ÄÄRIMMÄISEN huonolaatuinen. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+    option.FORWARD_SSR_QUALITY.comment = Säädä vedessä, lasissa ja muissa läpikuultavissa kappaleissa näkyvien maailman heijastusten laatua. §bⓘ Mikä tämä on?§r Säädä kuinka monta näytettä SSR/näyttötilan heijastukset ottaa luodakseen heijastuksen maailmasta. §b"peilinäkymätila"§r on kirjaimellisesti kuva jonka näet, mutta peilattuna heijastalle pinnalle. - ÄÄRIMMÄISEN huonolaatuinen. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+
+    option.DEFERRED_BACKGROUND_REFLECTION.comment = Kytke päälle taivaan, sumun tai pilvien maastossa näkyvät heijastukset. §bⓘ Mikä tämä on?§r Taivaan, pilvien ja sumun kaltaiseten asioiden heijastukset. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.FORWARD_BACKGROUND_REFLECTION.comment = Kytke päälle taivaan, sumun tai pilvien vedessä, lasissa tai muissa läpikuultavissa kappaleissa näkyvät heijastukset. §bⓘ Mikä tämä on?§r Taivaan, pilvien ja sumun kaltaiseten asioiden heijastukset. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+
+    option.DEFERRED_ROUGH_REFLECTION.comment = Kytke päälle maastossa näkyvät karkeat heijastukset. §bⓘ Mikä tämä on?§r Kuinka "levinnyt" heijastus on pinnan sileyden perusteella, erittäin karkeat pinnat levittävät heijastusta paljon, ja sileät pinnat näyttävät peilimäisiltä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+    option.FORWARD_ROUGH_REFLECTION.comment = Kytke päälle vedessä, lasissa ja muissa läpikuultavissa kappaleissa näkyvät karkeat heijastukset. §bⓘ Mikä tämä on?§r Kuinka "levinnyt" heijastus on pinnan sileyden perusteella, erittäin karkeat pinnat levittävät heijastusta paljon, ja sileät pinnat näyttävät peilimäisiltä §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+
+    option.ROUGHNESS_TRESHOLD.comment = Säädä karkeuden raja-arvo, jonka jälkeen ympäristön ja taustan heijastukset lakkaavat näkymästä. §btämä ei vaikuta auringon ja kuun heijastuksiin§r. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkeat raja-arvot voivat parantaa suorituskykyä - matalat raja-arvot voivat huonontaa suorituskykyä
+    option.SUN_SPECULAR_MULT.comment = Kutke päälle tai kirkasta auringon ja kuun heijastuksia. §bThis remains visible even if both environment and background reflections are disabled§r. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+
+    screen.Subsurface_Scattering.comment = §bⓘ Mikä tämä on?§r Kun laitat valon kättäsi varten, se hohtaa. Tätä on pinnanalainen sironta. Aurinko tekee saman esimerkiksi kasveille, iholle, ja kankaalle.
+    option.SSS_TYPE.comment = Säädä miten pinnanlaista sirontaa käytetään maailmassa.  §bSisäänrakennettu:§r Shaderi päättää mikä saa sen. §bLabPBR-SSS:§r Resurssipaketti päättää mikä saa sen. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.MOB_SSS.comment = §bⓘ Mikä tämä on?§r Kytke päälle olentojen pinnanalainen sironta. Pelaajat luetaan mukaan.. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.MISC_BLOCK_SSS.comment = §bⓘ Mikä tämä on?§r Kytke päälle satunnaisten kuutioiden pinnanalainen sironta. Ei välttämättä sovi. Enimmäkseen ruoholle ja hiekalle. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.Ambient_SSS.comment = §bⓘ Mikä tämä on?§r Pinnanalainen sironta taivaalta tulevalle valolle auringon sijasta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee hyvin pienestä kohtalaiseen; hyvin halpa jos SSAO on päällä, muulloin kalliimpi
+    option.ambientsss_brightness.comment = §bⓘ Mikä tämä on?§r Säädä taivaalta tulevan valon pinnanalaisen sironnan kirkkautta.
+    option.DIRECT_SSS_DENSITY_MULT.comment = §bⓘ Mikä tämä on?§r Säädä kuinka syvälle kuutioon valo uppoaa sirotessaan sen läpi. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.SCREENSPACE_DIRECT_SSS_BLENDING.comment = §bⓘ Mikä tämä on?§r Säädä kuinka paljon näyttötilan varjot sekoittuvat varjokarttaan SSS:n sisällä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.DIRECT_SSS_ABSORBANCE_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä kuinka värikäs valaistuksesta tulee valon upotessa syvemmälle kuutioon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.INDIRECT_SSS_ABSORBANCE_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä kuinka värikäs valaistuksesta tulee valon upotessa syvemmälle kuutioon. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.DIRECT_SSS_BRIGHTNESS.comment = §bⓘ Mikä tämä on?§r Säädä auringon ja kuun valosta syntyvän pinnanalaisen sironnan kirkkautta.
+    
+    screen.Emissives.comment = §bⓘ Mikä tämä on?§r Emissiivisyys tarkoittaa sitä, kuinka paljon jokin kappale loistaa tai tuottaa valoa.
+    option.Emissive_Brightness.comment = Säädä kuinka kirkas tekstuurin loisteen tulisi olla.
+    option.EMISSIVE_TYPE.comment = Säädä miten tekstuurin emissiota käytetään maailmassa.  §bSisäänrakennettu:§r Shaderi päättää mikä saa sen. §bLabPBR SSS:§r Resurssipaketti päättää mikä saa sen. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.Emissive_Curve.comment = Tämä määrittää kuinka nopeasti emissiivinen tekstuuri saavuttaa maksimikirkkautensa. 1.0 on lineaarinen.
+
+    screen.POM.comment = Säädä resurssipaketin informaatiota käyttäviä parallaksiokkluusiokartoitukseen liittyviä asetuksia.
+    option.POM.comment = §bⓘ Mikä tämä on?§r Tämä efekti luo kolmiulotteista geometriaa käyttämällä erityistä kuvaa resurssipaketista. Tämä efekti työntyy vain sisäänpäin, joten artefakteja voi esiintyä kun tekstuuria katsotaan jyrkistä kulmista. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee kohtalaisesta suureen
+    option.MAX_ITERATIONS.comment = Säädä parallaksiokkluusiokartoitusefektin laatua. Jos näet läheltä katsottuna erillisä kerroksia, tämän korottamien lisää kerrosten määrää tehden niistä vaikemapia nähdä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r suuri
+    option.POM_DEPTH.comment = Kuinka syvälle pintaan parallaksiokkluusiokartoitusefekti voi työntyä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.MAX_DIST.comment = Maksimietäisyys, jolta parallaksiokkluusiokartoitusefekti renderöidään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
+    option.Adaptive_Step_length.comment = Tämä parantaa visuaalist laatua ilman että laatua tarvitsee oikeasti parantaa. Tämä aiheuttaa artefakteja läheltä katsottuna tai jos korkeuskartassa on paljon teräviä muotoja. 
+    option.Horrible_slope_normals.comment = Tämä on huono totetutus jonka on määrä luoda parallaksiokkluusiokartoituksen kylkiin pinnat. en suosittele tätä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    
+    option.DEPTH_WRITE_POM.comment = §bⓘ Mikä tämä on?§r Kirjoittmalla POM:n tulokset syvyyspuskuriin, kaikki syvyyspuskuria käyttävä valaistus toimii oikein POM:n kanssa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r kohtalainen
+    option.POM_OFFSET_SHADOW_BIAS.comment = §bⓘ Mikä tämä on?§r Kun "Syvyyskirjoitus-POM" on päällä, varjokartta ei tiedä POM:n muuttavan pinnan syvyyttä, mikä aiheuttaa ruman näkymättömien osien heittämän varjon POM:n sisäosissa.. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+
+    screen.Porosity.comment = Säädä märkyyteen ja lätäköihin liittyviä asetuksia
+    option.Porosity.comment = §bⓘ Mikä tämä on?§r Huokoisuus on se, miten huokoinen jokin materiaali on, eli kuinka paljon vettä se voi sisältää. Esimerkiksi pesusienet ovat hyvin huokoisia; ne imevät vettä ja tummenevat tuloksena. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.Puddles.comment = Toggle puddles for when it rains. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.Puddle_Size.comment = Configure the size of the puddles.
+
+    option.FAKE_REFRACTION_AMOUNT.comment = Säädä kuinka paljon vääristystä valon taittuminen aiheuttaa. §bⓘ Mikä tämä on?§r Taittuminen on kuin valon kaartumista lasin tai veden läpi, mikä saa niiden läpi katseltujen kappaleidä näyttämään venytetyiltä, litistetyiltä tai vääristyneiltä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.FAKE_DISPERSION_AMOUNT.comment = Säädä hajonnan määrä taiton sisällä. §bⓘ Mikä tämä on?§r Kun valo taittuu, todella vääristyneet osat saavat "kromaattisen poikkeman", mikä esittää prisman tai sateenkaaren ulkonäköä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.REFRACTION_SMUDGE_AMOUNT.comment = Säädä tuhrun määrä taiton sisällä. §bⓘ Mikä tämä on?§r Kun valo taittuu, todella vääristyneet osat tuhriintuvat. §cAiheuttaa visuaalista meteliä valon taitoksessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.RESOURCEPACK_SKY.comment =§bⓘ Mikä tämä on?§r Kytke päälle resurssipaketin tai modin taivaan tuki. Säädä asetuksia käyttämään koko taivasta tai shaderin aurinkoa ja kuuta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.MATERIAL_AO.comment = Kytke päälle resurssipakettiin perustuva ympäristön okkluusio. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.SNELLS_WINDOW.comment = §bⓘ Mikä tämä on?§r Tämä on tumma heijastava ympyrä jonka näet veden alla. Tämä on todellissen efektin, "kokonaisheijastuman", approximaatio. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin hyvin matala.
+    
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Post_Processing = Jälkikäsittely
+
+    option.TONEMAP = Sävysovituksen Operaattori
+    screen.Exposure = Valotuksen Asetukset
+        option.Manual_exposure_value = Manuaalinen valotustaso §a(KYTKE AUTOMAATTINEN VALOTUS POIS PÄÄLTÄ KÄYTTÄÄKSESI TÄTÄ)
+        option.EXPOSURE_MULTIPLIER = Valotuskerroin
+        option.AUTO_EXPOSURE = Automaattinen Valotus
+        option.AUTO_EXPOSURE_ADJUST_RATE = Automattisen Valotuksen Säätönopeus
+        option.EXPOSURE_DARKENING = Pimennyksen Vahvuus
+        option.EXPOSURE_BRIGHTENING = Kirkastuksen Vahvuus
+    screen.DepthOfField = Syväterävyyden Asetukset
+    screen.Purkinje_effect = Purkinjen Ilmiön Asetukset
+        option.PURKINJE_AMOUNT = Purkinjen Ilmiön sekoitus
+        value.PURKINJE_AMOUNT.0 = §cPOIS
+        suffix.PURKINJE_AMOUNT =%
+    option.SHARPENING_AMOUNT = Terävöityksen Määrä
+        value.SHARPENING_AMOUNT.0 = §cPOIS
+        suffix.SHARPENING_AMOUNT =%
+		    option.BLOOM_STRENGTH = Bloomin Kerroin
+    screen.TAA_OPTIONS = Antialiasoinnin Asetukset
+        option.SCREENSHOT_MODE = Ruutukaappaustila §bⓘ piilota HUD/GUI käyttääksesi§r
+        option.TAA_MODE = TAA:n Tila
+        value.TAA_MODE.0 = §cPOIS
+        value.TAA_MODE.1 = Tavallinen
+        value.TAA_MODE.2 = Herkkä
+        value.TAA_MODE.3 = Temporaalinen Skaalaus
+        option.BLEND_FACTOR = Sekoitustekijä
+        option.BLEND_FACTOR_DURING_MOVEMENT = Sekoitustekijä kameran liikkeen aikana
+        option.NEIGHBORHOOD_CLAMP_RADIUS_MULT_DURING_MOVEMENT = Rajoituksen säde kameran liikkeen aikana
+        value.NEIGHBORHOOD_CLAMP_RADIUS_MULT_DURING_MOVEMENT.100 = §cPOIS
+        suffix.NEIGHBORHOOD_CLAMP_RADIUS_MULT_DURING_MOVEMENT =%
+        option.NEIGHBORHOOD_CLAMP_RADIUS_MULT_DURING_MOVEMENT.comment = pienempi tarkoittaa vähemmän haamukuvia liikkeessä mutta enemmän välkyntää ja meteliä... tämä on vaihtoehto sekoitustekijälle
+
+        option.SCALE_FACTOR = Skaalaustekijä §a(aseta TAA:n tilaksi "Temporaalinen Skaalaus")
+            prefix.SCALE_FACTOR = §fSkaala
+            suffix.SCALE_FACTOR = x §fikkunan resoluutiosta
+        
+        option.TAA_TEXTURE_FILTERING_MODE = Näytteenottajan Suodatintila
+            value.TAA_TEXTURE_FILTERING_MODE.0 = Lähin Naapuri §bⓘ Terävin, mutta rakeinen.§r
+            value.TAA_TEXTURE_FILTERING_MODE.1 = Linear §bⓘ Pehmein, mutta hieman sumea.§r
+        option.VARIANCE_CLIP_GAMMA_VAR = Vaihtelun rajoituksen säätö
+            
+    option.MOTION_BLUR_AMOUNT =  Liikesumeuden määrä
+        suffix.MOTION_BLUR_AMOUNT =%
+        value.MOTION_BLUR_AMOUNT.0 = §cPOIS
+    option.CHROMATIC_ABERRATION_AMOUNT = Kromaattisen poikkeaman määrä
+        suffix.CHROMATIC_ABERRATION_AMOUNT =%
+        value.CHROMATIC_ABERRATION_AMOUNT.0 = §cPOIS
+    option.VIGNETTE_AMOUNT = Vinjetin Määrä
+        suffix.VIGNETTE_AMOUNT =%
+        value.VIGNETTE_AMOUNT.0 = §cPOIS
+    option.FILM_GRAIN_AMOUNT =  Filmirakeiden Määrä
+        suffix.FILM_GRAIN_AMOUNT =%
+        value.FILM_GRAIN_AMOUNT.0 = §cPOIS
+
+    screen.FLASHLIGHT_SETTING = Taskulampun Asetukset
+    screen.GAMEPLAY_EFFECTS = Pelin Näyttöefektit
+    option.MOTION_AMOUNT = Näyttöefektien Liike
+    option.WATER_ON_CAMERA_EFFECT_AMOUNT = Veteen menon ja poistumisen efektin määrä
+        suffix.WATER_ON_CAMERA_EFFECT_AMOUNT =%
+        value.WATER_ON_CAMERA_EFFECT_AMOUNT.0 = §cPOIS
+
+    option.ON_FIRE_DISTORT_EFFECT_AMOUNT = Palamisefektin määrä
+        suffix.ON_FIRE_DISTORT_EFFECT_AMOUNT =%
+        value.ON_FIRE_DISTORT_EFFECT_AMOUNT.0 = §cPOIS
+
+    option.LOW_HEALTH_EFFECT_START = Matalien elämäpisteiden efektiä varten vaadittavat minimelämäpisteet
+        suffix.LOW_HEALTH_EFFECT_START = §r Elämäpistettä
+        value.LOW_HEALTH_EFFECT_START.0 = §cPOIS
+
+    option.CRITICALLY_LOW_HEALTH_EFFECT_START = Kriittisten elämäpisteiden efektiä varten vaadittavat minimelämäpisteet
+        suffix.CRITICALLY_LOW_HEALTH_EFFECT_START = §r Elämäpistettä
+        value.CRITICALLY_LOW_HEALTH_EFFECT_START.0 = §cPOIS
+
+    option.MINOR_DAMAGE_TAKEN_EFFECT_START = Pientä vahinkoefektiä varten vaadittu elämäpisteiden menetys
+        suffix.MINOR_DAMAGE_TAKEN_EFFECT_START = §r Menetettyä elämäpistettä
+        value.MINOR_DAMAGE_TAKEN_EFFECT_START.0 = §cPOIS
+
+    option.CRITICAL_DAMAGE_TAKEN_EFFECT_START = Kriittistä vahinkoefektiä varten vaadittu elämäpisteiden menetys
+        suffix.CRITICAL_DAMAGE_TAKEN_EFFECT_START = §r Menetettyä elämäpistettä
+        value.CRITICAL_DAMAGE_TAKEN_EFFECT_START.0 = §cPOIS
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Post_Processing.comment = Säädä kaiken jälkikäsittelyn asetuksia antialiasoinnista sävysovitukseen
+    screen.Tonemapping.comment = Säädä väriin ja sävysovitukseen liittyviä asetuksia.
+    screen.Exposure.comment = Säädä valotukseen liittyviä asetuksia.
+    screen.DepthOfField.comment = Säädä syväterävyyteen liittyviä asetuksia.
+    screen.Purkinje_effect.comment = Säädä Purkinjen ilmiöön liittyviä asetuksia.
+    option.SHARPENING_AMOUNT.comment = Säädä kuvaan käytettävä kontrastiherkän terävöityksen määrää. Tämä voi palauttaa antialiasoinnissa tai skaalauksessa menetettyjä yksityiskohtia.
+    option.BLOOM_STRENGTH.comment = Säädä kuvaan käytettävän bloomin määrää. §bⓘ Mikä tämä on?§r Bloom on pehmeä hehku joka korostaa valon kirkkautta.
+    screen.TAA_OPTIONS.comment = Säädä antialiasointiin liittyviä asetuksia.
+    option.SCREENSHOT_MODE.comment = §aTÄMÄ EI VAIKUTA LAATUUN MILLÄÄN TAVALLA§r. Kytke päälle kuvein kerrytys pienimetelistä kuvaa varten. §bⓘ Mikä tämä on?§r Kasaa kuvia päällekkäin seuraavaan kuvaan, kuin pitkävalotuksinen valokuva.
+    option.TAA.comment = Kytke päälle temporaalinen antialiasointi. Tämä poistaa sahalaitaiset reunat, pehmentää kuvaa ja auttaa vähentämään meteliä. Aiheuttaa haamukuvia tai vanoja sillä se käyttää edellisiä kuvia saadakseen lisätietoa maailmasta. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.BLEND_FACTOR.comment = Säädä kuinka paljon kuvahistoriaa käytetään. Korkeat arvot riippuvat vähemmän kuvahistoriasta, joten kuva voi välkkyä ja olla meluisa. Matalat arvot riippuvat enemmän kuvahistoriasta, joten kuva voi olla vähemmän meluisa, mutta sisältää enemmän vanoja ja tuhrua.
+    option.TAA_UPSCALING.comment = Kytke päälle temporaalinen skaalaus. Tämä säilyttää hyvin laatua pienempiresoluutioisesta kuvasta skaalatessa. jolloin saat tyypilliseen skaalaukseen verrattuna korkealta näyttävän resoluution ja säilyttää hyvän suorituskyvyn.
+    option.SCALE_FACTOR.comment = Säädä mistä resoluution murto-osasta skaalata - §aalle 0.50x ei ole suositeltu, se sallitaan vain huvin vuoksi!§r
+
+    screen.COLOR_GRADING.comment = Edistyneet värimäärittelyn asetukset
+    option.LUMINANCE_CURVE.comment = Kytke päälle sävykäyrä. Tämä on erillään värimäärittelystä ja tapahtuu ensin.
+    option.COLOR_GRADING_ENABLED.comment = Kytke päälle värimäärittely. RGB-liukusäätimet eivät vaikuta kirkkauteen. Tämä tapahtuu sävykäyrän jälkeen
+
+    option.TAA_MODE.comment = §bTavallinen:§r paras antialiasointikyky - käyttää enemmän värinäsiirtoja, mutta tarvitsee enemmän kuvahistoriaa (aseta sekoitustekijä pienemmäksi), välkkyy enemmän ja saa aikaan enemmän liikeartefakteja. §bHerkkä:§r huonoin antialiasointikyky - käyttää vähemmän värinäsiirtoja, mutta tarvitsee vähemmän kuvahistoriaa (aseta sekoitustekijä suuremmaksi), joten se tuottaa vähemmän liikeartefakteja. §bTemporaalinen Skaalaus:§r Renderöi shaderi matalammalla resoluutiolla, ja skaalaa se näyttöön sopivaan kokoon - tuottaa PALJON artefakteja.
+    option.MOTION_BLUR_AMOUNT.comment = §bⓘ Mikä tämä on?§r Saa näytön sumenemaan suuntaa, johon käännät kameraa, tai mihin suuntaan liikut maailmassa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.CHROMATIC_ABERRATION_AMOUNT.comment = §bⓘ Mikä tämä on?§r Saa nätön reunojen värit siirtymään sinistä ja punaista kohti. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.VIGNETTE_AMOUNT.comment = §bⓘ Mikä tämä on?§r Saa nätön reunat tummenemaan reunaa lähestyttäessä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.FILM_GRAIN_AMOUNT.comment = §bⓘ Mikä tämä on?§r Tekee kuvasta "rakeisen". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    
+    option.WATER_ON_CAMERA_EFFECT_AMOUNT.comment = §bⓘ Mikä tämä on?§r Näyttää vesipisaroilta tai roiskeelta näytöllä kun poistut vedestä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.ON_FIRE_DISTORT_EFFECT_AMOUNT.comment = §bⓘ Mikä tämä on?§r Näyttää kuuman ilman aiheuttamalta vääristymältä, kun palat tai uit laavassa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+
+    option.LOW_HEALTH_EFFECT_START.comment = §bⓘ Mikä tämä on?§r Sykkivä punainen väri, kun elämäpisteitä on vähän jäljellä. Säädä kuinka vähän elämäpisteitä tulee olla jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.CRITICALLY_LOW_HEALTH_EFFECT_START.comment =§bⓘ Mikä tämä on?§r Mustavalkoinen väritys kun elämäpisteitä on TODELLA vähän. Säädä kuinka vähän elämäpisteitä tulee olla, jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala.
+    option.MINOR_DAMAGE_TAKEN_EFFECT_START.comment = §bⓘ Mikä tämä on?§r Punainen välähdys vahinkoa otettaessa. Säädä kuinka paljon elämäpisteitä tulee menettää kerralla, jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+    option.CRITICAL_DAMAGE_TAKEN_EFFECT_START.comment = §bⓘ Mikä tämä on?§r Intensiivinen punainen juovaefekti, kun vahinkoa otetaan paljon. Säädä kuinka paljon elämäpisteitä tulee menettää kerralla, jotta efekti tulisi käyttöön. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+
+    option.TAA_TEXTURE_FILTERING_MODE.comment = §bⓘ Mikä tämä on?§r Säädä TAA:n käyttämää tekstuurifiltteröintiä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.VARIANCE_CLIP_GAMMA_VAR.comment = §bⓘ Mikä tämä on?§r Vaihtelun rajoitus rajaa TAA:n kuvahistoriaa vähentääkseen haamukuvia ja liikeartefakteja. Matalat arvot saavat aikaan vähemmän liikeartefakteja mutta välkkyvät ja ovat sumeampia. Suurempi arvo saa aikaan selkeämmän kuvan mutta enemmän liikeartefakteja. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Color_Processing = Värien prosessointi
+    
+    option.SATURATION = Värikylläisyys
+        value.SATURATION.0.0 = 0.0 (Neutraali)
+    option.CROSSTALK = Ylikuuluminen
+        value.CROSSTALK.0.0 = 0.0 (Neutraali)
+    option.WHITE_BALANCE = Valkotasapaino
+        value.WHITE_BALANCE.6500 = 6500 (Neutraali)
+
+	screen.COLOR_GRADING = Värimäärittely
+		option.LUMINANCE_CURVE = Sävykäyrä
+		option.LOWER_CURVE = Alempi käyrä
+		option.UPPER_CURVE = Ylempi käyrä
+		option.COLOR_GRADING_ENABLED=Värimäärittely
+		option.SHADOWS_GRADE_R = Varjojen §cPunainen
+		option.SHADOWS_GRADE_G = Varjojen §aVihreä
+		option.SHADOWS_GRADE_B = Varjojen §9Sininen
+		option.SHADOWS_GRADE_MUL = Varjojen Kirkkaus
+		option.MIDS_GRADE_R = Keskisävyjen §cPunainen
+		option.MIDS_GRADE_G = Keskisävyjen §aVihreä
+		option.MIDS_GRADE_B = Keskisävyjen §9Sininen
+		option.MIDS_GRADE_MUL = Keskisävyjen Kirkkaus
+		option.HIGHLIGHTS_GRADE_R = Huippukohtien §cPunainen
+		option.HIGHLIGHTS_GRADE_G = Huippukohtien §aVihreä
+		option.HIGHLIGHTS_GRADE_B = Huippukohtien §9Sininen
+		option.HIGHLIGHTS_GRADE_MUL = Huippukohtien Kirkkaus
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    option.TONEMAP.comment = §bⓘ Mikä tämä on?§r Sovittaa sisäisen värialueen SDR-näyttöäsi varten, jotta se näyttää hyvältä. Ohjaa yleistä värien käsittelyä - kontrastia, värikylläisyyttä, valkopistettä, mustapistettä, sävyä, yms - jokainen näyttää erilaiselta .
+    option.SATURATION.comment = §bⓘ Mikä tämä on?§r Hallitsee kuvan värikkyyttä. negatiivinen arvo vie värin pois - positiivinen arvo tekee väreistä kirkkaammat.
+    option.CROSSTALK.comment = §bⓘ Mikä tämä on?§r Värikylläisyyden muuttuja - vaikuttaa kuvan KIRKKAIDEN osien värikylläisyyteen.
+    option.WHITE_BALANCE.comment = §bⓘ Mikä tämä on?§r Säätää kuinka lämmin tai viileä kuva on - tasapainottaa sinisiä ja punaisia sävyjä.
+    
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Camera_Settings = Kameran Asetukset
+
+    option.CAMERA_GRIDLINES = Kameran Ruudukkoviivat
+
+    option.DOF_QUALITY=Syväterävyys
+        value.DOF_QUALITY.-1=§cPOIS
+        value.DOF_QUALITY.0=Kuusikulmiomainen
+        value.DOF_QUALITY.1=Matala
+        value.DOF_QUALITY.2=Kohtalainen
+        value.DOF_QUALITY.3=Korkea
+        value.DOF_QUALITY.4=Hyvin Korkea
+        value.DOF_QUALITY.5=Värinä §aPOISTA KÄYTÖSTÄ AUTOMAATTINEN FOKUS JA KYTKE PÄÄLLE RUUTUKAAPPAUSTILA
+    	option.MANUAL_FOCUS=Polttoväli
+    	suffix.MANUAL_FOCUS=m
+        option.DOF_ANAMORPHIC_RATIO=Anamorfinen suhde
+        value.MANUAL_FOCUS.-2=Automaattinen fokus
+    	value.MANUAL_FOCUS.-1=Kirkkausliukusäädin
+    	option.focal = Polttoväli
+        option.aperture = Valotusaukko
+        option.DoF_Adaptation_Speed = Automaattifokuksen nopeus
+        option.FAR_BLUR_ONLY = Poista sumeus lähellä kameraa
+        option.REMOVE_HAND_BLUR = Poista sumeus pelaajan kädestä
+        option.DOF_DISPERSION_MULT = Kromaattisen poikkeaman siirto
+
+    	screen.JITTER_DOF=Värinäsyyväterävyyden Asetukset
+    		option.JITTER_STRENGTH=Värinän vahvuus
+    		option.FOCUS_LASER_COLOR=Fokus
+    		value.FOCUS_LASER_COLOR.0=Puninen
+    		value.FOCUS_LASER_COLOR.1=Vihreä
+    		value.FOCUS_LASER_COLOR.2=Sininen
+    		value.FOCUS_LASER_COLOR.3=Pinkkki
+    		value.FOCUS_LASER_COLOR.4=Keltainen
+    		value.FOCUS_LASER_COLOR.5=Valkoinen
+
+    option.CINEMATIC_BORDER_COVERAGE_VERTICAL = Elokuvamainen Reuna §bⓘ Pystysuuntainen
+        suffix.CINEMATIC_BORDER_COVERAGE_VERTICAL = % Näytön peitto
+        value.CINEMATIC_BORDER_COVERAGE_VERTICAL.0 = §cPOIS
+
+    option.CINEMATIC_BORDER_COVERAGE_HORIZONTAL = Elokuvamainen Reuna §bⓘ Vaakasuuntainen
+        suffix.CINEMATIC_BORDER_COVERAGE_HORIZONTAL = % Näytön peitto
+        value.CINEMATIC_BORDER_COVERAGE_HORIZONTAL.0 = §cPOIS
+    
+    screen.COLOR_KEYING_SETTINGS = Väriavain / Vihersermi
+    option.COLOR_KEYING = Väriavain / Vihersermi
+    option.COLOR_KEY_R = Punaisen määrä
+    option.COLOR_KEY_G = Vihreän määrä
+    option.COLOR_KEY_B = Sinisen määrä
+    option.COLOR_KEY_INVERT = Käännä Väritetty Alue
+    option.COLOR_KEY_RANGE = Etäisyys Kamerasta
+        value.COLOR_KEY_RANGE.-1 = §bⓘ Loputon Etäisyys
+        suffix.COLOR_KEY_RANGE=m
+    option.COLOR_KEY_WIDTH = Väritetyn Alueen Leveys
+        value.COLOR_KEY_WIDTH.0 = §bⓘ Ala tietyn etäisyyden päässä
+        suffix.COLOR_KEY_WIDTH=m
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    option.DOF_QUALITY.comment= §bⓘ Mikä tämä on?§r Tämä on "Epätarkka sumeus etu- ja taka-alalla kun kamera kohdistaa linssinsä johonkin, eli "boke". §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee matalasta hyvin korkeaan
+    option.MANUAL_FOCUS.comment= §bⓘ Mikä tämä on?§r Säädä miten kameran linssi fokusoituu. "Automaattinen Fokus" fokusoi katseen kohteeseen. "Kirkkausliukusäädin" mahdollistaa fokuksen säätämisen käyttämällä videoasetusten kirkkauden liukusäädintä. "Manuaalinen Fokus" Fokusoi tiettyyn pisteeseen jonkin etäisyyden päähän kamerasta metreinä.
+    option.DOF_ANAMORPHIC_RATIO.comment= §bⓘ Mikä tämä on?§r Anamorfisen linssivääristymän jäljitelmä, joka saa fokuksen tai "boken" venymään. 
+    option.DoF_Adaptation_Speed.comment = §bⓘ Mikä tämä on?§r Säätää kuinka nopeasti automaattinen fokus siirtyy katseen kohteeseen.
+    option.FAR_BLUR_ONLY.comment = §bⓘ Mikä tämä on?§r Rajoittaa fokuksen sumeuden vain kaukaisiin kohteisiin.
+    option.REMOVE_HAND_BLUR.comment = §bⓘ Mikä tämä on?§r Poistaa kaiken sumeuden kädestäsi.
+    option.DOF_DISPERSION_MULT.comment = §bⓘ Mikä tämä on?§r Lisää sinisen ja punaisen värisiirtymän hienoa efektiä varten.
+    option.CINEMATIC_BORDER_COVERAGE_VERTICAL.comment = §bⓘ Mikä tämä on?§r Mustat palkit näytön ylä- ja alareunassa, jotka olet ehkä joskus nähnyt elokuvaa katsoessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.CINEMATIC_BORDER_COVERAGE_HORIZONTAL.comment = §bⓘ Mikä tämä on?§r Mustat palkit näytön vasemmassa ja oikeassa reunassa, jotka olet ehkä joskus nähnyt elokuvaa katsoessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.VOLUMETRICS = Volymetriikka
+
+    option.VL_RENDERING_RESOLUTION_SCALE = Volymetriikan renderöintiskaala
+    suffix.VL_RENDERING_RESOLUTION_SCALE = x
+    option.VL_SAMPLES = Sumun Näytteet
+    option.BLOOMY_FOG = Hehkuvan Sumun Kerroin
+    option.RAIN_SNOW_BLOOMY_FOG = Hehkuvan Sateen ja Lumen Kerroin
+    option.UNDERWATER_BLOOMY_FOG = Vedenalaisen Hehkuvan Sumun Kerroin
+    option.Haze_amount = Ilmapiirin Udun Tiheys
+    option.RainFog_amount = Sateen Sumun Kerroin
+    option.BorderFog = Lohkojen Rajasumu
+
+    screen.TOD_fog = Kellonajan Sumu
+        option.TOD_FOG_AMOUNT = Sumun Määrä
+        value.TOD_FOG_AMOUNT.0 = §cPOIS
+        suffix.TOD_FOG_AMOUNT = %
+        option.Morning_Uniform_Fog = Aamun Sumun Tiheys
+        option.Noon_Uniform_Fog = Iltapäivän Sumun Tiheys
+        option.Evening_Uniform_Fog = Illan Sumun Tiheys
+        option.Night_Uniform_Fog = Yön Sumun Tiheys
+        option.Morning_Cloudy_Fog = Aamun Paakkuisen Sumun Tiheys
+        option.Noon_Cloudy_Fog = Iltapäivän Paakkuisen Sumun Tiheys
+        option.Evening_Cloudy_Fog = Illan Paakkuisen Sumun Tiheys
+        option.Night_Cloudy_Fog = Yön Paakkuisen Sumun Tiheys
+
+        screen.BIOME_EFFECTS = Biomien Efektit
+
+    screen.Cave_Fog = Luolasumu
+        option.Cave_Fog = Luolasumu
+        option.CaveFogFallOff = Sumun Lasku
+        option.CaveFogColor_R = Sumun Punainen Väri
+        option.CaveFogColor_G = Sumun Vihreä Väri
+        option.CaveFogColor_B = Sumun Sininen Väri
+
+    screen.END_AND_NETHER_FOG = Äären ja Hornan Sumu
+        option.END_STORM_DENSTIY = Äärimyrskyn Tiheys
+        option.NETHER_PLUME_DENSITY = Hornasavun Tiheys
+
+    option.SMALL_CUMULUS_LABEL = Pieni Kumuluskerros
+    option.LARGE_CUMULUS_LABEL = Suuri Kumuluskerros
+    option.ALTOSTRATUS_LABEL = Verhopilvikerros
+    value.SMALL_CUMULUS_LABEL.0 = §f↓
+    value.LARGE_CUMULUS_LABEL.0 = §f↓
+    value.ALTOSTRATUS_LABEL.0 = §f↓
+
+    option.CLOUD_SHADOW_AMOUNT = Pilvien Varjojen Näkyvyys
+        value.CLOUD_SHADOW_AMOUNT.0 = §cPOIS
+        suffix.CLOUD_SHADOW_AMOUNT = %
+    option.Cloud_Speed = Pilvien Nopeuskerroin
+    option.SCENE_CONTROLLER_TRANSITION_RATE = Esiasetusten Siirtymän Nopeus
+        suffix.SCENE_CONTROLLER_TRANSITION_RATE = %
+        value.SCENE_CONTROLLER_TRANSITION_RATE.9999 = Välitön Siirtymä
+    option.CLOUD_ANIMATION_MODE = Pilvien Animaation Pohja
+        value.CLOUD_ANIMATION_MODE.0 = Maailman Aika
+        value.CLOUD_ANIMATION_MODE.1 = Pelin Käynnissäoloaika
+
+    option.CloudLayer0 = Pienet Kumuluspilvet
+    option.CloudLayer1 = Suuret Kumuluspilvet
+    option.CloudLayer2 = Verhopilvet
+    screen.CloudLayer0_config = Pienten Kumuluspilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
+    screen.CloudLayer1_config = Suurten Kumuluspilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
+    screen.CloudLayer2_config = Verhopilvien Säätö §cVÄLIAIKAINEN VALIKKO§r 
+
+    option.CloudLayer0_height   = Korkeus
+    option.CloudLayer0_scale    = Skaala
+    option.CloudLayer0_tallness = Suuruus
+    option.CloudLayer1_height   = Korkeus
+    option.CloudLayer1_scale    = Skaala
+    option.CloudLayer1_tallness = Suuruus
+    option.CloudLayer2_height   = Korkeus
+    option.CloudLayer2_scale    = Skaala
+    option.CloudLayer2_tallness = Suuruus
+    
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Fog.comment = Säädä sädemarssintaan pohjautuvaan volymetriseen tai etäisyyteen perustuvan sumun asetuksia.
+    option.VL_RENDERING_RESOLUTION_SCALE.comment = §bⓘ Mikä tämä on?§r Säädä, millä resoluution murto-osalla volymetriset efektit, kuten sumu ja pilvet renderöidään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
+    option.VL_SAMPLES.comment = Säädä volymetrisen sumun laatua. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r korkea
+    option.BLOOMY_FOG.comment = Säädä sumuun käytettävän bloomin vahvuutta. §bⓘ Mikä tämä on?§r Saa sumun näyttämään pehmeältä ja auttaa piilottamaan meteliä. Voi aiheuttaa välkyntää yksityiskohtaisissa reunoissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.Haze_amount.comment = Säädä kuinka tiheä ilmakehä on ympärilläsi. §bⓘ Mikä tämä on?§r Kaukainen sininen utu.
+    option.RainFog_amount.comment = Säädä sumun tiheyttä sateella.
+    option.BorderFog.comment = §bⓘ Mikä tämä on?§r Kytke päälle sumu, joka pyrkii piilottamaan lautautuvat lohkot. Koska taivas on kaikkialla, tämä on vaikea tehdä hyvin. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala
+
+    screen.TOD_fog.comment = Säädä tiettyyn kellonaikaan esiintyvän sumun tiheyttä.
+    option.TOD_FOG_AMOUNT.comment = Säädä kokonaista sumun määrää tiettyinä kellonaikoina. Ei vaikuta ilmakehän utuun. 
+
+    screen.Cave_Fog.comment = Säädä pimeissä paikoissa, kuten luolissa esiintyvän sumun asetuksia.
+    option.Cave_Fog.comment = Kytke päälle pimeissä paikoissa esiintyvä sumu. Shaderi ei kykene erottamaan milloin pelaaja on luolassa, joten tämä sumu voi esiintyä muualla kuin luolissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.CaveFogFallOff.comment = Säädä kuinka nopeasti sumun liukuväri saavuttaa kirkkaiman pisteensä.
+
+    option.END_STORM_DENSTIY.comment =  §bⓘ Mikä tämä on?§r Tumma pilvimäinen sumu ääressä. Säädä äärimyrskyn tiheyttä.
+    option.NETHER_PLUME_DENSITY.comment =  §bⓘ Mikä tämä on?§r Paksu, hehkuva tornimainen savu hornassa. Säädä hornasavun tiheyttä.
+   
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.ATMOSPHERICS = Ympäristö
+    option.WIND_SYSTEM_MODE = Tuulijärjestelmä
+        value.WIND_SYSTEM_MODE.-1 = §cPOIS§r
+        value.WIND_SYSTEM_MODE.0 = §bⓘ PÄÄLLÄ + Jätä Kasvillisuus Pois
+        value.WIND_SYSTEM_MODE.1 = §bⓘ PÄÄLLÄ
+
+    screen.DAILY_WEATHER = Päivittäiset Sään Esiasetukset
+    option.USE_CUSTOM_DAILY_WEATHER_PROFILE = Päivittäisen Sään Tila
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.1 =§f↓§r Käytä vain esiasetusta 1 §f↓§r
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.2 =§f↓§r Käytä Esiasetuksia 1-2 §f↓§r
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.3 =§f↓§r Käytä Esiasetuksia 1-3 §f↓§r
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.4 =§f↓§r Käytä Esiasetuksia 1-4 §f↓§r
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.5 =§f↓§r Käytä Esiasetuksia 1-5 §f↓§r
+        value.USE_CUSTOM_DAILY_WEATHER_PROFILE.6 =§f↓§r Käytä Esiasetuksia 1-6 §f↓§r
+    
+    screen.DAILY_WEATHER_PROFILE_1 = Esiasetus 1
+    screen.DAILY_WEATHER_PROFILE_2 = Esiasetus 2
+    screen.DAILY_WEATHER_PROFILE_3 = Esiasetus 3
+    screen.DAILY_WEATHER_PROFILE_4 = Esiasetus 4
+    screen.DAILY_WEATHER_PROFILE_5 = Esiasetus 5
+    screen.DAILY_WEATHER_PROFILE_6 = Esiasetus 6
+
+    screen.RAINY_WEATHER = Sateisen Sään Esiasetukset
+    option.USE_CUSTOM_DAILY_RAIN_PROFILE = Sateisen Sään Tila
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.1 =§f↓§r Käytä vain esiasetusta 1 §f↓§r
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.2 =§f↓§r Käytä Esiasetuksia 1-2 §f↓§r
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.3 =§f↓§r Käytä Esiasetuksia 1-3 §f↓§r
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.4 =§f↓§r Käytä Esiasetuksia 1-4 §f↓§r
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.5 =§f↓§r Käytä Esiasetuksia 1-5 §f↓§r
+        value.USE_CUSTOM_DAILY_RAIN_PROFILE.6 =§f↓§r Käytä Esiasetuksia 1-6 §f↓§r
+    
+    screen.RAINY_WEATHER_PROFILE_1 = Esiasetus 1
+    screen.RAINY_WEATHER_PROFILE_2 = Esiasetus 2
+    screen.RAINY_WEATHER_PROFILE_3 = Esiasetus 3
+    screen.RAINY_WEATHER_PROFILE_4 = Esiasetus 4
+    screen.RAINY_WEATHER_PROFILE_5 = Esiasetus 5
+    screen.RAINY_WEATHER_PROFILE_6 = Esiasetus 6
+
+    option.DAILY_PROFILE_1_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_1_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_1_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_1_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_1_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_1_LAYER2_DENSITY = Tiheys
+
+    option.DAILY_PROFILE_2_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_2_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_2_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_2_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_2_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_2_LAYER2_DENSITY = Tiheys
+
+    option.DAILY_PROFILE_3_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_3_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_3_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_3_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_3_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_3_LAYER2_DENSITY = Tiheys
+
+    option.DAILY_PROFILE_4_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_4_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_4_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_4_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_4_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_4_LAYER2_DENSITY = Tiheys
+
+    option.DAILY_PROFILE_5_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_5_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_5_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_5_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_5_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_5_LAYER2_DENSITY = Tiheys
+
+    option.DAILY_PROFILE_6_LAYER0_COVERAGE = Peite
+    option.DAILY_PROFILE_6_LAYER0_DENSITY = Tiheys
+    option.DAILY_PROFILE_6_LAYER1_COVERAGE = Peite
+    option.DAILY_PROFILE_6_LAYER1_DENSITY = Tiheys
+    option.DAILY_PROFILE_6_LAYER2_COVERAGE = Peite
+    option.DAILY_PROFILE_6_LAYER2_DENSITY = Tiheys
+
+    option.RAINY_PROFILE_1_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_1_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_1_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_1_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_1_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_1_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_1_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+    option.RAINY_PROFILE_1_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+
+    option.RAINY_PROFILE_2_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_2_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_2_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_2_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_2_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_2_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_2_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+    option.RAINY_PROFILE_2_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+    option.RAINY_PROFILE_3_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_3_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_3_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_3_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_3_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_3_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_3_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheyss
+    option.RAINY_PROFILE_3_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+
+    option.RAINY_PROFILE_4_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_4_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_4_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_4_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_4_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_4_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_4_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+    option.RAINY_PROFILE_4_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+
+    option.RAINY_PROFILE_5_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_5_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_5_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_5_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_5_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_5_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_5_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+    option.RAINY_PROFILE_5_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+
+    option.RAINY_PROFILE_6_LAYER0_COVERAGE = Peite
+    option.RAINY_PROFILE_6_LAYER0_DENSITY = Tiheys
+    option.RAINY_PROFILE_6_LAYER1_COVERAGE = Peite
+    option.RAINY_PROFILE_6_LAYER1_DENSITY = Tiheys
+    option.RAINY_PROFILE_6_LAYER2_COVERAGE = Peite
+    option.RAINY_PROFILE_6_LAYER2_DENSITY = Tiheys
+    option.RAINY_PROFILE_6_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+    option.RAINY_PROFILE_6_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+
+    option.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE = Kuumien Biomien Sateisen Sään Tila
+
+        value.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE.-1 = §cPOIS
+        value.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE.1 = §f↓§r Käytä vain esiasetusta 1 §f↓§r
+        value.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE.2 = §f↓§r Käytä esiasetuksia 1-2 §f↓§r
+        value.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE.3 = §f↓§r Käytä esiasetuksia 1-3 §f↓§r
+        screen.HOT_BIOME_RAINY_WEATHER_PROFILE_1 = Esiasetus 1
+        screen.HOT_BIOME_RAINY_WEATHER_PROFILE_2 = Esiasetus 2
+        screen.HOT_BIOME_RAINY_WEATHER_PROFILE_3 = Esiasetus 3
+    
+    option.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE = Kylmien Biomien Sateisen Sään Tila
+
+        value.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE.-1 = §cPOIS
+        value.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE.1 = §f↓§r Käytä vain esiasetusta 1 §f↓§r
+        value.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE.2 = §f↓§r Käytä esiasetuksia 1-2 §f↓§r
+        value.USE_CUSTOM_COLD_BIOME_RAIN_PROFILE.3 = §f↓§r Käytä esiasetuksia 1-3 §f↓§r
+        screen.COLD_BIOME_RAINY_WEATHER_PROFILE_1 = Esiasetus 1
+        screen.COLD_BIOME_RAINY_WEATHER_PROFILE_2 = Esiasetus 2
+        screen.COLD_BIOME_RAINY_WEATHER_PROFILE_3 = Esiasetus 3
+
+        option.HOT_BIOME_RAINY_PROFILE_1_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_1_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_1_FOG_COLOR_R = Sumun Punainen Väri
+        option.HOT_BIOME_RAINY_PROFILE_1_FOG_COLOR_G = Sumun Vihreä Väri
+        option.HOT_BIOME_RAINY_PROFILE_1_FOG_COLOR_B = Sumun Sininen Väri
+        option.HOT_BIOME_RAINY_PROFILE_2_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_2_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_2_FOG_COLOR_R = Sumun Punainen Väri
+        option.HOT_BIOME_RAINY_PROFILE_2_FOG_COLOR_G = Sumun Vihreä Väri
+        option.HOT_BIOME_RAINY_PROFILE_2_FOG_COLOR_B = Sumun Sininen Väri
+        option.HOT_BIOME_RAINY_PROFILE_3_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_3_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.HOT_BIOME_RAINY_PROFILE_3_FOG_COLOR_R = Sumun Punainen Väri
+        option.HOT_BIOME_RAINY_PROFILE_3_FOG_COLOR_G = Sumun Vihreä Väri
+        option.HOT_BIOME_RAINY_PROFILE_3_FOG_COLOR_B = Sumun Sininen Väri
+
+        option.COLD_BIOME_RAINY_PROFILE_1_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_1_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_1_FOG_COLOR_R = Sumun Punainen Väri
+        option.COLD_BIOME_RAINY_PROFILE_1_FOG_COLOR_G = Sumun Vihreä Väri
+        option.COLD_BIOME_RAINY_PROFILE_1_FOG_COLOR_B = Sumun Sininen Väri
+        option.COLD_BIOME_RAINY_PROFILE_2_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_2_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_2_FOG_COLOR_R = Sumun Punainen Väri
+        option.COLD_BIOME_RAINY_PROFILE_2_FOG_COLOR_G = Sumun Vihreä Väri
+        option.COLD_BIOME_RAINY_PROFILE_2_FOG_COLOR_B = Sumun Sininen Väri
+        option.COLD_BIOME_RAINY_PROFILE_3_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_3_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.COLD_BIOME_RAINY_PROFILE_3_FOG_COLOR_R = Sumun Punainen Väri
+        option.COLD_BIOME_RAINY_PROFILE_3_FOG_COLOR_G = Sumun Vihreä Väri
+        option.COLD_BIOME_RAINY_PROFILE_3_FOG_COLOR_B = Sumun Sininen Väri
+
+        option.USE_CUSTOM_SWAMP_CATEGORY_PROFILE = Suon Biomitila
+        value.USE_CUSTOM_SWAMP_CATEGORY_PROFILE.-1 = §cPOIS
+        value.USE_CUSTOM_SWAMP_CATEGORY_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_SWAMP_CATEGORY_PROFILE.1 = §f↓§r Käytä Mukautettua Esiasetusta §f↓§r
+        screen.CUSTOM_SWAMP_CATEGORY_PROFILE_1 = Mukautettu Esiasetus
+
+        option.USE_CUSTOM_JUNGLE_CATEGORY_PROFILE = Viidakon Biomitila
+        value.USE_CUSTOM_JUNGLE_CATEGORY_PROFILE.-1 = §cPOIS
+        value.USE_CUSTOM_JUNGLE_CATEGORY_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_JUNGLE_CATEGORY_PROFILE.1 = §f↓§r Käytä Mukautettua Esiasetusta §f↓§r
+        screen.CUSTOM_JUNGLE_CATEGORY_PROFILE_1 = Mukautettu Esiasetus
+
+        option.CUSTOM_SWAMP_PROFILE_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.CUSTOM_SWAMP_PROFILE_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.CUSTOM_SWAMP_PROFILE_FOG_COLOR_R = Sumun Punainen Väri
+        option.CUSTOM_SWAMP_PROFILE_FOG_COLOR_G = Sumun Vihreä Väri
+        option.CUSTOM_SWAMP_PROFILE_FOG_COLOR_B = Sumun Sininen Väri
+
+        option.CUSTOM_JUNGLE_PROFILE_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.CUSTOM_JUNGLE_PROFILE_CLUMPY_FOG_DENSITY  = Paakkuisen Sumun Tiheys
+        option.CUSTOM_JUNGLE_PROFILE_FOG_COLOR_R = Sumun Punainen Väri
+        option.CUSTOM_JUNGLE_PROFILE_FOG_COLOR_G = Sumun Vihreä Väri
+        option.CUSTOM_JUNGLE_PROFILE_FOG_COLOR_B = Sumun Sininen Väri
+
+        option.USE_CUSTOM_PALE_GARDEN_PROFILE = Kalvastarhan Biomitila
+        value.USE_CUSTOM_PALE_GARDEN_PROFILE.-1 = §cPOIS
+        value.USE_CUSTOM_PALE_GARDEN_PROFILE.0 = Sisäänrakennettu
+        value.USE_CUSTOM_PALE_GARDEN_PROFILE.1 = §f↓§r Käytä Mukautettua Esiasetusta §f↓§r
+        screen.CUSTOM_PALE_GARDEN_PROFILE_1 = Mukautettu Esiasetus
+
+        option.CUSTOM_PALE_GARDEN_PROFILE_UNIFORM_FOG_DENSITY = Yhtenäisen Sumun Tiheys
+        option.CUSTOM_PALE_GARDEN_PROFILE_CLUMPY_FOG_DENSITY = Paakkuisen Sumun Tiheys
+        option.CUSTOM_PALE_GARDEN_PROFILE_FOG_COLOR_R = Sumun Punainen Väri
+        option.CUSTOM_PALE_GARDEN_PROFILE_FOG_COLOR_G = Sumun Vihreä Väri
+        option.CUSTOM_PALE_GARDEN_PROFILE_FOG_COLOR_B = Sumun Sininen Väri
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Clouds.comment = Säädä sädemarssintaan perustuvien volymetristen pilvien asetuksia.
+    ption.CLOUD_SHADOW_AMOUNT.comment = §bⓘ Mikä tämä on?§r Säädä varjoja, joita pilvet heittävät niiden alla olevaan maastoon ja sumuun. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r vaihtelee pienestä kohtalaiseen
+    ption.DAILY_WEATHER_PROFILE.comment = Kyke päälle päivittäin muuttuva sää. §bⓘ Mikä tämä on?§r Shaderi vaihtelee kymmenen eri sääproprofiilin välillä. Kun tämä on päällä, et voi säätää pilvipeitteen asetuksia. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    ption.CHOOSE_RANDOM_WEATHER_PROFILE.comment = §bⓘ Mikä tämä on?§r Anna shaderin valita satunnainen päivä alla olevista. Kun tämä on pois päältä, Shaderi valitsee päivän järjestyksessä.
+    ption.Cloud_Speed.comment = §bⓘ Mikä tämä on?§r Säätää kuinka nopeasti pilvet liikkuvat päivän kulkiessa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    ption.Rain_coverage.comment = Säädä kuinka paljon taivaasta pilvet peittävät sateella.
+
+    option.CloudLayer0.comment          = Kytke päälle pienten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
+    option.CloudLayer0_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer0_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer0_height.comment   = Säädä kuinka korkealla nämä pilvet ovat.
+
+    option.CloudLayer1.comment          = Kytke päälle suurten pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r medium
+    option.CloudLayer1_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer1_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer1_height.comment   = Säädä kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN PIENET PILVET§r
+
+    option.CloudLayer2.comment          = Kytke päälle hyvin korkeiden ja ohuiden pilvien kerros. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.CloudLayer2_coverage.comment = Säädä kuinka paljon taivaasta nämä pilvet peittävät.
+    option.CloudLayer2_density.comment  = Säädä kuinka tiheät tai paksut nämä pilvet ovat.
+    option.CloudLayer2_height.comment   = Säädä kuinka korkealla nämä pilvet ovat. §cEI VOI OLLA ALEMPI KUIN SUURET PILVET§r
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Seasons = Vuodenajat
+    
+    option.Seasons = Kausittaiset värit
+    option.Season_Length = Vuodenajan pituus (Päivinä)
+	option.Start_Season = Aloitusvuodenaika
+		value.Start_Season.0 = Kesä (OLetus)
+		value.Start_Season.1 = Syksy
+		value.Start_Season.2 = Talvi
+		value.Start_Season.3 = Kevät
+    option.Snowy_Winter = Lumi Talvella
+    screen.Summer_colors = Kesän Värit
+        option.Summer_R = Punaisen Määrä
+        option.Summer_G = Vihreän Määrä
+        option.Summer_B = Sinisen Määrä
+        option.Summer_Leaf_R = Lehtien Punaisen Määrä
+        option.Summer_Leaf_G = Lehtien Vihreän Määrä
+        option.Summer_Leaf_B = Lehtien Sinisen Määrä
+
+    screen.Fall_colors = Syksyn Värit
+        option.Fall_R = Punaisen Määrä
+        option.Fall_G = Vihreän Määrä
+        option.Fall_B = Sinisen Määrä
+        option.Fall_Leaf_R = Lehtien Punaisen Määrä
+        option.Fall_Leaf_G = Lehtien Vihreän Määrä
+        option.Fall_Leaf_B = Lehtien Sinisen Määrä
+
+    screen.Winter_colors = Winter Colors
+        option.Winter_R = Punaisen Määrä
+        option.Winter_G = Vihreän Määrä
+        option.Winter_B = Sinisen Määrä
+        option.Winter_Leaf_R = Lehtien Punaisen Määrä
+        option.Winter_Leaf_G = Lehtien Vihreän Määrä
+        option.Winter_Leaf_B = Lehtien Sinisen Määrä
+
+    screen.Spring_colors = Spring Colors
+        option.Spring_R = Punaisen Määrä
+        option.Spring_G = Vihreän Määrä
+        option.Spring_B = Sinisen Määrä
+        option.Spring_Leaf_R = Lehtien Punaisen Määrä
+        option.Spring_Leaf_G = Lehtien Vihreän Määrä
+        option.Spring_Leaf_B = Lehtien Sinisen Määrä
+        
+    screen.SWAMP = Suo
+        option.SWAMP_ENV = Swamp Environment
+        option.SWAMP_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
+        option.SWAMP_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
+        option.SWAMP_R = Punaisen Määrä
+        option.SWAMP_G = Vihreän Määrä
+        option.SWAMP_B = Sinisen Määrä
+
+    screen.JUNGLE = Viidakko
+        option.JUNGLE_ENV = Viidakon Ympäristö
+        option.JUNGLE_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
+        option.JUNGLE_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
+        option.JUNGLE_R = Punaisen Määrä
+        option.JUNGLE_G = Vihreän Määrä
+        option.JUNGLE_B = Sinisen Määrä
+
+    screen.DARKFOREST = Tumma Metsä
+        option.DARKFOREST_ENV = Tumman Metsän Ympäristö
+        option.DARKFOREST_UNIFORM_DENSITY = Yhtenäisen Sumun Tiheys
+        option.DARKFOREST_CLOUDY_DENSITY = Paakkuisen Sumun Tiheys
+        option.DARKFOREST_R = Punaisen Määrä
+        option.DARKFOREST_G = Vihreän Määrä
+        option.DARKFOREST_B = Sinisen Määrä
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.Climate.comment = Säädä ilmastoon liittyivä asetuksia, kuten kausittaisia värejä, päivittäistä säätä tai biomikohtaista sumua.
+    screen.Seasons.comment = Kausittaiset värit jotka vaihtelevat kesän, syksyn, talven ja kevään mukaan.
+    option.Seasons.comment = Kausittaiset värit jotka vaihtelevat kesän, syksyn, talven ja kevään mukaan. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    option.Season_Length.comment = Säädä kuinka pitkä yksi vuodenaika on, Minecraftin päivinä.
+    option.Snowy_Winter.comment = Kytke päälle lumi talvella. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    screen.Summer_colors.comment = Säädä kasvillisuuden värejä kesällä.
+    screen.Fall_colors.comment = Säädä kasvillisuuden värejä syksyllä.
+    screen.Winter_colors.comment = Säädä kasvillisuuden värejä talvella.
+    screen.Spring_colors.comment = Säädä kasvillisuuden värejä keväällä.
+    option.PER_BIOME_ENVIRONMENT.comment = Kytke päälle erityisympäristöt jotka esiintyvät vain tietyissä biomeissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r matala
+    screen.SWAMP.comment = Säädä tämän biomityypin ympäristöä.
+    option.SWAMP_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
+    screen.JUNGLE.comment = Säädä tämän biomityypin ympäristöä.
+    option.JUNGLE_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
+    screen.DARKFOREST.comment = Säädä tämän biomityypin ympäristöä.
+    option.DARKFOREST_ENV.comment = Kytke päälle tämän biomityypin ympäristö. Muiden biomien ympäristöt toimivat, vaikka tämä olisi pois päältä.
+    
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.Water = Veden Asetukset
+
+    option.WATER_WAVE_STRENGTH = Kokonainen Aaltojen Vahvuus
+    option.WATER_WAVE_SPEED = Aaltojen Animaation Nopeus
+    option.WAVES_A_RADIUS = Aaltojen Taajuus §bⓘ Sisemmät Laikut
+    option.WAVES_B_RADIUS = Aaltojen Taajuus §bⓘ Ulommat Laikut
+    option.PATCHY_WAVE_BLEND = Sisempien ja Ulompien Laikkujen Sekoitus
+    option.SNELLS_WINDOW = Snellin Ikkuna
+    option.USE_WATER_BLOCK_TEXTURE = Vesikuution Tekstuuri
+    option.MINIMUM_WATER_ABSORBANCE = Veden Minimiabsorboivuus
+        value.MINIMUM_WATER_ABSORBANCE.-1 = AUTOMAATTINEN
+
+    option.FAKE_REFRACTION_AMOUNT = Taiton Määrä
+    value.FAKE_REFRACTION_AMOUNT.0 = §cPOIS
+    suffix.FAKE_REFRACTION_AMOUNT =%
+
+    option.FAKE_DISPERSION_AMOUNT = Sateenkaarihajonnan määrä
+    value.FAKE_DISPERSION_AMOUNT.0 = §cPOIS
+    suffix.FAKE_DISPERSION_AMOUNT =%
+
+    option.REFRACTION_SMUDGE_AMOUNT = Tuhrun määrä
+    value.REFRACTION_SMUDGE_AMOUNT.0 = §cPOIS
+    suffix.REFRACTION_SMUDGE_AMOUNT =%
+
+    screen.WATER_DIRT_SETTINGS = Veden Likatasot
+        option.Dirt_Amount = Likatasot
+        option.Dirt_Scatter_R = Punainen Hajonta
+        option.Dirt_Scatter_G = Vihreä Hajonta
+        option.Dirt_Scatter_B = Sininen Hajonta
+        option.Dirt_Absorb_R = Punainen Imeytyminen
+        option.Dirt_Absorb_G = Vihreä Imeytyminen
+        option.Dirt_Absorb_B = Sininen Imeytyminen
+    
+    screen.WATER_ABSORPTION_SETTINGS = Veden Valon Absorbanssi
+        option.WATER_DEPTH_FREQUENCY_ALL_LIGHT = Imeytymisnopeus §bⓘ Kaikki Valo
+        option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT = Imeytymisnopeus §bⓘ Suora Valo
+        option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT = Imeytymisnopeus §bⓘ Ympäristön Valo
+        option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS = Vedenalainen Sumun Minimikirkkaus
+        option.Water_Absorb_R = Punainen Imeytyminen
+        option.Water_Absorb_G = Vihreä Imeytyminen
+        option.Water_Absorb_B = Sininen Imeytyminen
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    option.Dirt_Amount.comment = §bⓘ Mikä tämä on?§r Säädä kuinka paljon likaa vedessä on. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.Dirt_Scatter_R.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Scatter_G.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Scatter_B.comment = §bⓘ Mikä tämä on?§r Paljonko väriä lika lisää veteen.
+    option.Dirt_Absorb_R.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä.
+    option.Dirt_Absorb_G.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä.
+    option.Dirt_Absorb_B.comment = §bⓘ Mikä tämä on?§r Paljonko valoa lika imee vedestä
+    option.Water_Absorb_R.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.Water_Absorb_G.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.Water_Absorb_B.comment = §bⓘ Mikä tämä on?§r Paljonko valoa vesi imee.
+    option.WATER_DEPTH_FREQUENCY_ALL_LIGHT.comment = §bⓘ Mikä tämä on?§r Kuinka nopeasti vesi imee valoa matkalla. Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näkee huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.WATER_DEPTH_FREQUENCY_DIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.WATER_DEPTH_FREQUENCY_INDIRECTLIGHT.comment = §bⓘ Mikä tämä on?§r Configure how quickly water sucks light away over distance. High values = Korkeilla arvoilla valo imeytyy nopeasti, jolloin vesi on tummempaa ja sen läpi näke huonommin. Matalilla arvoilla valo imeytyy vähemmän jolloin vedestä tulee kirkkaampaa, kun valo kulkee vapaasti.
+    option.USE_WATER_BLOCK_TEXTURE.comment = §bⓘ Mikä tämä on?§r Kytke päälle Vanilla-veden tekstuuri vedessä. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.PATCHY_WAVE_BLEND.comment =  §bⓘ Mikä tämä on?§r Säädä kuinka sisemmät ja ulommat laikut sekoittuvat keskenään. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WAVES_A_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä kuinka "ruuhkainen" aallokko on sisemmissä laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WAVES_B_RADIUS.comment = §bⓘ Mikä tämä on?§r Säädä kuinka "ruuhkainen" aallokko on ulommissa laikuissa. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r olematon
+    option.WATER_WAVE_SPEED.comment = §bⓘ Mikä tämä on?§r Säädä kuinka nopeasti aallot liikkuvat. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.WATER_WAVE_STRENGTH.comment = §bⓘ Mikä tämä on?§r Säädä kuinka vahvoja aalloista tulee. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.MINIMUM_WATER_ABSORBANCE.comment = §bⓘ Mikä tämä on?§r Hallitsee veden kirkkautta matalikoissa. AUTOMAATTINEN tekee vedestä kirkasta ulkona, mutta rajoittaa arvoa sisätiloissa jotta vesi näkyy selkeämmin. §dTHIS SETTING DOES NOT IMPACT UNDER-WATER VISUALS. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r ei vaikutusta
+    option.MINIMUM_UNDERWATER_FOG_BRIGHTNESS.comment = §bⓘ Mikä tämä on?§r Sääddä taustalla viipyvän veenalaisen sumun kirkkautta. Näkyvissä enimmäkseen silloin, kun vedenalainen sumu on erittäin tummaa.
+
+###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.World = Maailma
+
+    option.WAVY_SPEED = Huojuvan Kasvillisuuden Nopeus
+    option.FOLIAGE_ANIMATION_AMOUNT = Huojuvan Kasvillisuuden Määrä
+        value.FOLIAGE_ANIMATION_AMOUNT.0 = §cPOIS
+        suffix.FOLIAGE_ANIMATION_AMOUNT = %
+
+    option.CURVATURE_AMOUNT = Planeetan Kaarevuuden Määrä §bⓘ Ei tue Voxyä§r
+        value.CURVATURE_AMOUNT.0 = §cPOIS
+        suffix.CURVATURE_AMOUNT = %
+
+    option.SKY_GROUND = Ilmakehän maanpinta
+    
+    option.AEROCHROME_MODE=Aerokromitila
+    option.AEROCHROME_PINKNESS=Aerokromin puna-pinkkisuhde
+    option.AEROCHROME_WOOL_ENABLED=Aerokromivilla
+    option.AEROCHROME_MODE.comment = Ifrapunafilmi Googlaa "Aerochrome" jos haluat tietää mitä tämä tekee.
+    option.AEROCHROME_PINKNESS.comment = Korkeampi = Pinkki. Matalampi = Punainen
+    option.AEROCHROME_WOOL_ENABLED.comment = Teknisesti ottaen tämän tulisi vaikuttaa villaan, mutta se pilaa suuren osan rakennelmista. Kytke päälle jos haluat olla teknisesti korrektimpi.
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    screen.World.comment = Säädä erilaisten maailmassa tapahtuvien asioiden asetuksia, aina huojuvasta kasvillisuudesta veteen liittyviin asetuksiin asti.
+    screen.Water.comment = Säädä veteen liittyviä asetuksia.
+    screen.Waving_Stuff.comment = Säädä huojuviin asioihin liittyviäasetuksia.
+    option.WAVY_PLANTS.comment = Kytke päälle huojuvat kasvit. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin matala
+    option.WAVY_STRENGTH.comment = Säädä kuinka paljon kasvit huojuvat.
+    option.WAVY_SPEED.comment = Säädä kuinka nopeasti kasvit huojuvat.
+    option.SKY_GROUND.comment = §bⓘ Mikä tämä on?§r Taivaan tummempi alapuolisko joka olisi maa, jos Minecraftissa olisi ääretön näköetäisyys. §a⚠ VAIKUTUS SUORITUSKYKYYN:§r hyvin hyvin matala. §cpois päältä kytkeminen on hieman hitaampi ylimääräisen matikan takia.§r
+    
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.MOD_SETTINGS = Tuetut Modit
+
+    screen.VOXY_SETTINGS = Voxy §cⓘ IRIS VAADITAAN§r
+    screen.DISTANT_HORIZONS_SETTINGS = Distant Horizons §cⓘ IRIS VAADITAAN§r
+    option.DH_OVERDRAW_PREVENTION = Ylipiirron Esto
+    option.OVERDRAW_MAX_DISTANCE = Ylipiirron Eston Maksimikantama
+        value.OVERDRAW_MAX_DISTANCE.0 = Rajaton
+        value.OVERDRAW_MAX_DISTANCE.32 = 2 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.48 = 3 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.64 = 4 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.80 = 5 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.96 = 6 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.112 = 7 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.128 = 8 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.144 = 9 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.160 = 10 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.176 = 11 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.192 = 12 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.208 = 13 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.224 = 14 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.240 = 15 Lohkoa
+        value.OVERDRAW_MAX_DISTANCE.256 = 16 Lohkoa
+    option.DH_AMBIENT_OCCLUSION = Ympäristön okkluusio LOD-lohkoissa
+    option.DH_SUBSURFACE_SCATTERING = Pinnanalainen sironta LOD-lohkoissa
+    option.DH_SCREENSPACE_REFLECTIONS = Näytötilan heijastukset LOD-lohkoissa
+    option.DISTANT_HORIZONS_SHADOWMAP = §c(ÄLÄ KÄYTÄ JOS ET TIEDÄ MIKÄ TÄMÄ ON)§r DH:n varjokartan tuki
+    option.TOGGLE_VL_FOG = Kytke päälle volymetrinen sumu
+
+    screen.PHYSICS_MOD_OCEAN = Physics Mod §c⚠ LUE KUVAUS§r
+
+    screen.COLORWHEEL_SETTINGS = Colorwheel-Asetukset §cⓘ IRIS VAADITAAN§r
+
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+    option.TOGGLE_VL_FOG.comment = Yksi suuri painike joka kytkee kaiken sumun pois päältä.
+    option.DISTANT_HORIZONS_SHADOWMAP.comment =  §cTÄMÄ ASETUS TUHOAA SUORITYSKYVYN, JA SAA VARJOT NÄYTTÄMÄÄN HUONOLTA§r. Aseta varjokantamaksi 32 lohkoa tai enemmän. Aseta varjojen resoluutioksi 4096 tai enemmän
+    screen.PHYSICS_MOD_OCEAN.comment = Physics Modin meri tuetaan. Modilla on omat asetuksensa sijainnissa §bpelin asetukset -> physics settings -> ocean§r
+    
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+option.USE_CUSTOM_DIFFUSE_LIGHTING_COLORS = Mukautetut hajonnan värit
+
+    option.DIRECTLIGHT_DIFFUSE_R = Auringon Punainen
+    option.DIRECTLIGHT_DIFFUSE_G = Auringon Vihreä
+    option.DIRECTLIGHT_DIFFUSE_B = Auringon Sininen
+    option.INDIRECTLIGHT_DIFFUSE_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_DIFFUSE_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_DIFFUSE_B = Ympäristön Sininen
+    option.USE_CUSTOM_CLOUD_LIGHTING_COLORS = Mukautetut Pilvien Värit
+    option.DIRECTLIGHT_CLOUDS_R = Auringon Punainen
+    option.DIRECTLIGHT_CLOUDS_G = Auringon Vihreä
+    option.DIRECTLIGHT_CLOUDS_B = Auringon Sininen
+    option.INDIRECTLIGHT_CLOUDS_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_CLOUDS_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_CLOUDS_B = Ympäristön Sininen
+    option.USE_CUSTOM_FOG_LIGHTING_COLORS = Custom Fog Colors
+    option.DIRECTLIGHT_FOG_R = Auringon Punainen
+    option.DIRECTLIGHT_FOG_G = Auringon Vihreä
+    option.DIRECTLIGHT_FOG_B = Auringon Sininen
+    option.INDIRECTLIGHT_FOG_R = Ympäristön Punainen
+    option.INDIRECTLIGHT_FOG_G = Ympäristön Vihreä
+    option.INDIRECTLIGHT_FOG_B = Ympäristön Sininen
+    option.USE_CUSTOM_SKY_GROUND_LIGHTING_COLORS = Taivaan Maanpinnan Mukautettu Väri
+    option.SKY_GROUND_R = Maanpinnan Punainen
+    option.SKY_GROUND_G = Maanpinnan Vihreä
+    option.SKY_GROUND_B = Maanpinnan Sininen
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
+
+ ###################################################### ↓↓↓ THIS SUBMENU'S LABELS
+screen.DEBUG_SETTINGS = §cVirheenkorjaus§r/Kokeelliset Asetukset
+ ###################################################### ↑↑↑ THIS SUBMENU'S DESCRIPTIONS
