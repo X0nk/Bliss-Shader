@@ -19,6 +19,7 @@ Credit to the translators:
 
 	Nord / nordwhy (discord)
 	Ruri / https://github.com/NakiriRuri - Chinese Translation
+	Your local plutonium consumer / plutonium_consumer (discord) - Finnish Translation
 	YurgenS / yurgens (discord)
 	CReepa / _CReepa_ (discord)
 
