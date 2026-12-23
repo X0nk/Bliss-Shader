@@ -423,8 +423,10 @@ vec2 SSRT_Shadows(vec3 viewPos, vec3 lightDir, float noise, bool isSSS, bool han
 		float dist = dist2 / linearCurrentPos;
 
 		if(sampleDepth < newPos.z) {
-			if (dist < 0.035/(1.0+linearCurrentPos)) shadows = 0.0;
 			if (dist < 0.035/(1.0+linearCurrentPos)) shadowMask = 1.0;
+			// soft shadows with penumbra, by just adding up values as the loop goes on...
+			// have to do the leniency test outside the loop otherwise it would harm the sum
+			shadows += 1.0 / (0.01 + float(i)/5.33);
 		}
 		
 		if (dist2 < SSSdistanceScale && dist2 < 0.02/(1.0+linearCurrentPos) ){
