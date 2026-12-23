@@ -1418,7 +1418,12 @@ void main() {
 		
 		#if defined DEFERRED_SPECULAR	
 			vec3 specularNoises = vec3(vec2(blueNoise(), ig_noise), ig_noise);
-			FINAL_COLOR = specularReflections(viewPos, normalize(playerPos - gbufferModelViewInverse[3].xyz), WsunVec, specularNoises, normal, SpecularTex.r, SpecularTex.g, albedo, FINAL_COLOR, DirectLightColor*shadowColor, lightmap.y, hand, normalize(mainHandPos), mainHandCol, normalize(offHandPos), offHandCol, z0);
+			FINAL_COLOR = specularReflections(viewPos, normalize(playerPos - gbufferModelViewInverse[3].xyz), WsunVec, specularNoises, normal, SpecularTex.r, SpecularTex.g, albedo, FINAL_COLOR, DirectLightColor*shadowColor, lightmap.y, hand, normalize(mainHandPos), mainHandCol, normalize(offHandPos), offHandCol
+			#if DEFERRED_SSR_QUALITY > 0
+				,z0);
+			#else
+				);
+			#endif
 		#endif
 
 		gl_FragData[0].rgb = FINAL_COLOR;
