@@ -365,17 +365,19 @@ vec3 toScreenSpace_LOD_TEST( in vec2 texcoord, in float depth, bool isLOD) {
 }
 
 vec2 SSRT_Shadows(vec3 viewPos, vec3 lightDir, float noise, bool isSSS, bool hand, bool depthCheck){
-
+	
 	// return 1.0;
 
-	float shadows = 1.0;
+	float shadowMask = 0.0;
+	float shadows = 0.0;
+	
 	int samples = 16;
 	float SSS = 0.0;
 
 	float viewDist = length(viewPos);
 	float distanceScale2 = 1.0 + viewDist / 100.0;
-	float distanceScale3 = 1.0 + viewDist / 40.0;
 	float SSSdistanceScale = 1.0 / distanceScale2;
+	float distanceScale3 = 1.0 + viewDist / 40.0;
 
 	float _near = near; float _far = far*4.0;
 
@@ -417,19 +419,26 @@ vec2 SSRT_Shadows(vec3 viewPos, vec3 lightDir, float noise, bool isSSS, bool han
 
 		float linearCurrentPos = swapperlinZ(newPos.z, _near, _far);
 		float linearSampledDepth = swapperlinZ(sampleDepth, _near, _far);
-		float dist = abs(linearSampledDepth - linearCurrentPos) / linearCurrentPos;
+		float dist2 = abs(linearSampledDepth - linearCurrentPos);
+		float dist = dist2 / linearCurrentPos;
 
 		if(sampleDepth < newPos.z) {
 			if (dist < 0.035/(1.0+linearCurrentPos)) shadows = 0.0;
+			if (dist < 0.035/(1.0+linearCurrentPos)) shadowMask = 1.0;
 		}
 		
-		if (dist < SSSdistanceScale && isSSS){
-			vec3 newViewPos = toScreenSpace_LOD_TEST(newPos.xy, sampleDepth, depthCheck);
+		if (dist2 < SSSdistanceScale && dist2 < 0.02/(1.0+linearCurrentPos) ){
 			float thing = clamp((sampleDepth-newPos.z)*1000000000.0,0.0,1.0);
-			SSS += max(distanceScale3-distance(newViewPos,viewPos) * thing,0.0);
+			vec3 newViewPos = toScreenSpace_LOD_TEST(newPos.xy, sampleDepth, depthCheck);
+
+		 	SSS += max(distanceScale3-distance(newViewPos, viewPos)*thing,0.0);
 		}
 		newPos += direction;
 	}
+
+	shadows *= shadowMask;
+	shadows = exp2(-shadows);
+
 	return vec2(shadows, SSS / float(samples));
 }
 #if HANDHELD_LIGHTSOURCE_SSRT_SHADOWS > 0
