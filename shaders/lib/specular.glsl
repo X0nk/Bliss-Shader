@@ -103,6 +103,105 @@ float shlickFresnelRoughness(float XdotN, float roughness){
 	return shlickFresnel;
 }
 
+#ifdef USING_LOD_MOD
+float lodLinDist(float d) {
+	return (LOD_NEARPLANE * LOD_FARPLANE) / max(d * (LOD_NEARPLANE - LOD_FARPLANE) + LOD_FARPLANE, 1e-4);
+}
+
+vec3 lodToClipSpace3(vec3 viewSpacePosition) {
+	return projMAD(LOD_PROJECTION, viewSpacePosition) / -viewSpacePosition.z * 0.5 + 0.5;
+}
+
+vec3 lodToScreenSpace(vec3 p) {
+	vec4 iProjDiag = vec4(LOD_PROJECTION_INVERSE[0].x, LOD_PROJECTION_INVERSE[1].y, LOD_PROJECTION_INVERSE[2].zw);
+	vec3 p3 = p * 2.0 - 1.0;
+	vec4 fragposition = iProjDiag * p3.xyzz + LOD_PROJECTION_INVERSE[3];
+	return fragposition.xyz / fragposition.w;
+}
+
+vec3 rayTraceSpecularsLOD(
+	vec3 dir,
+	vec3 position,
+	float dither,
+	float quality,
+	inout float reflectionLength
+) {
+	vec3 startPos = position;
+	float minNear = LOD_NEARPLANE + 0.5;
+	if (startPos.z > -minNear) {
+		if (dir.z >= -1e-4) return vec3(1.1);
+		float tPush = (-minNear - startPos.z) / dir.z;
+		startPos += dir * tPush;
+	}
+
+	vec3 clipPosition = lodToClipSpace3(startPos);
+	float rayLength = ((startPos.z + dir.z * LOD_FARPLANE * sqrt(3.0)) > -LOD_NEARPLANE)
+		? (-LOD_NEARPLANE - startPos.z) / max(dir.z, 1e-4)
+		: LOD_FARPLANE * sqrt(3.0);
+	if (rayLength <= 0.0) return vec3(1.1);
+
+	vec3 direction = lodToClipSpace3(startPos + dir * rayLength) - clipPosition;
+	vec3 safeDir = vec3(
+		abs(direction.x) < 1e-6 ? (direction.x < 0.0 ? -1e-6 : 1e-6) : direction.x,
+		abs(direction.y) < 1e-6 ? (direction.y < 0.0 ? -1e-6 : 1e-6) : direction.y,
+		abs(direction.z) < 1e-6 ? (direction.z < 0.0 ? -1e-6 : 1e-6) : direction.z
+	);
+	vec3 maxLengths = (step(0.0, direction) - clipPosition) / safeDir;
+	float mult = clamp(min(min(maxLengths.x, maxLengths.y), maxLengths.z), 0.0, 1.0);
+
+	float steps = clamp(quality, 12.0, 20.0);
+	vec3 stepv = direction * mult / steps;
+
+	clipPosition.xy *= RENDER_SCALE;
+	stepv.xy *= RENDER_SCALE;
+
+	vec3 prevSpos = clipPosition;
+	vec3 spos = clipPosition + stepv * (dither * 0.5 + 0.5);
+
+	for (int i = 0; i <= 20; i++) {
+		if (float(i) > steps) break;
+		if (spos.x < 0.0 || spos.x > RENDER_SCALE.x || spos.y < 0.0 || spos.y > RENDER_SCALE.y || spos.z < 0.0 || spos.z > 1.0) {
+			return vec3(1.1);
+		}
+
+		float sp = texture(LOD_DEPTHTEX1, spos.xy).x;
+		if (sp < 0.99999) {
+			float prevRayDist = lodLinDist(prevSpos.z);
+			float rayDist = lodLinDist(spos.z);
+			float surfDist = lodLinDist(sp);
+			float thickness = max(abs(rayDist - prevRayDist) * 1.5, surfDist * 0.18 + 12.0);
+			if (surfDist < max(prevRayDist, rayDist) && surfDist > min(prevRayDist, rayDist) - thickness) {
+				bool movingAway = (rayDist >= prevRayDist);
+				vec3 loPos = prevSpos;
+				vec3 hiPos = spos;
+				for (int r = 0; r < 2; r++) {
+					vec3 midPos = 0.5 * (loPos + hiPos);
+					vec2 midUV = clamp(midPos.xy, vec2(0.0), RENDER_SCALE);
+					float midSp = texture(LOD_DEPTHTEX1, midUV).x;
+					float midSurf = lodLinDist(midSp);
+					float midRay = lodLinDist(midPos.z);
+					bool behind = movingAway ? (midSurf < midRay) : (midSurf > midRay);
+					if (midSp < 0.99999 && behind) {
+						hiPos = midPos;
+						sp = midSp;
+						spos = vec3(midUV, midPos.z);
+					} else {
+						loPos = midPos;
+					}
+				}
+				reflectionLength = clamp(float(i) / steps, 0.0, 1.0);
+				return vec3(spos.xy / RENDER_SCALE, sp);
+			}
+		}
+
+		prevSpos = spos;
+		spos += stepv;
+	}
+
+	return vec3(1.1);
+}
+#endif
+
 vec3 rayTraceSpeculars(
 	vec3 dir,
 	vec3 position,
@@ -223,7 +322,20 @@ vec4 screenSpaceReflections(
 		quality = float(DEFERRED_SSR_QUALITY);
 	#endif
 
+	bool hitLOD = false;
 	vec3 raytracePos = rayTraceSpeculars(reflectedVector, viewPos, noise, quality, isHand, reflectionLength, roughness);
+
+	#if (defined VOXY && defined VOXY_SCREENSPACE_REFLECTIONS) || (defined DISTANT_HORIZONS && defined DH_SCREENSPACE_REFLECTIONS)
+		if (!isHand && quality > 1.5 && (raytracePos.z >= 0.99999 || raytracePos.x <= 0.0 || raytracePos.x >= 1.0 || raytracePos.y <= 0.0 || raytracePos.y >= 1.0)) {
+			float lodReflectionLength = 0.0;
+			vec3 lodHit = rayTraceSpecularsLOD(reflectedVector, viewPos, noise, quality, lodReflectionLength);
+			if (lodHit.z < 0.99999 && lodHit.x > 0.0 && lodHit.x < 1.0 && lodHit.y > 0.0 && lodHit.y < 1.0) {
+				raytracePos = lodHit;
+				reflectionLength = lodReflectionLength;
+				hitLOD = true;
+			}
+		}
+	#endif
 
 	if ( (raytracePos.z > 1.0 && backgroundReflectMask > 0.999999) ) return reflection;
 
@@ -239,20 +351,41 @@ vec4 screenSpaceReflections(
 			selfReflectionAngle = distance(gl_FragCoord.xy*texelSize-0.5, raytracePos.xy-0.5) > 0.005 ? 0.0 : 1.0;
 		#endif
 
-		vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(raytracePos) + gbufferModelViewInverse[3].xyz + (cameraPosition - previousCameraPosition);
-		previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
-		previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
+		#ifdef USING_LOD_MOD
+			vec3 viewHit = hitLOD ? lodToScreenSpace(raytracePos) : toScreenSpace(raytracePos);
+			vec3 previousPosition = mat3(gbufferModelViewInverse) * viewHit + gbufferModelViewInverse[3].xyz + (cameraPosition - previousCameraPosition);
+			previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
+			previousPosition.xy = hitLOD
+				? (projMAD(LOD_PROJECTION_PREV, previousPosition).xy / -previousPosition.z * 0.5 + 0.5)
+				: (projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5);
+		#else
+			vec3 previousPosition = mat3(gbufferModelViewInverse) * toScreenSpace(raytracePos) + gbufferModelViewInverse[3].xyz + (cameraPosition - previousCameraPosition);
+			previousPosition = mat3(gbufferPreviousModelView) * previousPosition + gbufferPreviousModelView[3].xyz;
+			previousPosition.xy = projMAD(gbufferPreviousProjection, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
+		#endif
 
 		// get reprojected hand position.
 		#ifdef DEFERRED_SPECULAR
-			float dataUnpacked = decodeVec2(texelFetch(colortex1,ivec2(previousPosition.xy/texelSize),0).w).y;
-			if(abs(dataUnpacked-0.75) < 0.01 || isHand) previousPosition.xy = raytracePos.xy;
+			if (!hitLOD) {
+				ivec2 prevPixel = clamp(ivec2(previousPosition.xy / texelSize), ivec2(0), ivec2(1.0 / texelSize) - 1);
+				float dataUnpacked = decodeVec2(texelFetch(colortex1, prevPixel, 0).w).y;
+				if (abs(dataUnpacked - 0.75) < 0.01 || isHand) previousPosition.xy = raytracePos.xy;
+			}
 		#endif
 
+		float edgeFade = 1.0;
+		if (hitLOD) {
+			if (previousPosition.x <= 0.0 || previousPosition.y <= 0.0 || previousPosition.x >= 1.0 || previousPosition.y >= 1.0) {
+				return vec4(0.0);
+			}
+			vec2 edgeDist = min(previousPosition.xy, 1.0 - previousPosition.xy);
+			edgeFade = smoothstep(0.0, 0.05, min(edgeDist.x, edgeDist.y));
+		}
+
 		#if defined OVERWORLD_SHADER 
-			reflection.a = raytracePos.z > 0.999999 ? (isHand || isEyeInWater == 1 ? 1.0 : 0.0) : 1.0;
+			reflection.a = (raytracePos.z > 0.999999 ? (isHand || isEyeInWater == 1 ? 1.0 : 0.0) : 1.0) * edgeFade;
 		#else
-			reflection.a = 1.0;
+			reflection.a = edgeFade;
 		#endif
 		
 		#ifdef FORWARD_SPECULAR
