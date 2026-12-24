@@ -19,7 +19,16 @@ void PopulateShadowVoxel(const in vec3 playerPos) {
 			if (voxelId == 0u && at_midBlock.w > 0) voxelId = uint(BLOCK_LIGHT_1 + at_midBlock.w - 1);
 		#endif
 
-		if (voxelId == 0u) voxelId = 1u;
+		if (voxelId == 0u) {
+			// Skip unlisted non-full blocks (pies, cakes, custom mod models, etc.)
+			// so they are not voxelized as solid opaque black cubes (voxelId = 1u).
+			vec3 midAbs = abs(at_midBlock.xyz);
+			bool hasMidOffset = any(greaterThan(midAbs, vec3(0.5)));
+			if (hasMidOffset && any(lessThan(midAbs, vec3(30.0)))) {
+				return;
+			}
+			voxelId = 1u;
+		}
 
 		originPos += at_midBlock.xyz/64.0;
 	}

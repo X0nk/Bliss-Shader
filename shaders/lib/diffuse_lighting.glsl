@@ -49,11 +49,22 @@ vec3 doBlockLightLighting(
         float voxelRangeFalloff = cubicRadius.x*cubicRadius.y*cubicRadius.z;
         voxelRangeFalloff = 1.0 - pow(1.0-pow(voxelRangeFalloff,1.5),3.0);
         
+        vec3 lpvColor = lpvSample.rgb;
+        #ifndef VANILLA_LIGHTMAP_MASK
+            // Smoothly rescue surfaces where LPV abnormally collapses toward black
+            // while vanilla lightmap reports real blocklight (e.g. unlisted partial/mod blocks).
+            float lpvLum = dot(lpvColor, vec3(0.2126, 0.7152, 0.0722));
+            float vanillaLum = dot(blockLight, vec3(0.2126, 0.7152, 0.0722));
+            float deficit = clamp((vanillaLum * 0.40 - lpvLum) / max(vanillaLum * 0.40, 1e-4), 0.0, 1.0);
+            float holeMask = deficit * deficit * (3.0 - 2.0 * deficit);
+            lpvColor = mix(lpvColor, max(lpvColor, blockLight * 0.45), holeMask);
+        #endif
+
         // outside the voxel volume, lerp to vanilla lighting as a fallback
         #ifdef TORCH_LIGHTMAP_EMISSION_WORKAROUND
-            blockLight = mix(blockLight, max(lpvSample.rgb, lightColor * 0.5 * min(max(lightmap-0.999,0.0)/(1.0-0.999),1.0)), voxelRangeFalloff);
+            blockLight = mix(blockLight, max(lpvColor, lightColor * 0.5 * min(max(lightmap-0.999,0.0)/(1.0-0.999),1.0)), voxelRangeFalloff);
         #else
-            blockLight = mix(blockLight, lpvSample.rgb, voxelRangeFalloff);
+            blockLight = mix(blockLight, lpvColor, voxelRangeFalloff);
         #endif
     #endif
 

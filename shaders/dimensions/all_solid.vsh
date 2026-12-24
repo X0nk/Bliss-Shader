@@ -149,8 +149,8 @@ void main() {
     /////// ----- COLOR STUFF ----- ///////
 	color = gl_Color;
 
-	VanillaAO = 1.0 - clamp(color.a,0,1);
 	if (color.a < 0.3) color.a = 1.0; // fix vanilla ao on some custom block models.
+	VanillaAO = 1.0 - clamp(color.a,0,1);
 	
     /////// ----- RANDOM STUFF ----- ///////
 	// gl_TextureMatrix[0] for animated things like charged creepers
