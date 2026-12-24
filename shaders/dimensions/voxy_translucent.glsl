@@ -122,45 +122,73 @@ float GGX(vec3 n, vec3 v, vec3 l, float r, float f0) {
   return dotNL * D * F / (dotLH*dotLH*(1.0-k2)+k2);
 }
 
+float lodLinDist(float d) {
+    return (LOD_NEARPLANE * LOD_FARPLANE) / max(d * (LOD_NEARPLANE - LOD_FARPLANE) + LOD_FARPLANE, 1e-4);
+}
+
 vec3 doScreenSpaceReflection(vec3 dir, vec3 position, float dither, float quality){
 
-	float biasAmount = 0.1;
-
 	vec3 clipPosition = toClipSpace3(position);
-	float rayLength = ((position.z + dir.z * LOD_FARPLANE*sqrt(3.)) > -LOD_NEARPLANE) ? (-LOD_NEARPLANE - position.z) / dir.z : LOD_FARPLANE*sqrt(3.);
-	
+	float rayLength = ((position.z + dir.z * LOD_FARPLANE*sqrt(3.)) > -LOD_NEARPLANE) ? (-LOD_NEARPLANE - position.z) / max(dir.z, 1e-4) : LOD_FARPLANE*sqrt(3.);
+	if (rayLength <= 0.0) return vec3(1.1);
+
 	vec3 direction = toClipSpace3(position + dir*rayLength) - clipPosition;  //convert to clip space
+	vec3 safeDir = vec3(
+		abs(direction.x) < 1e-6 ? (direction.x < 0.0 ? -1e-6 : 1e-6) : direction.x,
+		abs(direction.y) < 1e-6 ? (direction.y < 0.0 ? -1e-6 : 1e-6) : direction.y,
+		abs(direction.z) < 1e-6 ? (direction.z < 0.0 ? -1e-6 : 1e-6) : direction.z
+	);
 
 	//get at which length the ray intersects with the edge of the screen
-	vec3 maxLengths = (step(0.0, direction) - clipPosition) / direction;
-	float mult = min(min(maxLengths.x, maxLengths.y), maxLengths.z);
-	vec3 stepv = direction * mult / quality;
+	vec3 maxLengths = (step(0.0, direction) - clipPosition) / safeDir;
+	float mult = clamp(min(min(maxLengths.x, maxLengths.y), maxLengths.z), 0.0, 1.0);
+	float steps = clamp(quality, 12.0, 20.0);
+	vec3 stepv = direction * mult / steps;
 
 	clipPosition.xy *= RENDER_SCALE;
 	stepv.xy *= RENDER_SCALE;
 
+	vec3 prevSpos = clipPosition;
 	vec3 spos = clipPosition + stepv*(dither*0.5+0.5);
 	spos.xy += texelSize*0.5;
 
-	float minZ = spos.z - 0.00025 / DH_ld(spos.z);
-	float maxZ = spos.z;
-	
-  	for (int i = 0; i <= int(quality); i++) {
+	for (int i = 0; i <= 20; i++) {
+		if (float(i) > steps) break;
+		if (spos.x < 0.0 || spos.x > RENDER_SCALE.x || spos.y < 0.0 || spos.y > RENDER_SCALE.y || spos.z < 0.0 || spos.z > 1.0) return vec3(1.1);
 
-		if(spos.x < 0 || spos.x > 1 || spos.y < 0 || spos.y > 1) return vec3(1.1);
+		float sp = texture(vxDepthTexOpaque, spos.xy).x;
+		if (sp < 0.99999) {
+			float prevRayDist = lodLinDist(prevSpos.z);
+			float rayDist = lodLinDist(spos.z);
+			float surfDist = lodLinDist(sp);
+			float thickness = max(abs(rayDist - prevRayDist) * 1.5, surfDist * 0.18 + 12.0);
+			if (surfDist < max(prevRayDist, rayDist) && surfDist > min(prevRayDist, rayDist) - thickness) {
+				bool movingAway = (rayDist >= prevRayDist);
+				vec3 loPos = prevSpos;
+				vec3 hiPos = spos;
+				for (int r = 0; r < 2; r++) {
+					vec3 midPos = 0.5 * (loPos + hiPos);
+					vec2 midUV = clamp(midPos.xy, vec2(0.0), RENDER_SCALE);
+					float midSp = texture(vxDepthTexOpaque, midUV).x;
+					float midSurf = lodLinDist(midSp);
+					float midRay = lodLinDist(midPos.z);
+					bool behind = movingAway ? (midSurf < midRay) : (midSurf > midRay);
+					if (midSp < 0.99999 && behind) {
+						hiPos = midPos;
+						sp = midSp;
+						spos = vec3(midUV, midPos.z);
+					} else {
+						loPos = midPos;
+					}
+				}
+				return vec3(spos.xy / RENDER_SCALE, sp);
+			}
+		}
 
-		// float sampleDepth = sqrt(texelFetch(colortex16,ivec2(spos.xy/texelSize/4),0).x/65000.0);
-		float sampleDepth = DH_ld(texture(vxDepthTexOpaque, spos.xy).x);
-		float sp = DH_inv_ld(sampleDepth);
-		
-		if(sp < max(minZ, maxZ) && sp > min(minZ, maxZ)) return vec3(spos.xy/RENDER_SCALE,sp);
-
-		minZ = maxZ - biasAmount / DH_ld(spos.z);
-		maxZ += stepv.z;
-
+		prevSpos = spos;
 		spos += stepv;
   	}
-  return direction;
+  return vec3(1.1);
 }
 
 /*
@@ -233,7 +261,7 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
 		float bumpmult = WATER_WAVE_STRENGTH;
 		bump = bump * vec3(bumpmult, bumpmult, bumpmult) + vec3(0.0f, 0.0f, 1.0f - bumpmult);
 
-        normal.xz = clamp(bump.xy,-0.1,0.1);
+        normal = vec3(clamp(bump.x, -0.45, 0.45), max(bump.z, 0.25) * sign(normal.y), clamp(bump.y, -0.45, 0.45));
     }
 
     normal = normalize(normal);
@@ -294,20 +322,21 @@ void voxy_emitFragment(VoxyFragmentParameters parameters) {
 	    float f0 = 0.02;
 
         vec3 reflectedVector = reflect(normalize(viewPos), viewSpaceNormals);
-	    float normalDotEye = dot(viewSpaceNormals, normalize(viewPos));
+	    float normalDotEye = -abs(dot(viewSpaceNormals, normalize(viewPos)));
 
 	    float fresnel =  pow(clamp(1.0 + normalDotEye, 0.0, 1.0),5.0);
 	    fresnel = mix(f0, 1.0, fresnel);
 
         #if FORWARD_SSR_QUALITY > 0 && defined VOXY_SCREENSPACE_REFLECTIONS
-            vec3 rtPos = doScreenSpaceReflection(reflectedVector, viewPos, interleaved_gradientNoise_temporal(), 10.0f);
+            vec3 rtPos = doScreenSpaceReflection(reflectedVector, viewPos, interleaved_gradientNoise_temporal(), clamp(float(FORWARD_SSR_QUALITY), 12.0, 20.0));
             
             if (rtPos.z < 0.99999){
             	vec3 previousPosition = mat3(vxModelViewInv) * toScreenSpace(rtPos) + vxModelViewInv[3].xyz + cameraPosition-previousCameraPosition;
             	previousPosition = mat3(vxModelViewPrev) * previousPosition + vxModelViewPrev[3].xyz;
             	previousPosition.xy = projMAD(vxProjPrev, previousPosition).xy / -previousPosition.z * 0.5 + 0.5;
             	if (previousPosition.x > 0.0 && previousPosition.y > 0.0 && previousPosition.x < 1.0 && previousPosition.y < 1.0) {
-	    			SSR.a = 1.0;
+					vec2 edgeDist = min(previousPosition.xy, 1.0 - previousPosition.xy);
+					SSR.a = smoothstep(0.0, 0.05, min(edgeDist.x, edgeDist.y));
 	    			SSR.rgb = invTonemap(texture(colortex5, previousPosition.xy).rgb/65000.0);
             	}
             }
