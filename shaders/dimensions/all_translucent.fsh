@@ -47,6 +47,7 @@ uniform sampler2D depthtex0;
 #endif
 uniform sampler2D colortex7;
 uniform sampler2D colortex12;
+uniform sampler2D colortex8; // RainHashNoise.png
 uniform sampler2D colortex14;
 uniform sampler2D colortex5;
 uniform sampler2D colortex3;
@@ -106,6 +107,8 @@ uniform vec3 nsunColor;
 #include "/lib/projections.glsl"
 #include "/lib/sky_gradient.glsl"
 #include "/lib/waterBump.glsl"
+
+#include "/lib/rain_ripples.glsl"
 
 
 #ifdef OVERWORLD_SHADER
@@ -565,6 +568,18 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			// tangent space normals for refraction
 			TangentNormal = (bump.xy/3.0)*0.5+0.5; 
 		}
+	#endif
+
+	#ifdef Puddles
+	#if defined OVERWORLD_SHADER && !defined HAND
+		if (isWater && rainStrength > 1e-2) {
+			vec3 waterWorldPos = mat3(gbufferModelViewInverse) * viewPos + gbufferModelViewInverse[3].xyz + cameraPosition;
+			vec2 rippleNormal = RainRippleNormal(waterWorldPos);
+			float skyExposure = clamp(lmtexcoord.w * 10.0 - 9.0, 0.0, 1.0);
+			NormalTex.xy += rippleNormal * rainStrength * skyExposure;
+			TangentNormal = (NormalTex.xy / 3.0) * 0.5 + 0.5;
+		}
+	#endif
 	#endif
 
 	normal = applyBump(tbnMatrix, NormalTex.xyz, 1.0);

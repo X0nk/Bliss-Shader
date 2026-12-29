@@ -77,6 +77,7 @@ uniform vec3 cameraPosition;
 uniform float rainStrength;
 uniform sampler2D noisetex;//depth
 uniform sampler2D depthtex0;
+uniform sampler2D colortex8; // RainHashNoise.png
 
 
 uniform vec4 entityColor;
@@ -274,6 +275,8 @@ vec4 texture2D_POMSwitch(
 		return texture2D(sampler, lightmapCoord, LOD);
 	}
 }
+
+#include "/lib/rain_ripples.glsl"
 
 uniform vec3 eyePosition;
 
@@ -484,6 +487,18 @@ void main() {
 		NormalTex.z = sqrt(max(1.0 - dot(NormalTex.xy, NormalTex.xy), 0.0));
 
 		normal = applyBump(tbnMatrix, NormalTex.xyz,  1.0-Puddle_shape);
+	#endif
+
+	#ifdef Puddles
+	#if defined OVERWORLD_SHADER && defined WORLD && !defined ENTITIES && !defined HAND
+		float rainRippleMask = smoothstep(0.02, 0.45, Puddle_shape);
+		if (rainRippleMask > 0.0) {
+			vec2 rippleNormal = RainRippleNormal(worldpos);
+			vec3 wetNormal = normalize(viewToWorld(normal));
+			wetNormal.xz += rippleNormal * rainRippleMask * 0.90;
+			normal = normalize(worldToView(normalize(wetNormal)));
+		}
+	#endif
 	#endif
 	
 	//////////////////////////////// 				////////////////////////////////

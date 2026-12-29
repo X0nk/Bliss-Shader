@@ -301,6 +301,13 @@ const float entityShadowDistanceMul = 0.25; // [0.01 0.02 0.03 0.04 0.05 0.10 0.
 	#define Puddles // yes
 #endif
 #define Puddle_Size 1.0 // [0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5]
+#define Rain_Density 100 // [20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200]
+#define Thunder_Density 150 // [20 30 40 50 60 70 80 90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240]
+#define Ripple_LOD_Mid 25 // [5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80]
+#define Ripple_LOD_Far 45 // [10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 90 100 110 120 130 140 150 160]
+#define Ripple_LOD_Cutoff 95 // [20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 180 200 220 240 260 280 300]
+#define Ripple_LOD_Mid_Density 60 // [0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100]
+#define Ripple_LOD_Far_Density 20 // [0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100]
 
 // #define MATERIAL_AO
 

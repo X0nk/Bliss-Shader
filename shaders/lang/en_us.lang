@@ -474,6 +474,13 @@ screen.Porosity = Porosity / Puddles
     option.Porosity = Porosity
     option.Puddles = Puddles
     option.Puddle_Size = Puddle Size Multiplier
+    option.Rain_Density = Rain Ripple Density (%)
+    option.Thunder_Density = Thunder Ripple Density (%)
+    option.Ripple_LOD_Mid = LOD Mid Distance (blocks)
+    option.Ripple_LOD_Far = LOD Far Distance (blocks)
+    option.Ripple_LOD_Cutoff = LOD Max Distance (blocks)
+    option.Ripple_LOD_Mid_Density = Mid Density (% of near)
+    option.Ripple_LOD_Far_Density = Far Density (% of near)
 
 option.MATERIAL_AO = Material Ambient Occlusion
 
@@ -595,6 +602,13 @@ screen.Porosity.comment = Configure settings related to wetness and puddles
     option.Porosity.comment = §bWhat is this?§r Porosity is a description of how porous some material is, or essentially how much water can be held inside it. for examle, sponges are very porous; water is contained within and darkens it as a results. §aPERFORMANCE COST:§r low
     option.Puddles.comment = Toggle puddles for when it rains. §aPERFORMANCE COST:§r low
     option.Puddle_Size.comment = Configure the size of the puddles.
+    option.Rain_Density.comment = Normal rain ripple density. 100% is the current default (5 drops per cell), range 20%-200%. Higher is denser and costs more.
+    option.Thunder_Density.comment = Full thunderstorm ripple density. 150% is the current default (7.5 drops per cell, +50% over normal rain). Independent of rain density.
+    option.Ripple_LOD_Mid.comment = World distance in blocks where medium-distance LOD starts. Default 25 blocks; lower improves FPS.
+    option.Ripple_LOD_Far.comment = World distance in blocks where far-distance LOD starts. Default 45 blocks; lower improves FPS.
+    option.Ripple_LOD_Cutoff.comment = World distance in blocks beyond which ripples are skipped entirely. Default 95 blocks; lower saves more work.
+    option.Ripple_LOD_Mid_Density.comment = Medium-distance LOD density as a percentage of full near density. Default 60%.
+    option.Ripple_LOD_Far_Density.comment = Far-distance LOD density as a percentage of full near density. Default 20%.
 
 screen.Fog.comment = Configure settings related to the raymarched volumetric fog, or distance based fog.
     option.VL_RENDER_RESOLUTION.comment = Configure the resolution of the volumetric fog. §aPERFORMANCE COST:§r high

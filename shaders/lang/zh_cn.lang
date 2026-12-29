@@ -502,6 +502,13 @@ screen.Porosity = 孔隙率/水坑
     option.Porosity = 孔隙率
     option.Puddles = 水坑
     option.Puddle_Size = 水坑大小
+    option.Rain_Density = 雨天雨滴密度（%）
+    option.Thunder_Density = 雷雨雨滴密度（%）
+    option.Ripple_LOD_Mid = LOD中距起始距离（格）
+    option.Ripple_LOD_Far = LOD远距起始距离（格）
+    option.Ripple_LOD_Cutoff = LOD最大显示距离（格）
+    option.Ripple_LOD_Mid_Density = 中距密度（占近处%）
+    option.Ripple_LOD_Far_Density = 远距密度（占近处%）
 
 option.MATERIAL_AO = 材质环境光遮蔽
 
@@ -623,6 +630,13 @@ screen.Porosity.comment = 配置和湿度, 水坑相关的设置.
     option.Porosity.comment = §b这是什么?§r 孔隙率是对某种材料的多孔性的描述, 也可以说是它容纳水的能力. 例如, 海绵是非常多孔的; 大量吸附水时, 会使它变黑. §a性能消耗水平:§r 低.
     option.Puddles.comment = 雨天时水坑的开关. §a性能消耗水平:§r 低.
     option.Puddle_Size.comment = 配置水坑大小.
+    option.Rain_Density.comment = 普通雨天雨滴密度，100% 为当前默认（每格 5 滴），范围 20%~200%。越高越密集，性能消耗越大.
+    option.Thunder_Density.comment = 满雷雨时雨滴密度，150% 为当前默认（每格 7.5 滴，比普通雨天多 50%），与雨天密度独立可调.
+    option.Ripple_LOD_Mid.comment = 超过该世界距离（格）后切换到中距离LOD。默认 25 格，调小可提升帧数.
+    option.Ripple_LOD_Far.comment = 超过该世界距离（格）后切换到远距离LOD。默认 45 格，调小可提升帧数.
+    option.Ripple_LOD_Cutoff.comment = 超过该世界距离（格）后不再计算涟漪。默认 95 格，调小可明显提升远处帧数.
+    option.Ripple_LOD_Mid_Density.comment = 中距离LOD密度，占近处完整密度的百分比。默认 60%.
+    option.Ripple_LOD_Far_Density.comment = 远距离LOD密度，占近处完整密度的百分比。默认 20%.
 
 screen.Fog.comment = 配置和光线行进体积雾, 基于距离的雾气相关的设置.
     option.VL_RENDER_RESOLUTION.comment = 配置体积雾分辨率. §a性能消耗水平:§r 高.
