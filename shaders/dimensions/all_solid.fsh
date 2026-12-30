@@ -581,6 +581,16 @@ void main() {
 
 		vec4 otherData = clamp(vec4(viewToWorld(FlatNormals) * 0.5 + 0.5, VanillaAO),0.0,1.0);
 
+		#ifdef IRIS_INLINE_GLINT
+			if (mc_hasGlint()) {
+		    	vec3 glint = mc_sampleGlint();
+
+				specularData.a = min(specularData.a + dot(glint*glint,vec3(0.333)),255.0/254.0);
+		
+		    	Albedo.rgb = min(Albedo.rgb + glint * glint, vec3(1.0)); // this is the specific blending glint uses
+			}
+		#endif
+
 		SPECULAR_DATA.xyzw = vec4(
 			encodeVec2(specularData.x, otherData.x),
 			encodeVec2(specularData.y, otherData.y),
