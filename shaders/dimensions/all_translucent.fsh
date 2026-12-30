@@ -161,9 +161,6 @@ uniform vec3 OVERDRAW_PREVENTION_SCALE;
 #include "/lib/specular.glsl"
 #include "/lib/diffuse_lighting.glsl"
 
-#if defined PHYSICSMOD_OCEAN_SHADER
-	#include "/lib/oceans.glsl"
-#endif
 
 
 float interleaved_gradientNoise_temporal(){
@@ -604,9 +601,10 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 	vec3 normal = normalMat.xyz; // in viewSpace
 	vec3 geoNormals = viewToWorld(normal).xyz; // for refractions
 
-	#if defined PHYSICSMOD_OCEAN_SHADER && defined PHYSICS_OCEAN
-		WavePixelData wave = physics_wavePixel(physics_localPosition.xz, physics_localWaviness, physics_iterationsNormal, physics_gameTime);
-		
+	#ifdef PHYSICS_OCEAN_V3
+  		PhysicsOceanData ocean = physics_oceanFragment();
+		ocean.normal = worldToView(ocean.normal);
+
 		#ifdef USING_LOD_MOD
 			float PHYSICS_OCEAN_TRANSITION = 1.0-pow(1.0-pow(1.0-clamp(1.0-length(feetPlayerPos.xz)/max(far,0.0),0,1),5),5);
 		#else
@@ -615,17 +613,17 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 
 		if (isWater){
 			if (!gl_FrontFacing) {
-   			    wave.normal = -wave.normal;
+   			    ocean.normal = -ocean.normal;
    			}
 
-			normal = mix(normalize(gl_NormalMatrix * wave.normal), normal, PHYSICS_OCEAN_TRANSITION);
-			Albedo = mix(Albedo, vec3(1.0), wave.foam);
-			gl_FragData[0].a = mix(1.0/255.0, 1.0, wave.foam);
+			normal = mix(ocean.normal, normal, PHYSICS_OCEAN_TRANSITION);
+
+			Albedo = mix(Albedo, vec3(1.0), ocean.foam);
+			gl_FragData[0].a = mix(1.0/255.0, 1.0, ocean.foam);
 		}
 	#endif
 
 	vec3 worldSpaceNormal = viewToWorld(normal).xyz;
-	vec2 TangentNormal = vec2(0); // for refractions
 	
 	#ifdef LARGE_WAVE_DISPLACEMENT
 		if (isWater){
@@ -665,30 +663,24 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 			NormalTex.xyz = bump;
 		}
 	#endif
-
-	// tangent space normals for refraction
-	TangentNormal = NormalTex.xy * vec2(1,-1);
 	
-	#if defined PHYSICSMOD_OCEAN_SHADER && defined PHYSICS_OCEAN
+	#ifdef PHYSICS_OCEAN_V3
 		normal = applyBump(tbnMatrix, NormalTex.xyz, isWater ? PHYSICS_OCEAN_TRANSITION : NORMAL_MAP_MULT);
 	#else
 		normal = applyBump(tbnMatrix, NormalTex.xyz, isWater ? 1.0 : NORMAL_MAP_MULT);
 	#endif
 
 	worldSpaceNormal = viewToWorld(normal);
-	
-	#if defined PHYSICSMOD_OCEAN_SHADER && defined PHYSICS_OCEAN
-		if (isWater) TangentNormal = normalize(wave.normal).xz;
-	#endif
 
 	float nameTagMask = 0.0;
 
 	#if defined ENTITIES && defined IS_IRIS
 		if(NAMETAG > 0) nameTagMask = 0.1;
 	#endif
-	
-	vec3 stupidshit = allocatePrecision_TangentNormal(-normalMat.xyz + normal.xyz)*0.5+0.5;
-	gl_FragData[2] = vec4(	encodeVec2(stupidshit.xy), 
+
+	vec3 stupidshit = clamp(allocatePrecision_TangentNormal(-normalMat.xyz + normal.xyz)*0.5+0.5,0,1);
+	GLASS_TINT_COLORS = clamp(GLASS_TINT_COLORS,0,1);
+	gl_FragData[2] = vec4(	encodeVec2(stupidshit.xy),
 							encodeVec2(vec2(stupidshit.z, GLASS_TINT_COLORS.r)), 
 							encodeVec2(GLASS_TINT_COLORS.gb), 
 							encodeVec2(GLASS_TINT_COLORS.a, nameTagMask));
