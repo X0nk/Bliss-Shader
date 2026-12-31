@@ -1115,8 +1115,10 @@ void main() {
 		
 		shadowColor = mix(vec3(1.0), shadowColor, shadowMapFade);
 
-		// transition to fallback lightmap shadow mask.
-		// shadowColor *= mix(isWater ? lightLeakFix : LM_shadowMapFallback, 1.0, shadowMapFalloff2);
+		#ifdef LIGHTMAP_SHADOW_FALLBACK
+			// transition to fallback lightmap shadow mask.
+			shadowColor *= mix(isWater ? lightLeakFix : LM_shadowMapFallback, 1.0, shadowMapFade);
+		#endif
 
 		#if LIGHTLEAKFIX_MODE == 2
 			if(isEyeInWater != 1) shadowColor *= lightLeakFix; // light leak fix

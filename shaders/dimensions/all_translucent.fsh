@@ -303,7 +303,7 @@ float ComputeShadowMap(inout vec3 directLightColor, vec3 playerPos, float maxDis
 	vec3 projectedShadowPosition = mat3(shadowModelView) * playerPos + shadowModelView[3].xyz;
 
 	// projection with NO BIAS for subsurface scattering depth difference.
-	#ifdef IS_IRIS
+	#if defined IS_IRIS && defined FORWARD_RENDERED_SSS
 		if(shadowhitdepth > 1e-6){
 			vec3 shadowProjectionPos = projectedShadowPosition;
 			shadowProjectionPos = diagonal3(shadowProjection) * shadowProjectionPos + shadowProjection[3].xyz;
@@ -756,9 +756,12 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 
 		Direct_lighting = DirectLightColor * NdotL * Shadows;
 
-		vec3 subSurfaceScattering = vec3(0.0);
-		if(LabSSS > 1e-6) subSurfaceScattering = SubsurfaceScattering_sun(Albedo, shadowhitdepth, LabSSS, clamp(dot(normalize(feetPlayerPos), WsunVec),0.0,1.0));
-		subSurfaceScattering *= cloudShadows*cloudShadows;
+		#ifdef FORWARD_RENDERED_SSS
+			vec3 subSurfaceScattering = vec3(0.0);
+			if(LabSSS > 1e-6) subSurfaceScattering = SubsurfaceScattering_sun(Albedo, shadowhitdepth, LabSSS, clamp(dot(normalize(feetPlayerPos), WsunVec),0.0,1.0));
+			subSurfaceScattering *= cloudShadows*cloudShadows;
+		#endif
+
 		vec3 indirectNormal = worldSpaceNormal / dot(abs(worldSpaceNormal),vec3(1.0));
 		float SkylightDir = clamp(indirectNormal.y*0.7+0.3,0.0,1.0);
 
@@ -842,7 +845,12 @@ if (gl_FragCoord.x * texelSize.x < 1.0  && gl_FragCoord.y * texelSize.y < 1.0 )	
 
 	vec3 FinalColor = (Indirect_lighting + Direct_lighting) * Albedo;
 	#if defined OVERWORLD_SHADER
-		FinalColor = DirectLightColor * mix(subSurfaceScattering, Albedo, NdotL * Shadows);
+		#if defined IS_IRIS && defined FORWARD_RENDERED_SSS
+			FinalColor = DirectLightColor * mix(subSurfaceScattering, Albedo, NdotL * Shadows);
+		#else
+			FinalColor = DirectLightColor * Albedo * NdotL * Shadows;
+		#endif
+		
 		FinalColor += Indirect_lighting* Albedo;
 	#endif
 

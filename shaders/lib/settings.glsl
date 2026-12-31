@@ -1,6 +1,6 @@
 #define saturate(x) clamp(x,0.0,1.0)
 #ifdef IRIS_FEATURE_FADE_VARIABLE
-	#define CHUNK_FADE_EFFECT
+	// #define CHUNK_FADE_EFFECT
 #endif
 
 #if defined SHADOWMAP_CONSTANT_RELATED_SETTINGS
@@ -352,6 +352,7 @@
 	#define SCREENSPACE_DIRECT_SSS_BLENDING	0.5 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0]
 	#define DIRECT_SSS_BRIGHTNESS 1.0 // [0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 2.0 2.1 2.2 2.3 2.4 2.5 2.6 2.7 2.8 2.9 3.0]
 	#define DISTANT_SSS
+	// #define FORWARD_RENDERED_SSS
 #endif
 
 #if defined PARALLAX_OCCLUSION_MAPPING_RELATED_SETTINGS
@@ -888,6 +889,8 @@
 #ifdef IS_IRIS
 	// #define TRANSLUCENT_ENTITIES
 #endif
+
+#define LIGHTMAP_SHADOW_FALLBACK
 
 // fix settings
 #ifdef INTEL_HANDHELDLIGHT_CRASH_FIX
