@@ -502,12 +502,15 @@ void doEdgeAwareBlur(
 	sampler2D colortex_A, sampler2D colortex_B, sampler2D depth
 	
 	,float referenceDepth, bool hand
-	
-	,out vec2 ambientEffects, out vec3 filteredShadow
+
+	,inout float shadowFilteringParam
+	,inout float directSSS
+	,inout float SSAO
+	,inout float indirectSSS
 	// ,inout vec3 DEBUG
 ){
   vec3 result_A = vec3(0.0);
-  vec2 result_B = vec2(0.0);
+  float result_B = 0.0;
   float sum = 0.0;
 
 //   #ifdef USING_LOD_MOD
@@ -533,7 +536,7 @@ void doEdgeAwareBlur(
 
   float edgeArea = 0.0;
 
-  for(int i = 0; i < 4; i++) {
+  for(int i = 0; i < 4 ; i++) {
     
     ivec2 offsetTC = ivec2(gl_FragCoord.xy + offsets[i]);
     
@@ -546,20 +549,19 @@ void doEdgeAwareBlur(
     float w = abs(referenceDepth - depthSample) < threshHold ? 1.0 : 1e-7;
 
     result_A += texelFetch(colortex_A, offsetTC,0).rgb*w;
-    result_B += texelFetch(colortex_B, offsetTC,0).rg*w;
+    result_B += texelFetch(colortex_B, offsetTC,0).r*w;
 
     sum += w;
   }
 
-  filteredShadow = result_A/sum * 0.8 + 0.2 * texture(colortex_A,texelSize*gl_FragCoord.xy).rgb;
-  ambientEffects = result_B/sum * 0.8 + 0.2 * texture(colortex_B,texelSize*gl_FragCoord.xy).rg; 
+	result_A = result_A/sum * 0.8 + 0.2 * texture(colortex_A,texelSize*gl_FragCoord.xy).rgb;
+	result_B = result_B/sum * 0.8 + 0.2 * texture(colortex_B,texelSize*gl_FragCoord.xy).r;	
 
-//   filteredShadow = texture(colortex_A,texelSize*gl_FragCoord.xy).rgb;
-//   ambientEffects = texture(colortex_B,texelSize*gl_FragCoord.xy).rg;
-
-//   DEBUG = vec3(4.0-sum);
-}
-
+	shadowFilteringParam = result_A.r;
+	directSSS = result_A.g;
+	SSAO = result_A.b;	
+	indirectSSS = result_B;
+}     
 #ifdef OVERWORLD_SHADER
 
 vec3 ComputeShadowMap_COLOR(
@@ -634,7 +636,7 @@ float CustomPhase(float LightPos){
 	return Final;
 }
 
-vec3 SubsurfaceScattering_sun(vec3 albedo, float shadowMapDistance, float SS_shadowDistance, float Density, float lightPos,  bool hand){
+vec3 SubsurfaceScattering_sun(vec3 albedo, float shadowMapDistance, float SS_shadowDistance, float Density, float lightPos,  bool hand, float border){
 	// Density = 1.0;
 	shadowMapDistance *= DIRECT_SSS_DENSITY_MULT;
 	float density = 1e-6 + Density*2.0;
@@ -646,11 +648,11 @@ vec3 SubsurfaceScattering_sun(vec3 albedo, float shadowMapDistance, float SS_sha
 		float SS_scatterGradient = exp(-3.0 * SS_shadowDistance);
 
 		scatterGradient = mix(
-			SS_scatterGradient * max(1.0 - shadowMapDistance/2.0, 0.0)
+			SS_scatterGradient * max(1.0 - shadowMapDistance/2.0, 1.0-border)
 			
 			, scatterGradient * mix(1.0, SS_scatterGradient, SCREENSPACE_DIRECT_SSS_BLENDING)
 			
-			, clamp(shadowMapDistance*1000.0,0.0,1.0) * min(max(0.95-SCREENSPACE_DIRECT_SSS_BLENDING,0.0)/0.1,1.0)
+			, clamp(shadowMapDistance*1000.0,0.0,1.0) * border * min(max(0.95-SCREENSPACE_DIRECT_SSS_BLENDING,0.0)/0.1,1.0)
 		);
 	#else
 		float SS_scatterGradient = exp(-3.0 * SS_shadowDistance);
@@ -984,7 +986,6 @@ void main() {
 		vec3 MinimumLightColor = vec3(1.0);
 		vec3 Indirect_lighting = vec3(0.0);
 		vec3 Indirect_SSS = vec3(0.0);
-		vec2 SSAO_SSS = vec2(1.0);
 		
 		vec3 DirectLightColor = vec3(0.0);
 		vec3 Direct_lighting = vec3(0.0);
@@ -996,7 +997,6 @@ void main() {
 
 		vec3 shadowColor = vec3(1.0);
 		vec3 SSSColor = vec3(0.0);
-		vec3 filteredShadow = vec3(Min_Shadow_Filter_Radius,1.0,0.0);
 
 		float NdotL = 1.0;
 		float lightLeakFix = clamp(pow(eyeBrightnessSmooth.y/240. + lightmap.y,2.0) ,0.0,1.0);
@@ -1047,13 +1047,18 @@ void main() {
 		///////////////////////////////////	    FILTER STUFF      //////////////////////////////////
 		////////////////////////////////////////////////////////////////////////////////////////////
 
+		float shadowFilteringParam = Min_Shadow_Filter_Radius;
+		float directSSS = 0.0;
+		float SSAO = 0.0;
+		float indirectSSS = 0.0;
+
 		#ifdef USING_LOD_MOD
-			doEdgeAwareBlur(colortex3,colortex14, colortex12, DH_mixedLinearZ, hand, SSAO_SSS, filteredShadow);
+			doEdgeAwareBlur(colortex3,colortex14, colortex12, DH_mixedLinearZ, hand, shadowFilteringParam, directSSS, SSAO, indirectSSS);
 		#else
-			doEdgeAwareBlur(colortex3,colortex14, depthtex0, ld(z0), 	hand, SSAO_SSS, filteredShadow);
+			doEdgeAwareBlur(colortex3,colortex14, depthtex0, ld(z0), hand, shadowFilteringParam, directSSS, SSAO, indirectSSS);
 		#endif
-		
-		float ShadowBlockerDepth = filteredShadow.y;
+
+		// DEBUG = vec3(SSAO);
 
 	////////////////////////////////////////////////////////////////////////////////////
 	/////////////////////////////	MAJOR LIGHTSOURCE STUFF 	////////////////////////
@@ -1070,11 +1075,7 @@ void main() {
 		}
 		
 	////////////////////////////////	SHADOWMAP		////////////////////////////////
-		float shadowMapBounds = shadowMapBounds(playerPos);
-
-		// setup shadow projection
-		// float shadowMapFalloff = smoothstep(0.0, 1.0, min(max(1.0 - length(playerPos) / (shadowDistance+32.0),0.0)*5.0,1.0));
-		float shadowMapFalloff2 = shadowMapBounds;// smoothstep(0.0, 1.0, min(max(1.0 - length(playerPos) / shadowDistance,0.0)*5.0,1.0));
+		float shadowMapFade = shadowMapBounds(playerPos,WsunVec);
 
 		// if(isEyeInWater == 1){
 		// 	shadowMapFalloff = 1.0;
@@ -1093,7 +1094,6 @@ void main() {
 
 		projectedShadowPosition = diagonal3_old(shadowProjection) * projectedShadowPosition + shadowProjection[3].xyz;
 
-		// vec3 trestpos = projectedShadowPosition;
 		// Calclulate distortion factor before bias application
 		#ifdef DISTORT_SHADOWMAP
 			float distortFactor = calcDistort(projectedShadowPosition.xy);
@@ -1111,14 +1111,9 @@ void main() {
 
 		projectedShadowPosition = projectedShadowPosition * vec3(0.5,0.5,0.5/6.0) + vec3(0.5,0.5,0.5) ;
 
-		shadowColor = ComputeShadowMap_COLOR(projectedShadowPosition, distortFactor, noise_2, filteredShadow.x, DEBUG);
+		shadowColor = ComputeShadowMap_COLOR(projectedShadowPosition, distortFactor, noise_2, shadowFilteringParam, DEBUG);
 		
-		shadowColor = mix(vec3(1.0), shadowColor, shadowMapBounds);
-		ShadowBlockerDepth = mix(0.0,ShadowBlockerDepth,shadowMapBounds);
-
-		shadowMapFalloff2 = shadowMapBounds;
-		// shadowMapFalloff = shadowMapBounds;
-
+		shadowColor = mix(vec3(1.0), shadowColor, shadowMapFade);
 
 		// transition to fallback lightmap shadow mask.
 		// shadowColor *= mix(isWater ? lightLeakFix : LM_shadowMapFallback, 1.0, shadowMapFalloff2);
@@ -1130,30 +1125,23 @@ void main() {
 	////////////////////////////////	SUN SSS		////////////////////////////////
 		#if SSS_TYPE != 0
 			float sunSSS_density = LabSSS;
-			
-			#ifdef USING_LOD_MOD
-				shadowMapFalloff2 = smoothstep(0.0, 1.0, min(max(1.0 - length(playerPos) / min(shadowDistance, max(far-32.0,32.0)),0.0)*5.0,1.0));
-			#endif
 
 			#ifndef RENDER_ENTITY_SHADOWS
 				if(entities) sunSSS_density = 0.0;
 			#endif
 			
 			#ifdef SCREENSPACE_CONTACT_SHADOWS
-				// vec2 SS_directLight = SSRT_Shadows(viewPosNoJitter + (mat3(gbufferModelView)*(FlatNormals - FlatNormals*min(WsunVec,0.5)*1.6))*0.01, isDHrange, normalize(WsunVec*mat3(gbufferModelViewInverse)), ig_noise, sunSSS_density > 0.0 && shadowMapFalloff2 < 1.0, hand, clamp(-dot(feetPlayerPos_normalized, WsunVec),0,1) * flatNormNdotL);
 				vec2 SS_directLight = SSRT_Shadows(viewPosNoJitter, normalize(WsunVec*mat3(gbufferModelViewInverse)), ig_noise, sunSSS_density > 0.0, hand, isDHrange);
+				
 				// combine shadowmap with screenspace shadows.
-				// if(hideGUI == 0)
-				//  SS_directLight.x = filteredShadow.b;
-
 				if(!opaqueParticles) shadowColor *= SS_directLight.r;
-				// if(!opaqueParticles) shadowColor = vec3(SS_directLight.r);
+				// if(!opaqueParticles) shadowColor = vec3(SS_directLight.x);
 			#else
 				vec2 SS_directLight = vec2(1,0);
-				ShadowBlockerDepth = max(ShadowBlockerDepth, 1.0-shadowMapBounds);
+				// ShadowBlockerDepth = max(ShadowBlockerDepth, 1.0-shadowMapBounds);
 			#endif
 
-			SSSColor = SubsurfaceScattering_sun(albedo, filteredShadow.y, SS_directLight.g, sunSSS_density, clamp(dot(feetPlayerPos_normalized, WsunVec),0.0,1.0), hand);
+			SSSColor = SubsurfaceScattering_sun(albedo, directSSS, SS_directLight.y, sunSSS_density, clamp(dot(feetPlayerPos_normalized, WsunVec),0.0,1.0), hand, shadowMapFade);
 
 			if(isEyeInWater != 1) SSSColor *= lightLeakFix;
 		#endif
@@ -1206,7 +1194,7 @@ void main() {
 				#if indirect_effect == VANILLA_AO
 					SkylightDir = clamp(SkylightDir*0.7+0.3, 0.0, pow(1-pow(vanilla_AO, 2),4) * 0.7 + 0.3);
 				#else
-					SkylightDir = clamp(SkylightDir*0.7+0.3, 0.0, pow(1-pow(1-SSAO_SSS.x, 0.5),4.0) * 0.7 + 0.3);
+					SkylightDir = clamp(SkylightDir*0.7+0.3, 0.0, pow(1-pow(1-SSAO, 0.5),4.0) * 0.7 + 0.3);
 				#endif
 
 				skylight = mix(0.08 + 0.92*(1.0-lightmap.y), 1.0, SkylightDir);
@@ -1229,7 +1217,7 @@ void main() {
 			vec3 up = volumetricsFromTex(vec3(0.0,1.0,0.0), colortex4, 6).rgb / 1200.0;
 			
 			#if indirect_effect == SSAO_FILTERED || indirect_effect == SSAO_HQ
-				Indirect_lighting = mix(up, Indirect_lighting,  clamp(pow(1.0-pow(1.0-SSAO_SSS.x, 0.5),2.0),0.0,1.0));
+				Indirect_lighting = mix(up, Indirect_lighting,  clamp(pow(1.0-pow(1.0-SSAO, 0.5),2.0),0.0,1.0));
 			#endif
 			
 			// Indirect_lighting *= 0.5;
@@ -1241,7 +1229,7 @@ void main() {
 
 			Indirect_lighting = vec3(0.3,0.6,1.0);
 			
-			Indirect_lighting = Indirect_lighting + 0.7*mix(-Indirect_lighting, Indirect_lighting * dot(slopednormal, feetPlayerPos_normalized), clamp(pow(1.0-pow(1.0-SSAO_SSS.x, 0.5),2.0),0.0,1.0));
+			Indirect_lighting = Indirect_lighting + 0.7*mix(-Indirect_lighting, Indirect_lighting * dot(slopednormal, feetPlayerPos_normalized), clamp(pow(1.0-pow(1.0-SSAO, 0.5),2.0),0.0,1.0));
 			Indirect_lighting *= 0.035 * lightmap.y*lightmap.y;
 
 			Indirect_lighting +=  lightColors * (endPhase*endPhase) * (1.0-exp(vec3(0.6,2.0,2.0) * -(endPhase*0.01))) /1000.0;
@@ -1317,7 +1305,7 @@ void main() {
 	/////////////////////////////////////////////////////////////////////////////////////
 
 		float SkySSS = 1.0;
-		SkySSS = SSAO_SSS.y;
+		SkySSS = indirectSSS;
 		
 		vec3 AO = vec3(1.0);
 
@@ -1328,7 +1316,7 @@ void main() {
 
 		#if indirect_effect == SSAO_FILTERED || indirect_effect == SSAO_HQ
 			// float vanillaAO_curve = pow(1.0 - vanilla_AO*vanilla_AO,5.0);
-			float SSAO_curve = pow(SSAO_SSS.x,4.0);
+			float SSAO_curve = pow(SSAO,4.0);
 			// use the min of vanilla ao so they dont overdarken eachother
 			// AO = vec3( min(vanillaAO_curve, SSAO_curve) );
 			AO = vec3( SSAO_curve );
@@ -1337,7 +1325,7 @@ void main() {
 		#elif indirect_effect == GTAO
 
 			float vanillaAO_curve = pow(1.0 - vanilla_AO*vanilla_AO,5.0);
-			AO = vec3(min(vanillaAO_curve,SSAO_SSS.x));
+			AO = vec3(min(vanillaAO_curve,SSAO));
 			Indirect_lighting *= AO;
 		#endif
 
@@ -1513,37 +1501,19 @@ void main() {
 	#endif
 	#if DEBUG_VIEW == debug_FILTERED_STUFF
 		// if(hideGUI == 0){
-			float value = SSAO_SSS.y;
+			float value = indirectSSS;
 			value = pow(value,3.5);
 			value = 1-pow(1-value,5);
 
-			if(hideGUI == 1) value = pow(SSAO_SSS.x,6);
+			if(hideGUI == 1) value = pow(SSAO,6);
 
-			// value = filteredShadow.x;
-			// value = exp(-10*sqrt(filteredShadow.y));
-			// value = 1.0-filteredShadow.z;
 			gl_FragData[0].rgb = vec3(value);
 
 			if(swappedDepth >= 1.0) gl_FragData[0].rgb  = vec3(1.0);
 		// }
 	#endif
 
-
-	// vec3 heightUV = (playerPos + (cameraPosition - vec3(9727.5,0.0,511.5))) / 2048.0;
-	// gl_FragData[0].rgb = vec3(1.0) * texture(ArdaCraftHeightMap, heightUV.xz).r;
-	
-	// if(heldItemId > 0 ) 
-	// gl_FragData[0].rgb = vec3(indirectSSS_phase(feetPlayerPos_normalized.y*0.5+0.5));
-
-    // vec3 raycastPos = playerPos+playerLookVector*toScreenSpace(vec3(0.5,0.5,centerDepthSmooth)).z;
-	
-	// vec3 raycastPos = viewPos - vec3(0.0,0.0,ld(centerDepthSmooth));
-
-	// vec3 bouncedIndirect = vec3(1)* clamp(1.0-length(raycastPos)/3.0,0,1);
-    // // bouncedIndirect *= clamp(dot(-raycastPos, normal),0,1);
-
-	// gl_FragData[0].rgb = bouncedIndirect;
-	// gl_FragData[0].rgb = DEBUG/255.0;
+	// gl_FragData[0].rgb = DEBUG;
 	
 	/* RENDERTARGETS:3 */
 }

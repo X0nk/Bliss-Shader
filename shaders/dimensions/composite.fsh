@@ -97,27 +97,46 @@ vec3 worldToView(vec3 worldPos) {
     return pos.xyz;
 }
 
-vec2 tapLocation(int sampleNumber,int nb, float nbRot,float jitter,float distort)
-{
-    float alpha = (sampleNumber+jitter)/nb;
-    float angle = jitter*6.28+alpha * nbRot * 6.28;
-    float sin_v, cos_v;
-
-	sin_v = sin(angle);
-	cos_v = cos(angle);
-
-    return vec2(cos_v, sin_v)*alpha;
+vec3 viewToWorld(vec3 viewPos) {
+    vec4 pos;
+    pos.xyz = viewPos;
+    pos.w = 0.0;
+    pos = gbufferModelViewInverse * pos;
+    return pos.xyz;
 }
-vec2 tapLocation2(int sampleNumber, int nb, float jitter){
-    float alpha = (sampleNumber+jitter)/nb;
-    float angle = jitter*6.28 + alpha * 84.0 * 6.28;
 
-    float sin_v, cos_v;
+vec3 toScreenSpace_LOD_TEST( in vec2 texcoord, in float depth) {
 
-	sin_v = sin(angle);
-	cos_v = cos(angle);
+	vec4 viewPos = vec4(0.0);
+	vec3 feetPlayerPos = vec3(0.0);
+	vec4 iProjDiag = vec4(0.0);
 
-    return vec2(cos_v, sin_v)*sqrt(alpha);
+    if (depth < 1.0) {
+		iProjDiag = vec4(gbufferProjectionInverse[0].x, gbufferProjectionInverse[1].y, gbufferProjectionInverse[2].zw);
+    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
+    	viewPos = iProjDiag * feetPlayerPos.xyzz + gbufferProjectionInverse[3];
+		viewPos.xyz /= viewPos.w;
+	} else {
+		depth = texelFetch(LOD_DEPTHTEX1, ivec2(texcoord/texelSize), 0).x;
+		iProjDiag = vec4(LOD_PROJECTION_INVERSE[0].x, LOD_PROJECTION_INVERSE[1].y, LOD_PROJECTION_INVERSE[2].zw);
+    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
+    	viewPos = iProjDiag * feetPlayerPos.xyzz + LOD_PROJECTION_INVERSE[3];
+		viewPos.xyz /= viewPos.w;
+	}
+
+    return viewPos.xyz;
+}
+
+float linearizeDepthFast(const in float depth, const in float near, const in float far) {
+    return (near * far) / (depth * (near - far) + far);
+}
+
+float convertHandDepth_2(in float depth, bool hand) {
+    if(!hand) return depth;
+	
+	float ndcDepth = depth * 2.0 - 1.0;
+    ndcDepth /= MC_HAND_DEPTH;
+    return ndcDepth * 0.5 + 0.5;
 }
 
 vec3 decode (vec2 encn){
@@ -128,6 +147,7 @@ vec3 decode (vec2 encn){
     n.xy = n.z <= 0.0 ? (1.0 - n.yx) * sign(encn) : encn;
     return clamp(normalize(n.xyz),-1.0,1.0);
 }
+
 vec2 decodeVec2(float a){
     const vec2 constant1 = 65535. / vec2( 256., 65536.);
     const float constant2 = 256. / 255.;
@@ -154,11 +174,13 @@ float interleaved_gradientNoise_temporal(){
 	// 	return fract(52.9829189*fract(0.06711056*gl_FragCoord.x + 0.00583715*gl_FragCoord.y ) + 1.0/1.6180339887);
 	// #endif
 }
+
 float interleaved_gradientNoise(){
 	vec2 coord = gl_FragCoord.xy;
 	float noise = fract(52.9829189*fract(0.06711056*coord.x + 0.00583715*coord.y));
 	return noise;
 }
+
 float R2_dither(){
 	vec2 coord = gl_FragCoord.xy ;
 
@@ -169,6 +191,7 @@ float R2_dither(){
 	vec2 alpha = vec2(0.75487765, 0.56984026);
 	return fract(alpha.x * coord.x + alpha.y * coord.y) ;
 }
+
 float blueNoise(){
 	#if TAA_MODE > 0
   		return fract(texelFetch(noisetex, ivec2(gl_FragCoord.xy)%512, 0).a + 1.0/1.6180339887 * frameCounter);
@@ -176,36 +199,14 @@ float blueNoise(){
 		return fract(texelFetch(noisetex, ivec2(gl_FragCoord.xy)%512, 0).a + 1.0/1.6180339887);
 	#endif
 }
+
 vec4 blueNoise(vec2 coord){
   return texelFetch(colortex6, ivec2(coord)%512 , 0) ;
 }
+
 vec2 R2_samples(int n){
 	vec2 alpha = vec2(0.75487765, 0.56984026);
 	return fract(alpha * n);
-}
-
-vec3 viewToWorld(vec3 viewPos) {
-    vec4 pos;
-    pos.xyz = viewPos;
-    pos.w = 0.0;
-    pos = gbufferModelViewInverse * pos;
-    return pos.xyz;
-}
-
-vec2 SpiralSample(
-	int samples, int totalSamples, float rotation, float Xi
-){
-	Xi = max(Xi,0.0015);
-	
-    float alpha = float(samples + Xi) * (1.0 / float(totalSamples));
-	
-    float theta = (2.0 *3.14159265359) * alpha * rotation;
-
-    float r = sqrt(Xi);
-	float x = r * sin(theta);
-	float y = r * cos(theta);
-
-    return vec2(x, y);
 }
 
 vec2 CleanSample(
@@ -231,60 +232,11 @@ vec2 CleanSample(
     return vec2(x, y);
 }
 
-float DH_ld(float dist) {
-    return (2.0 * dhNearPlane) / (dhFarPlane + dhNearPlane - dist * (dhFarPlane - dhNearPlane));
-}
-float DH_inv_ld (float lindepth){
-	return -((2.0*dhNearPlane/lindepth)-dhFarPlane-dhNearPlane)/(dhFarPlane-dhNearPlane);
-}
-
-float linearizeDepthFast(const in float depth, const in float near, const in float far) {
-    return (near * far) / (depth * (near - far) + far);
-}
-
-void convertHandDepth(inout float depth) {
-    float ndcDepth = depth * 2.0 - 1.0;
-    ndcDepth /= MC_HAND_DEPTH;
-    depth = ndcDepth * 0.5 + 0.5;
-}
-
-float convertHandDepth_2(in float depth, bool hand) {
-    if(!hand) return depth;
-	
-	float ndcDepth = depth * 2.0 - 1.0;
-    ndcDepth /= MC_HAND_DEPTH;
-    return ndcDepth * 0.5 + 0.5;
-}
-
-vec3 toScreenSpace_LOD_TEST( in vec2 texcoord, in float depth) {
-
-	vec4 viewPos = vec4(0.0);
-	vec3 feetPlayerPos = vec3(0.0);
-	vec4 iProjDiag = vec4(0.0);
-
-    if (depth < 1.0) {
-		iProjDiag = vec4(gbufferProjectionInverse[0].x, gbufferProjectionInverse[1].y, gbufferProjectionInverse[2].zw);
-    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
-    	viewPos = iProjDiag * feetPlayerPos.xyzz + gbufferProjectionInverse[3];
-		viewPos.xyz /= viewPos.w;
-	} else {
-		depth = texelFetch(LOD_DEPTHTEX1, ivec2(texcoord/texelSize), 0).x;
-		iProjDiag = vec4(LOD_PROJECTION_INVERSE[0].x, LOD_PROJECTION_INVERSE[1].y, LOD_PROJECTION_INVERSE[2].zw);
-    	feetPlayerPos = vec3(texcoord, depth) * 2.0 - 1.0;
-    	viewPos = iProjDiag * feetPlayerPos.xyzz + LOD_PROJECTION_INVERSE[3];
-		viewPos.xyz /= viewPos.w;
-	}
-
-    return viewPos.xyz;
-}
-
 vec2 SSAO(
 	vec3 viewPos, vec3 normal, vec3 flatnormal, bool hand, float noise, bool isLOD
 	,float lightmap
 ){
 	int samples = 7;
-
-	// noise = 0.3;
 	
 	#if indirect_effect == SSAO_HQ
 		samples = 21;
@@ -340,37 +292,18 @@ vec2 SSAO(
 	return vec2(finalAO, finalSSS);
 }
 
-vec4 encode (vec3 n, vec2 lightmaps){
-	n.xy = n.xy / dot(abs(n), vec3(1.0));
-	n.xy = n.z <= 0.0 ? (1.0 - abs(n.yx)) * sign(n.xy) : n.xy;
-    vec2 encn = clamp(n.xy * 0.5 + 0.5,-1.0,1.0);
-	
-    return vec4(encn,vec2(lightmaps.x,lightmaps.y));
-}
-
-//encoding by jodie
-float encodeVec2(vec2 a){
-    const vec2 constant1 = vec2( 1., 256.) / 65535.;
-    vec2 temp = floor( a * 255. );
-	return temp.x*constant1.x+temp.y*constant1.y;
-}
-
-float encodeVec2(float x,float y){
-    return encodeVec2(vec2(x,y));
-}
-
-float ld(float dist) {
-    return (2.0 * near) / (far + near - dist * (far - near));
-}
-
-
-
 /* RENDERTARGETS:3,14,12*/
 
 void main() {
+	/// SSRTshadow.x
 
+		// R11F_G11F_B10F
+	///	VPSprepass.x, directSSS, SSAO
+		//RGBA16F
+	/// indirectSSS, 0.0, 0.0, depthbufferpass.x
+	
 	gl_FragData[0] = vec4(0.0, 0.0, 0.0, 0.0);
-	gl_FragData[1] = vec4(0.0,0.0,0.0,texelFetch(colortex14,ivec2(gl_FragCoord.xy),0).a);
+	gl_FragData[1] = vec4(0.0, 0.0, 0.0, texelFetch(colortex14,ivec2(gl_FragCoord.xy),0).a);
 
 	vec2 texcoord = gl_FragCoord.xy*texelSize;
 	float noise = R2_dither();
@@ -448,14 +381,12 @@ void main() {
 
 		if(!isSky){
 			SSAO_SSS = SSAO(viewPos, worldToView(normal), worldToView(FlatNormals), hand, noise, isLOD, 1.0-pow(lightmap.y,1.5));
-			#ifdef OLD_SSS_MODE
-				SSAO_SSS.y = clamp(SSAO_SSS.y+0.5*lightmap.y*lightmap.y,0.0,1.0);
-			#else
-				SSAO_SSS.y = clamp(SSAO_SSS.y*0.5+0.5,0.0,1.0);
-			#endif
+			SSAO_SSS.y = clamp(SSAO_SSS.y*0.5+0.5,0.0,1.0);
 		}
 
-		gl_FragData[1].xy = SSAO_SSS;
+		// gl_FragData[1].xy = SSAO_SSS;
+		gl_FragData[0].b = SSAO_SSS.x;
+		gl_FragData[1].r = SSAO_SSS.y;
 
 	#elif indirect_effect == GTAO
 		vec2 SSAO_SSS = vec2(1.0,0.0);
@@ -466,8 +397,11 @@ void main() {
 			SSAO_SSS = vec2(getGTAO, 0.0);
 		}
 
-		gl_FragData[1].xy = SSAO_SSS;
+		// gl_FragData[1].xy = SSAO_SSS;
+		gl_FragData[0].b = SSAO_SSS.x;
+		gl_FragData[1].r = SSAO_SSS.y;
 	#endif
+
 
 #ifdef OVERWORLD_SHADER
 	if (!isSky){
@@ -484,7 +418,7 @@ void main() {
 			 }
 		#endif
 
-			gl_FragData[0] = vec4(minshadowfilt, 0.0, 0.0, 0.0);
+			gl_FragData[0].r = minshadowfilt;
 
 			#ifdef Variable_Penumbra_Shadows
 				vec3 viewPosJittered = toScreenSpace_DH(texcoord/RENDER_SCALE - taaJitter*texelSize*0.5/RENDER_SCALE, z, DH_depth1);
@@ -541,7 +475,7 @@ void main() {
 						#ifdef DISTANT_HORIZONS_SHADOWMAP
 							avgDepth += max(projectedShadowPosition.z - d, 0.0)*10000.0;
 						#else
-							avgDepth += max(projectedShadowPosition.z - d, 0.0)*1000.0;
+							avgDepth += max(projectedShadowPosition.z - d,0.0)*1000.0;
 						#endif
 
 						avgBlockerDepth += d * b;
@@ -554,8 +488,6 @@ void main() {
 						gl_FragData[0].r = clamp(ssample, scales.x, scales.y)/scales.y*(mult-minshadowfilt)+minshadowfilt;
 					}
 					gl_FragData[0].g = avgDepth / VPS_Search_Samples;
-					// gl_FragData[0].b = blockerCount / VPS_Search_Samples;
-					// gl_FragData[0].b = (1.0-abs(blockerCount / VPS_Search_Samples*2.0-1.0));
 				}
 			#endif
 	}
