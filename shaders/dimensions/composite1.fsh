@@ -634,35 +634,33 @@ float CustomPhase(float LightPos){
 	return Final;
 }
 
-vec3 SubsurfaceScattering_sun(vec3 albedo, float Scattering, float Density, float lightPos, float SS_shadows, float distantSSS, bool hand){
-	// Density = 0.05;
-	Scattering *= DIRECT_SSS_DENSITY_MULT;
+vec3 SubsurfaceScattering_sun(vec3 albedo, float shadowMapDistance, float SS_shadowDistance, float Density, float lightPos,  bool hand){
+	// Density = 1.0;
+	shadowMapDistance *= DIRECT_SSS_DENSITY_MULT;
 	float density = 1e-6 + Density*2.0;
 
-	#ifdef OLD_SSS_MODE
-		float scatterGradient = max(1.0 - Scattering/density, 0.0);
-		scatterGradient *= exp(-7.0 * (1.0-scatterGradient));
-		scatterGradient *=mix(exp(-4.0 * SS_shadows), 1.0, (1.0-SCREENSPACE_DIRECT_SSS_BLENDING) * scatterGradient * distantSSS);
-		if(hand) scatterGradient = max(1.0 - Scattering*10.0, 0.0) * exp(-4.0 * SS_shadows);
-		vec3 absorbColor = exp(max(luma(albedo) - albedo*vec3(1.0,1.1,1.2), 0.0) * -20.0);
-		vec3 scatter = scatterGradient*mix(absorbColor, vec3(1.0), scatterGradient);
-		scatter *= albedo;
-	#else
-		// float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
-		
-		float scatterGradient = max(1.0 - Scattering/density, 0.0);
-		// SSS for screenspace shadows
-		#ifdef DISTANT_SSS
-			// scatterGradient *= exp(-3.0 * SS_shadows);
-			scatterGradient *= mix(exp(-3.0 * SS_shadows), 1.0, (1.0-SCREENSPACE_DIRECT_SSS_BLENDING) * distantSSS);
-		#endif
+	float scatterGradient = exp(-7.0 * (1.0-max(1.0 - shadowMapDistance/density, 0.0)));		
 
-		vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
-		// SSS for screenspace shadows on the hand
-		if(hand) scatterGradient = max(1.0 - Scattering*10.0, 0.0) * exp(-4.0 * SS_shadows);
-		vec3 scatter = scatterGradient*absorbColor;
+	// SSS for screenspace shadows
+	#ifdef DISTANT_SSS
+		float SS_scatterGradient = exp(-3.0 * SS_shadowDistance);
+
+		scatterGradient = mix(
+			SS_scatterGradient * max(1.0 - shadowMapDistance/2.0, 0.0)
+			
+			, scatterGradient * mix(1.0, SS_scatterGradient, SCREENSPACE_DIRECT_SSS_BLENDING)
+			
+			, clamp(shadowMapDistance*1000.0,0.0,1.0) * min(max(0.95-SCREENSPACE_DIRECT_SSS_BLENDING,0.0)/0.1,1.0)
+		);
+	#else
+		float SS_scatterGradient = exp(-3.0 * SS_shadowDistance);
 	#endif
 
+	// SSS for screenspace shadows on the hand
+	if(hand) scatterGradient = SS_scatterGradient * max(1.0 - shadowMapDistance*10.0, 0.0);
+
+	vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
+	vec3 scatter = scatterGradient*absorbColor;
 
 	#if SSS_TYPE == 3
 		scatter *= pow(Density, LabSSS_Curve);
@@ -1164,7 +1162,7 @@ void main() {
 				ShadowBlockerDepth = max(ShadowBlockerDepth, 1.0-shadowMapBounds);
 			#endif
 
-			SSSColor = SubsurfaceScattering_sun(albedo, ShadowBlockerDepth, sunSSS_density, clamp(dot(feetPlayerPos_normalized, WsunVec),0.0,1.0), SS_directLight.g, shadowMapBounds, hand);
+			SSSColor = SubsurfaceScattering_sun(albedo, filteredShadow.y, SS_directLight.g, sunSSS_density, clamp(dot(feetPlayerPos_normalized, WsunVec),0.0,1.0), hand);
 
 			if(isEyeInWater != 1) SSSColor *= lightLeakFix;
 		#endif
