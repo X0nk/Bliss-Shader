@@ -692,23 +692,14 @@ float indirectSSS_phase(float LightPos){
 vec3 SubsurfaceScattering_sky(vec3 albedo, float Scattering, float Density, float lightPos){
 	// Density = 1.0;
 
-	#ifdef OLD_SSS_MODE
-		float scatterDepth = pow(Scattering,3.5);
-		scatterDepth = 1.0-pow(1.0-scatterDepth,5.0);
-		vec3 absorbColor = exp(max(luma(albedo) - albedo*vec3(1.0,1.1,1.2), 0.0) * -20.0);
-		vec3 scatter = scatterDepth * mix(absorbColor, vec3(1.0), scatterDepth);
-		scatter *= albedo;
-	#else
-		//// curve making sins
-		float scatterDepth = exp(-7.0*(1.0-pow(1.0-pow(1.0-Scattering,4.0),5.0)))*1.25;
-			// return vec3(scatterDepth);
-		float saturationGradient = exp(-10.0*exp(-8.0*pow(1.0-Scattering,2.0)));
-			// return vec3(saturationGradient);
-		vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo)) * saturationGradient * (float(INDIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
-			// return vec3(absorbColor);
-		vec3 scatter = scatterDepth*absorbColor;
-	#endif
-
+	//// curve making sins
+	float scatterDepth = exp(-7.0*(1.0-pow(1.0-pow(1.0-Scattering,4.0),5.0)))*1.25;
+		// return vec3(scatterDepth);
+	float saturationGradient = exp(-10.0*exp(-8.0*pow(1.0-Scattering,2.0)));
+		// return vec3(saturationGradient);
+	vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo)) * saturationGradient * (float(INDIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
+		// return vec3(absorbColor);
+	vec3 scatter = scatterDepth*absorbColor;
 
 	#if SSS_TYPE == 3
 		scatter *= pow(Density, LabSSS_Curve);
@@ -1402,15 +1393,13 @@ void main() {
 
 		#ifdef OVERWORLD_SHADER
 			vec3 FINAL_COLOR = (
-				#ifdef OLD_SSS_MODE
-				+ Indirect_SSS
-				+ Indirect_lighting * albedo
-				#else
-				+ Indirect_SSS * (1.0-skylight2*0.8) + Indirect_lighting * albedo
-				#endif
+				// + DirectLightColor * albedo * NdotL*shadowColor * (AO*0.7+0.3)
+				// + Indirect_lighting * albedo
+				// + DirectLightColor * SSSColor
 				// + Indirect_SSS
-				//  + DirectLightColor * albedo * NdotL*shadowColor * (AO*0.7+0.3)
-				//  + SSSColor
+				// + handHeld_SSS
+
+				+ Indirect_SSS * (1.0-skylight2*0.8) + Indirect_lighting * albedo
 				#ifdef AO_in_sunlight
 				+ DirectLightColor * mix(SSSColor, albedo, NdotL*shadowColor*(AO*0.7+0.3))
 				#else

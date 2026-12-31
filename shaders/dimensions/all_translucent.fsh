@@ -433,18 +433,9 @@ vec3 SubsurfaceScattering_sun(vec3 albedo, float Scattering, float Density, floa
 	Scattering *= DIRECT_SSS_DENSITY_MULT;
 	float density = 1e-6 + Density*2.0;
 
-	// #ifdef OLD_SSS_MODE
-	// 	float scatterGradient = max(1.0 - Scattering/density, 0.0);
-	// 	scatterGradient *= exp(-7.0 * (1.0-scatterGradient));
-	// 	vec3 absorbColor = exp(max(luma(albedo) - albedo*vec3(1.0,1.1,1.2), 0.0) * -20.0);
-	// 	vec3 scatter = scatterGradient*mix(absorbColor, vec3(1.0), scatterGradient);
-	// 	scatter *= albedo;
-	// #else
-		float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
-		vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
-		vec3 scatter = scatterGradient*absorbColor;
-	// #endif
-
+	float scatterGradient = exp(-7.0 * (1.0-max(1.0 - Scattering/density, 0.0)));
+	vec3 absorbColor = max(albedo + (albedo - lumaSSS(albedo))*(1.0-scatterGradient) * (float(DIRECT_SSS_ABSORBANCE_AMOUNT)/100.0f),0.0);
+	vec3 scatter = scatterGradient*absorbColor;
 
 	#if SSS_TYPE == 3
 		scatter *= pow(Density, LabSSS_Curve);
