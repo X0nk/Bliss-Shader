@@ -38,7 +38,7 @@ void getWaterDistortionEffects(inout vec2 texcoord){
     vec2 offsetTexcoord = toClipSpace3(mat3(gbufferModelView) * centerPixelPlayerPos).xy;
 
     float enterSpeed = pow(clamp(length(waterIntersectDir)*15.0,0.0,1),2.0);
-    vec2 enterDir = (offsetTexcoord.xy-0.5)*1000.0;
+    vec2 enterDir = (offsetTexcoord.xy-0.5)*500.0;
     float dotvn = dot(scaleTexcoord.xy,enterDir);
 
     vec2 splash = vec2(0.0);
