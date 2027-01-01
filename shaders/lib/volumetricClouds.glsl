@@ -1,6 +1,8 @@
+
 #define ALTOSTRATUS_LAYER 2
 #define LARGECUMULUS_LAYER 1
 #define SMALLCUMULUS_LAYER 0
+
 float curvatureoffset = 0.04;
 uniform vec2 windDirection;
 // uniform float animation;
@@ -311,12 +313,14 @@ vec4 raymarchCloud(
 	inout vec2 cloudPlaneDistance
 	,float backScatterPhase
 	,vec4 phaseLevels
+	,vec3 NPPos
+	,bool isOutFromCamRaymarcher
 ){
 	vec3 color = vec3(0.0);
 	float totalAbsorbance = 1.0;
 	float planetShadow = getPlanetShadow(rayPosition, sunVector);
 	sunScattering *= planetShadow;
-
+	
 	#ifdef FAKE_PLANET
 		sunScattering = getPlanetAbsorb(rayPosition, WsunVec, colortex4);
 	#endif
@@ -405,10 +409,18 @@ vec4 raymarchCloud(
 		#endif
 
 		for(int i = 0; i < samples; i++) {
+			
+			if(isOutFromCamRaymarcher){
+				float d = (pow(11.0, float(i+dither)/8.0)/11.0 - 1.0/11.0)/(1.0-1.0/11.0);
+				rayPosition = gbufferModelViewInverse[3].xyz + cameraPosition + d*NPPos;
+			}
 
 			// check if the ray staring position is going farther than the reference distance, if yes, dont begin marching. this is to check for intersections with the world.
 			#ifndef VL_CLOUDS_DEFERRED
-				if(length(rayPosition - cameraPosition) > referenceDistance) break;
+				if(length(rayPosition - cameraPosition) > referenceDistance 
+				// || (length(rayPosition-cameraPosition) < far-16*4 && !isOutFromCamRaymarcher)
+				|| (length(rayPosition-cameraPosition) > far && isOutFromCamRaymarcher)
+				) break;
 			#endif
 
 			// check if the pixel is in the bounding box before doing work.
@@ -480,8 +492,7 @@ vec4 raymarchCloud(
 				}
 			}
 
-			rayPosition += rayDirection;
-
+			if(!isOutFromCamRaymarcher) rayPosition += rayDirection;
 		}
 		return vec4(color, totalAbsorbance);
 	}
@@ -631,11 +642,16 @@ vec4 GetVolumetricClouds(
    
    	///------- setup the ray
 	vec3 cloudDist = vec3(1.0);
-	cloudDist.xz = mix(vec2(255.0), vec2(5.0), clamp(cameraPosition.y - minHeight,0.0,clamp((maxHeight-5) - cameraPosition.y ,0.0,1.0)));
+	// cloudDist.xz = mix(vec2(255.0), vec2(5.0), clamp(cameraPosition.y - minHeight,0.0,clamp((maxHeight-5) - cameraPosition.y ,0.0,1.0)));
+	cloudDist.xz = vec2(255.0);
 
 	vec3 rayDirection = NormPlayerPos.xyz * (cloudheight/length(NormPlayerPos.xyz/cloudDist)/samples);
 	vec3 rayPosition = getRayOrigin(rayDirection, cameraPosition, dither.y, minHeight, maxHeight,samples);
 	
+	vec3 NearCloud_rayPosition = mat3(gbufferModelViewInverse) * viewPos - gbufferModelViewInverse[3].xyz;
+	float nearCloudDist = length(NearCloud_rayPosition);
+	NearCloud_rayPosition *= min(nearCloudDist, max(far, LOD_RENDERDISTANCE))/nearCloudDist;
+
 	#ifdef SKY_GROUND
 		vec3 sampledSkyCol = mix(skyFromTex(normalize(rayPosition - cameraPosition), colortex4)/1200.0 * Sky_Brightness, indirectLightCol, 1.0);
 	#else
@@ -675,7 +691,13 @@ vec4 GetVolumetricClouds(
 
 		vec2 cloudLayer0_Distance = vec2(startDistance, 1.0);
 		#ifdef CloudLayer0
-			smallCumulusClouds = raymarchCloud(SMALLCUMULUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer0_Distance, backScatterPhase, phaseLevels);
+			smallCumulusClouds = raymarchCloud(SMALLCUMULUS_LAYER, 8, NearCloud_rayPosition, NearCloud_rayPosition, dither.y, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer0_Distance, backScatterPhase, phaseLevels, NearCloud_rayPosition, true);
+
+			if(smallCumulusClouds.a > 1e-5) {
+				vec4 farClouds = raymarchCloud(SMALLCUMULUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer0_Distance, backScatterPhase, phaseLevels, vec3(0.0), false);
+				smallCumulusClouds = mix(farClouds, smallCumulusClouds, farClouds.a);
+			}
+
 		#endif
 
 	////------- RENDER LARGE CUMULUS CLOUDS
@@ -686,14 +708,23 @@ vec4 GetVolumetricClouds(
 			minHeight = CloudLayer1_height;
 			maxHeight = cloudheight + minHeight;
 
-			cloudDist.xz = mix(vec2(255.0), vec2(5.0), clamp(cameraPosition.y - minHeight,0.0,clamp((maxHeight-15) - cameraPosition.y ,0.0,1.0)));
+			// cloudDist.xz = mix(vec2(255.0), vec2(5.0), clamp(cameraPosition.y - minHeight,0.0,clamp((maxHeight-15) - cameraPosition.y ,0.0,1.0)));
+			cloudDist.xz = vec2(255.0);
 			rayDirection = NormPlayerPos.xyz * (cloudheight/length(NormPlayerPos.xyz/cloudDist)/samples);
 			rayPosition = getRayOrigin(rayDirection, cameraPosition, dither.y, minHeight, maxHeight,samples);
 
 			vec2 cloudLayer1_Distance = vec2(startDistance, 1.0);
 			
 			occlusionCheck = layerViewIndex < 1 ? smallCumulusClouds.a > 1e-5 : true;
-			if(occlusionCheck) largeCumulusClouds = raymarchCloud(LARGECUMULUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer1_Distance, backScatterPhase, phaseLevels);
+			if(occlusionCheck) {
+				largeCumulusClouds = raymarchCloud(LARGECUMULUS_LAYER, 8, NearCloud_rayPosition, NearCloud_rayPosition, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer1_Distance, backScatterPhase, phaseLevels, NearCloud_rayPosition, true);
+				
+				if(largeCumulusClouds.a > 1e-7) {
+					vec4 farClouds = raymarchCloud(LARGECUMULUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer1_Distance, backScatterPhase, phaseLevels, vec3(0.0), false);
+					largeCumulusClouds = mix(largeCumulusClouds, farClouds, largeCumulusClouds.a);
+				}
+			}
+			
 		#endif
 
    	////------- RENDER ALTOSTRATUS CLOUDS
@@ -711,7 +742,7 @@ vec4 GetVolumetricClouds(
 			vec2 cloudLayer2_Distance = vec2(startDistance, 1.0);
 
 			occlusionCheck = layerViewIndex < 2 ? (smallCumulusClouds.a > 1e-5 || largeCumulusClouds.a > 1e-5) : true;
-			if(occlusionCheck) altoStratusClouds = raymarchCloud(ALTOSTRATUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer2_Distance, backScatterPhase, phaseLevels);
+			if(occlusionCheck) altoStratusClouds = raymarchCloud(ALTOSTRATUS_LAYER, samples, rayPosition, rayDirection, dither.x, minHeight, maxHeight, unignedSunVec, sunScattering, skyScattering, lViewPosM, sampledSkyCol, cloudLayer2_Distance, backScatterPhase, phaseLevels, vec3(0.0), false);
 		#endif
 
    	////------- BLEND LAYERS
