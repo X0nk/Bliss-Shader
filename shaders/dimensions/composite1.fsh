@@ -1231,6 +1231,17 @@ void main() {
 
 			Indirect_lighting = vec3(0.3,0.6,1.0);
 			
+			float newFlash = dot(feetPlayerPos_normalized,normalize(endFlashPositionWorldSpace));
+			newFlash = clamp(mix(newFlash-1.0, newFlash*0.5+0.5, 1.0-pow(1.0-endFlashIntensity,3)),0.0,1.0);
+			newFlash = exp(-8.0*(1.0-newFlash));
+			vec3 superNova = vec3(0.5,0.0,1.0) * newFlash * clamp(dot(endFlashPositionWorldSpace,slopednormal),0,1) * 0.5;
+
+			float afterGlow = dot(feetPlayerPos_normalized,normalize(endFlashPositionWorldSpaceSaved));
+			afterGlow = (0.5 + pow(clamp(afterGlow*0.5+0.5,0.0,1.0),4.0)*5.0) * 0.1;
+			vec3 afterGlowCol = vec3(0.0,0.3,0.8) * 0.2 * afterGlow * slowEndFlashIntensity * clamp(dot(endFlashPositionWorldSpaceSaved,slopednormal),0,1);
+
+			Indirect_lighting += (superNova + afterGlowCol) * lightmap.y*lightmap.y*lightmap.y;
+			
 			Indirect_lighting = Indirect_lighting + 0.7*mix(-Indirect_lighting, Indirect_lighting * dot(slopednormal, feetPlayerPos_normalized), clamp(pow(1.0-pow(1.0-SSAO, 0.5),2.0),0.0,1.0));
 			Indirect_lighting *= 0.035 * lightmap.y*lightmap.y;
 

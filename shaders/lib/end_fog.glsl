@@ -294,20 +294,20 @@ vec4 GetVolumetricFog(
 
 	float skyPhase = (0.5 + pow(clamp(normalize(wpos).y*0.5+0.5,0.0,1.0),4.0)*5.0) * 0.1;
 
-	// vec3 hazeColor = normalize(gl_Fog.color.rgb + 1e-6) * 0.1;
+	vec3 hazeColor = vec3(0.3,0.6,1.0) *0.5;
 	
 	// float lightningflash = texelFetch(colortex4,ivec2(1,1),0).x/150.0;
 	// make the position offset to random places (RNG.xyz from non-clearing buffer).
 	vec3 lightningBoltPos = texelFetch(colortex4,ivec2(2,1),0).xyz * 2.0 - 1.0;
 	float lightningflash = DoEndFlashEffect(lightningBoltPos.xyz);
 
-    /*
+    
 	float newFlash = dot(normalize(wpos),normalize(endFlashPositionWorldSpace));
 	newFlash = clamp(mix(newFlash-1.0, newFlash*0.5+0.5, 1.0-pow(1.0-endFlashIntensity,3)),0.0,1.0);
 	newFlash = exp(-8.0*(1.0-newFlash));
 	// vec3 newFlashCol = mix(vec3(1.0,0.0,0.5), vec3(0.8,0.8,1.0) *2.0, newFlash*clamp(lightningflash*2.0+0.5,0,1)) * newFlash;
-	vec3 newFlashCol = vec3(1.0,0.0,1.0) * newFlash;
-	hazeColor += newFlashCol * (1.0+lightningflash);
+	vec3 newFlashCol = vec3(0.5,0.0,1.0) * newFlash*0.5;
+	// hazeColor += newFlashCol * (1.0+lightningflash);
 
 	
 	float afterGlow = dot(normalize(wpos),normalize(endFlashPositionWorldSpaceSaved));
@@ -317,9 +317,8 @@ vec4 GetVolumetricFog(
 	
 	afterGlow = (0.5 + pow(clamp(afterGlow*0.5+0.5,0.0,1.0),4.0)*5.0) * 0.1;
 	vec3 afterGlowCol = vec3(0.0,0.3,0.8) * 0.2 * afterGlow * slowEndFlashIntensity;
-	hazeColor += afterGlowCol;
-	
-	*/
+	// hazeColor += afterGlowCol;
+
 
 	// hazeColor = hazeColor + (hazeColor-luma2(hazeColor));
 
@@ -357,7 +356,7 @@ vec4 GetVolumetricFog(
 			float volumeCoeff = exp(-stormDensity*dd*dL);
 
 			vec3 lightsources = LightSourceLighting(progressW, lightPosition, dither, volumeDensity, lightColors, vortexBounds);
-			vec3 indirect = vec3(0.5,0.5,1.0) * 0.1 * (exp((volumeDensity*volumeDensity) * -50) * 0.9 + 0.1) * 0.1;
+			vec3 indirect = vec3(0.5,0.5,1.0) * 0.05 * (exp((volumeDensity*volumeDensity) * -50) * 0.9 + 0.1) * 0.1;
 			
 			vec3 stormLighting = indirect + lightsources;
 			
@@ -367,7 +366,8 @@ vec4 GetVolumetricFog(
 		//------ HAZE EFFECT
 			// dont make haze contrube to absorbance.
 			float hazeDensity = 0.001 * END_HAZE_DENSTIY;
-			vec3 hazeLighting = vec3(0.3,0.6,1.0) * skyPhase * 0.5;
+			// vec3 hazeLighting = vec3(0.3,0.6,1.0) * skyPhase * 0.5;
+			vec3 hazeLighting = hazeColor * skyPhase * 0.5;
 			// vec3 hazeLighting = hazeColor;
 			color += (hazeLighting - hazeLighting*exp(-hazeDensity*dd*dL)) * absorbance;
 
@@ -388,6 +388,9 @@ vec4 GetVolumetricFog(
 		// 	color += (flashlightGlow - flashlightGlow * exp(-max(stormDensity,0.005)*dd*dL)) * absorbance;
 		// #endif
 	}
+
+	color += (newFlashCol * (1.0+lightningflash) + afterGlowCol)  * min(max(length(viewPosition)-far*4,0)*100000.0,1) * absorbance;
+
 	return vec4(color, absorbance);
 }
 
