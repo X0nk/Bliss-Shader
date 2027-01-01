@@ -54,7 +54,8 @@ void applySceneControllerParameters(
 	out float largeCumulusCoverage, out float largeCumulusDensity,
 	out float altostratusCoverage, out float altostratusDensity,
 	out float uniformFogDensity, out float clumpyFogDensity,
-    out float LocalUniformFogDensity, out float LocalClumpyFogDensity, out vec3 localFogColor
+    out float LocalUniformFogDensity, out float LocalClumpyFogDensity, out vec3 localFogColor,
+    out float fogAltitude
 ){
     // these are the default parameters if no "trigger" or custom uniform is being used.
     // do not remove them
@@ -69,6 +70,7 @@ void applySceneControllerParameters(
     LocalUniformFogDensity = 0.0;
     LocalClumpyFogDensity = 0.0;
     localFogColor = vec3(0.0);
+    fogAltitude = 100;
 
 #if TOD_FOG_AMOUNT > 0
     vec4 timesOfDay = timesOfDay();
@@ -206,6 +208,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_1_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_1_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_1_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_1_FOG_ALTITUDE;
             break;
         }
     #if USE_CUSTOM_DAILY_WEATHER_PROFILE >= 2
@@ -216,6 +219,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_2_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_2_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_2_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_2_FOG_ALTITUDE;
             break;
         }
     #endif
@@ -227,6 +231,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_3_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_3_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_3_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_3_FOG_ALTITUDE;
             break;
         }
     #endif
@@ -238,6 +243,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_4_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_4_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_4_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_4_FOG_ALTITUDE;
             break;
         }
     #endif
@@ -249,6 +255,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_5_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_5_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_5_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_6_FOG_ALTITUDE;
             break;
         }
     #endif
@@ -260,6 +267,7 @@ float RNG = hash11(float(worldDay + midDayReroll + 0.2));
             smallCumulusDensity =  DAILY_PROFILE_6_LAYER0_DENSITY;
             largeCumulusDensity =  DAILY_PROFILE_6_LAYER1_DENSITY;
             altostratusDensity =   DAILY_PROFILE_6_LAYER2_DENSITY;
+            fogAltitude = DAILY_PROFILE_6_FOG_ALTITUDE;
             break;
         }
     #endif
@@ -354,6 +362,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_1_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_1_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_1_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_1_FOG_ALTITUDE
                 break;
             }
         #if USE_CUSTOM_DAILY_RAIN_PROFILE >= 2
@@ -366,6 +375,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_2_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_2_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_2_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_2_FOG_ALTITUDE
                 break;
             }
         #endif
@@ -379,6 +389,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_3_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_3_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_3_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_3_FOG_ALTITUDE
                 break;
             }
         #endif
@@ -392,6 +403,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_4_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_4_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_4_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_4_FOG_ALTITUDE
                 break;
             }
         #endif
@@ -405,6 +417,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_5_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_5_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_5_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_5_FOG_ALTITUDE
                 break;
             }
         #endif
@@ -418,6 +431,7 @@ if(rainStrength > 0.0001){
                 altostratusDensity =   RAINY_PROFILE_6_LAYER2_DENSITY;
 	            uniformFogDensity =    RAINY_PROFILE_6_UNIFORM_FOG_DENSITY;
                 clumpyFogDensity =     RAINY_PROFILE_6_CLUMPY_FOG_DENSITY;
+                fogAltitude = RAINY_PROFILE_6_FOG_ALTITUDE
                 break;
             }
         #endif
@@ -638,6 +652,7 @@ flat varying struct sceneController {
   vec2 fog;
   vec2 localFog;
   vec3 localFogColor;
+  float fogAltitude;
 } parameters;
 
 vec3 writeSceneControllerParameters(
@@ -647,7 +662,8 @@ vec3 writeSceneControllerParameters(
 	vec2 altostratus,
 	vec2 fog,
     vec2 localFog,
-    vec3 localFogColor
+    vec3 localFogColor,
+    float fogAltitude
 ){
 
     // in colortex4, data is written in a 3x3 pixel area from (1,1) to (3,3)
@@ -669,7 +685,7 @@ vec3 writeSceneControllerParameters(
     if(topLeft) data = vec3(smallCumulus.xy, largeCumulus.x);
     if(topMiddle) data = vec3(largeCumulus.y, altostratus.xy);
     if(topRight) data = vec3(fog.xy, localFog.x);
-    if(middleLeft) data = vec3(localFog.y, 0.0, 0.0);
+    if(middleLeft) data = vec3(localFog.y, (fogAltitude+1000.0)/150.0, 0.0);
     if(middleMiddle) data = vec3(localFogColor.rgb);
     
 
@@ -691,22 +707,24 @@ void readSceneControllerParameters(
 	out vec2 altostratus,
 	out vec2 fog,
     out vec2 localFog,
-    out vec3 localFogColor
+    out vec3 localFogColor,
+    out float fogAltitude
 ){
     // in colortex4, read the data stored within the 3 components of the sampled pixels, and pass it to the fragment stage
     // 4th compnent/alpha is storing 1/4 res depth so i cant store there lol
 	vec3 data1 = texelFetch(colortex,ivec2(1,3),0).rgb;///150.0;
 	vec3 data2 = texelFetch(colortex,ivec2(2,3),0).rgb;///150.0;
 	vec3 data3 = texelFetch(colortex,ivec2(3,3),0).rgb;///150.0;
-	float data4 = texelFetch(colortex,ivec2(1,2),0).r ;///150.0;
+	vec2 data4 = texelFetch(colortex,ivec2(1,2),0).rg ;///150.0;
 	vec3 data5 = texelFetch(colortex,ivec2(2,2),0).rgb;///150.0; // this samples a color
 
 	smallCumulus = vec2(data1.x,data1.y);
 	largeCumulus = vec2(data1.z,data2.x);
 	altostratus = vec2(data2.y,data2.z);
 	fog = vec2(data3.x, data3.y);
-    localFog = vec2(data3.z, data4);
+    localFog = vec2(data3.z, data4.r);
     localFogColor = vec3(data5.r,data5.g,data5.b);
+    fogAltitude = data4.g*150.0 - 1000.0;
 }
 #endif
 
@@ -723,6 +741,7 @@ readSceneControllerParameters(
     parameters.altostratus, 
     parameters.fog,
     parameters.localFog,
-    parameters.localFogColor
+    parameters.localFogColor,
+    parameters.fogAltitude
 );
 #endif

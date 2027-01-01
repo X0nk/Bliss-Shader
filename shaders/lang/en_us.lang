@@ -864,6 +864,33 @@ screen.ATMOSPHERICS = Atmospherics
     option.RAINY_PROFILE_6_LAYER2_DENSITY = Density
     option.RAINY_PROFILE_6_UNIFORM_FOG_DENSITY = Uniform Fog Density
     option.RAINY_PROFILE_6_CLUMPY_FOG_DENSITY = Clumpy Fog Density
+    
+    option.DAILY_PROFILE_1_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.DAILY_PROFILE_2_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.DAILY_PROFILE_3_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.DAILY_PROFILE_4_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.DAILY_PROFILE_5_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.DAILY_PROFILE_6_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_1_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_2_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_3_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_4_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_5_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    option.RAINY_PROFILE_6_FOG_ALTITUDE = Fog Start Height §bⓘ Y coordinates§
+    
+    suffix.DAILY_PROFILE_1_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_2_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_3_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_4_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_5_FOG_ALTITUDE = 
+    suffix.DAILY_PROFILE_6_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_1_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_2_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_3_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_4_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_5_FOG_ALTITUDE = 
+    suffix.RAINY_PROFILE_6_FOG_ALTITUDE = 
+
 
     option.USE_CUSTOM_HOT_BIOME_RAIN_PROFILE = Hot Biome Rainy Weather Mode
 

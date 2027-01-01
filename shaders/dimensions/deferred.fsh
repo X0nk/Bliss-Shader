@@ -427,6 +427,7 @@ gl_FragData[0].rgb = clamp(mix(frameHistory, gl_FragData[0].rgb*150.0, mixhistor
 		  vec2 fog_N;
 		  vec2 localFog_N;
 		  vec3 localFogColor_N;
+		  float fogAltitude_N;
 		} parameters_new;
 	
 		applySceneControllerParameters(
@@ -434,7 +435,7 @@ gl_FragData[0].rgb = clamp(mix(frameHistory, gl_FragData[0].rgb*150.0, mixhistor
 			parameters_new.largeCumulus_N.x, parameters_new.largeCumulus_N.y,
 			parameters_new.altostratus_N.x, parameters_new.altostratus_N.y,
 			parameters_new.fog_N.x, parameters_new.fog_N.y, 
-			parameters_new.localFog_N.x, parameters_new.localFog_N.y, parameters_new.localFogColor_N.rgb
+			parameters_new.localFog_N.x, parameters_new.localFog_N.y, parameters_new.localFogColor_N.rgb, parameters_new.fogAltitude_N
 		);
 	
 		vec3 targetParameterValues = writeSceneControllerParameters(
@@ -444,7 +445,8 @@ gl_FragData[0].rgb = clamp(mix(frameHistory, gl_FragData[0].rgb*150.0, mixhistor
 			parameters_new.altostratus_N, 
 			parameters_new.fog_N, 
 			parameters_new.localFog_N, 
-			parameters_new.localFogColor_N
+			parameters_new.localFogColor_N,
+			parameters_new.fogAltitude_N
 		);
 	
 		#if SCENE_CONTROLLER_TRANSITION_RATE > 1000
