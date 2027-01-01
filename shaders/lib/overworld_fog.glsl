@@ -132,6 +132,8 @@ float getFogDensities(
 		fogResult += finalShape * pow(parameters.fog.y,3);
 	}
 	
+	fogResult *= exp2(-0.05*(playerPos.y-parameters.fogAltitude));
+	
 	return fogResult;
 }
 
